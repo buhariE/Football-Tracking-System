@@ -5,41 +5,65 @@ public class Menu {
 
         Scanner sc = new Scanner(System.in);
 
+        System.out.print("WELCOME TO SOCCER TRAINING SYSTEM! (PRESS ENTER)");
+        String initial = sc.nextLine();
+
+        // Make sure that the system doesn't load before the user presses ENTER
+        while (!(initial.isEmpty())){
+            System.out.print("PRESS ENTER TO CONTINUE");
+            initial = sc.nextLine();
+        }
+
+        System.out.println("--------------------------------------------------------------------");
+        System.out.println("LET'S CREATE A USERNAME");
+        System.out.println("--------------------------------------------------------------------");
+        System.out.println("Username Requirements:");
+        System.out.println("1. Must not be empty.");
+        System.out.println("2. Must not start with a number.");
+        System.out.println("3. Must only have letters, numbers, and underscores.");
+        System.out.println("4. Must be at least 4 characters long.");
+        System.out.println("--------------------------------------------------------------------");
+
+
         System.out.print("ENTER YOUR USERNAME: ");
-        String userName = sc.nextLine().trim(); // Removes whitespace at the beginning and the end of the input
+        String userName = sc.nextLine().trim().toLowerCase(); // Removes whitespace at the beginning and the end of the input
 
 
         while(!(validateUsername(userName) == 0)) {
             switch (validateUsername(userName)) {
                 case 1:
+                    System.out.println("--------------------------------------------------------------------");
                     System.out.println("Username cannot be empty.");
                     break;
                 case 2:
+                    System.out.println("--------------------------------------------------------------------");
                     System.out.println("Username can not start with a number.");
                     break;
                 case 3:
+                    System.out.println("--------------------------------------------------------------------");
                     System.out.println("Username contains invalid characters.");
                     break;
                 case 4:
+                    System.out.println("--------------------------------------------------------------------");
                     System.out.println("Username has to be at least 4 characters long.");
                     break;
                 case 5:
+                    System.out.println("--------------------------------------------------------------------");
                     System.out.println("Username can not be all numbers.");
                     break;
             }
             System.out.print("ENTER YOUR USERNAME: ");
-            userName = sc.nextLine().trim();
+            userName = sc.nextLine().trim().toLowerCase();
         }
 
-
         // Check for duplicate username
-        while (Data.checkDuplicateUsername("src/users.txt", userName)) {
+        while (Data.checkDuplicateUsername("users.txt", userName)) {
+            System.out.println("--------------------------------------------------------------------");
             System.out.println("Username already exists.");
             System.out.print("ENTER YOUR USERNAME: ");
             userName = sc.nextLine().trim();
         }
-        System.out.println();
-
+        System.out.println("--------------------------------------------------------------------");
 
         String skillLevel;
         // Implement a Hash Set to store the valid Skill Set
@@ -67,21 +91,29 @@ public class Menu {
 
             // Check of the user fails to correctly input the Skill Level 3 consecutive times and display a message
             if (count % 3 == 0){
-                System.out.println("\nYou have already attempted "+ count +" times. " +
-                        "\nPlease make sure:" +
+                System.out.println("--------------------------------------------------------------------");
+                System.out.println("You have already attempted "+ count +" times.\n" +
+                        "\nPLEASE MAKE SURE:" +
                         "\nThe Skill Level starts with a Capital Letter, " +
-                        "\nthe spelling is correct, and " +
-                        "\nit is one of the three Skill Sets mentioned.");
-                System.out.println();
+                        "\nThe spelling is correct, and " +
+                        "\nIt is one of the three Skill Sets mentioned.");
+                System.out.println("--------------------------------------------------------------------");
             }
         }
 
-        boolean success = Data.addUser("src/users.txt",userName, skillLevel);
+        boolean success = Data.addUser("users.txt",userName, skillLevel);
         if (success) {
-            System.out.println("\nUser registered successfully!");
+            System.out.println("------------------------------");
+            System.out.println("|  REGISTERED SUCCESSFULLY!  |");
+            System.out.println("------------------------------");
+
+            // Ask the user for their goal level.
+
         }
         else {
-            System.out.println("\nError: Could not store user data.");
+            System.out.println("--------------------------------------------");
+            System.out.println("|  THERE WAS SOME ERROR STORING THE DATA.  |");
+            System.out.println("--------------------------------------------");
         }
     }
 
