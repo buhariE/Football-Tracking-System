@@ -33,7 +33,7 @@ public class Menu {
 
 
         // Check for duplicate username
-        while (Data.checkDuplicateUsername("users.txt", userName)) {
+        while (Data.checkDuplicateUsername("src/users.txt", userName)) {
             System.out.println("Username already exists.");
             System.out.print("ENTER YOUR USERNAME: ");
             userName = sc.nextLine().trim();
@@ -76,7 +76,7 @@ public class Menu {
             }
         }
 
-        boolean success = Data.addUser(userName, skillLevel);
+        boolean success = Data.addUser("src/users.txt",userName, skillLevel);
         if (success) {
             System.out.println("\nUser registered successfully!");
         }
@@ -98,9 +98,6 @@ public class Menu {
         }
         if (username.length() < 4) {
             return 4; // Too short
-        }
-        if (username.matches("[0-9]+")) {
-            return 5; // All numbers
         }
         return 0; // Valid username
     }
