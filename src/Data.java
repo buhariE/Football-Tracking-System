@@ -1,4 +1,153 @@
-class Data {
+import java.io.*;
+import java.util.*;
 
+public class Data {
+    private static HashMap<String, String> formatedUserData = new HashMap<>();
+    public static HashMap<String, HashMap<String, String>> userInformation = new HashMap<>();
+
+    private static HashMap<String, String[]> skillAreas = new HashMap<>();
+    private static HashMap<String, String[]> workoutplan = new HashMap<>();
+    private static String[] workoutFrequency  = {"Daily", "Weekly", "Bi-weekly"};
+
+    // hash maps to store skills
+    public static HashMap<String, String[]> getSkillAreas() {
+        skillAreas.put("Attacking", new String[] { "Stamina", "Speed", "Shooting","Aerial","Ball control","Dribbling","Passing" });
+        skillAreas.put("Defending", new String[] { "Agility", "Speed", "Crossing","Aerial","Ball control","Tackling","Passing" });
+        skillAreas.put("Goal keeping", new String[] { "Agility", "Distribution", "Crossing","Diving","Ball control","Reflex","Passing" });
+        return skillAreas;
+    };
+
+    // array of frequency of workout
+    public static String[] getfrequency() {
+        return workoutFrequency;
+    }
+
+    // skill level
+    // Training area
+    // skills
+    // skill training
+
+    public static void formatTrainigData(String username,String startLevel,String goalLevel,String workoutPLan,String workoutFrequency,String duration) {
+        formatedUserData.put("Starting Level", startLevel);
+        formatedUserData.put("Goal Level", goalLevel);
+        formatedUserData.put("Workout Plan[ "+workoutPLan+" ]","{"+" "+Arrays.toString(skillAreas.get(workoutPLan))+" "+workoutFrequency+" "+duration+"}");
+        userInformation.put(username, formatedUserData);
+    };
+
+
+    // hash maps to store workouts for skill area
+    public static HashMap<String, String[]> getWorkoutPlan() {
+        HashSet<String> processedSkills = new HashSet<>();
+
+        for (String[] skills : skillAreas.values()) {
+            for (String skill : skills) {
+                if (!processedSkills.contains(skill)) {
+                    processedSkills.add(skill);
+
+                    switch (skill) {
+                        case "Stamina":
+                            workoutplan.put(skill, new String[]{"Interval Running", "Shuttle Runs", "Endurance Drills", "Sprints with Ball", "Agility Ladder"});
+                            break;
+                        case "Speed":
+                            workoutplan.put(skill, new String[]{"Sprint Drills", "Resistance Running", "Plyometric Jumps", "Speed Ladder", "Acceleration Drills"});
+                            break;
+                        case "Shooting":
+                            workoutplan.put(skill, new String[]{"Finishing Drills", "One-Touch Shooting", "Long-Range Shots", "Penalty Kicks", "Volleys"});
+                            break;
+                        case "Aerial":
+                            workoutplan.put(skill, new String[]{"Jump Training", "Heading Drills", "Aerial Challenges", "Chest Control", "Timed Jumps"});
+                            break;
+                        case "Ball control":
+                            workoutplan.put(skill, new String[]{"Cone Dribbling", "First Touch Drills", "Close Control Dribbling", "Juggling", "Wall Passing"});
+                            break;
+                        case "Dribbling":
+                            workoutplan.put(skill, new String[]{"1v1 Dribbling", "Cone Weaving", "Speed Dribbling", "Dribble and Shoot", "Change of Direction"});
+                            break;
+                        case "Passing":
+                            workoutplan.put(skill, new String[]{"Short Passing Drills", "Long Ball Practice", "One-Touch Passing", "Through Ball Training", "Wall Passing"});
+                            break;
+                        case "Agility":
+                            workoutplan.put(skill, new String[]{"Lateral Hops", "Speed Ladder", "Cone Drills", "Quick Turns", "Explosive Starts"});
+                            break;
+                        case "Crossing":
+                            workoutplan.put(skill, new String[]{"Crossing Under Pressure", "Timed Crosses", "Cut-back Crosses", "Long Ball Accuracy", "Driven Crosses"});
+                            break;
+                        case "Tackling":
+                            workoutplan.put(skill, new String[]{"Standing Tackles", "Slide Tackles", "Interception Drills", "One-on-One Defense", "Shoulder Challenges"});
+                            break;
+                        case "Distribution":
+                            workoutplan.put(skill, new String[]{"Throwing Accuracy", "Goal Kicks", "Punt Practice", "Quick Passes", "Rolling Distribution"});
+                            break;
+                        case "Diving":
+                            workoutplan.put(skill, new String[]{"Low Dive Saves", "High Dive Saves", "Angle Blocking", "One-Handed Saves", "Diving Reflex Drills"});
+                            break;
+                        case "Reflex":
+                            workoutplan.put(skill, new String[]{"Reaction Ball Drills", "Rapid Shot Stops", "Reflex Training Lights", "Fast Hand-Eye Coordination", "Close-Range Saves"});
+                            break;
+                        default:
+                            break;
+                    }
+                }
+            }
+        }
+        return workoutplan;
+    };
+
+
+
+
+
+
+
+    public static boolean addUser (String filename, String userName, String skillLevel) throws Exception {
+        // Check if the username already exists
+        if (checkDuplicateUsername(filename, userName)){
+            return false;
+        }
+
+        // Add username if it does not exist
+        storeDataToFile(filename,userName, skillLevel);
+        return true;
+    }
+
+    // Read the file user.txt and checks for anyDuplicate username
+    public static boolean checkDuplicateUsername(String filename, String inputUsername) throws Exception {
+
+        FileReader file = new FileReader(filename);
+        BufferedReader br = new BufferedReader(file);
+
+        String line = br.readLine();
+
+        while(line != null) {
+            String [] separation = line.split(",");
+
+            if (separation.length == 2) {
+                String userName = separation[0];
+                String skillLevel = separation[1];
+
+                if (userName.equals(inputUsername)){
+                    br.close();
+                    return true;
+                }
+            }
+            line = br.readLine();
+        }
+        br.close();
+        return false;
+    }
+
+    // Appends data to the file
+    public static void storeDataToFile(String filename, String userName, String skillLevel) throws Exception {
+        try {
+            File file = new File(filename);
+            FileWriter userInfo = new FileWriter(file, true);
+            userInfo.write(userName + "," + skillLevel+"\n");
+            userInfo.close();
+        }
+        catch (Exception e){
+            System.out.println("Error writing user data to file: "+ e);
+
+        }
+    }
 
 }
