@@ -110,7 +110,7 @@ public class Data {
         return true;
     }
 
-    // Read the file user.txt and checks for anyDuplicate username
+    // Read the file user.txt and checks for any Duplicate username
     public static boolean checkDuplicateUsername(String filename, String inputUsername) throws Exception {
 
         FileReader file = new FileReader(filename);
@@ -121,11 +121,10 @@ public class Data {
         while(line != null) {
             String [] separation = line.split(",");
 
-            if (separation.length == 2) {
+            if (separation.length >= 2) {
                 String userName = separation[0];
-                String skillLevel = separation[1];
 
-                if (userName.equals(inputUsername)){
+                if (userName.equals(inputUsername.toLowerCase())){
                     br.close();
                     return true;
                 }
@@ -141,7 +140,7 @@ public class Data {
         try {
             File file = new File(filename);
             FileWriter userInfo = new FileWriter(file, true);
-            userInfo.write(userName + "," + skillLevel+"\n");
+            userInfo.write(userName.toLowerCase() + "," + skillLevel+"\n");
             userInfo.close();
         }
         catch (Exception e){
