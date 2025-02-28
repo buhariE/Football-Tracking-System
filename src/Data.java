@@ -4,15 +4,14 @@ import java.util.*;
 public class Data {
     public static HashMap<String, String> userInformation = new HashMap<>();
 
-    public static boolean addUser (String userName, String skillLevel) throws Exception {
-
+    public static boolean addUser (String filename, String userName, String skillLevel) throws Exception {
         // Check if the username already exists
-        if (checkDuplicateUsername("users.txt", userName)){
+        if (checkDuplicateUsername(filename, userName)){
             return false;
         }
 
         // Add username if it does not exist
-        storeDataToFile(userName, skillLevel);
+        storeDataToFile(filename,userName, skillLevel);
         return true;
     }
 
@@ -21,6 +20,7 @@ public class Data {
 
         FileReader file = new FileReader(filename);
         BufferedReader br = new BufferedReader(file);
+
         String line = br.readLine();
 
         while(line != null) {
@@ -42,9 +42,9 @@ public class Data {
     }
 
     // Appends data to the file
-    public static void storeDataToFile(String userName, String skillLevel) throws Exception {
+    public static void storeDataToFile(String filename, String userName, String skillLevel) throws Exception {
         try {
-            File file = new File("users.txt");
+            File file = new File(filename);
             FileWriter userInfo = new FileWriter(file, true);
             userInfo.write(userName + "," + skillLevel+"\n");
             userInfo.close();
