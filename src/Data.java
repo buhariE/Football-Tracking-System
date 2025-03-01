@@ -1,4 +1,7 @@
 import java.io.*;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.nio.file.StandardOpenOption;
 import java.util.*;
 
 public class Data {
@@ -22,17 +25,24 @@ public class Data {
         return workoutFrequency;
     }
 
-    // skill level
-    // Training area
-    // skills
-    // skill training
 
-    public static void formatTrainigData(String username,String startLevel,String goalLevel,String workoutPLan,String workoutFrequency,String duration) {
-        formatedUserData.put("Starting Level", startLevel);
-        formatedUserData.put("Goal Level", goalLevel);
-        formatedUserData.put("Workout Plan[ "+workoutPLan+" ]","{"+" "+Arrays.toString(skillAreas.get(workoutPLan))+" "+workoutFrequency+" "+duration+"}");
+    // store user goal information
+    public static String formatTrainigData(String username,String startLevel,String goalLevel,String workoutPLan,String workoutFrequency,int duration) {
+        // might not need this later om
+        formatedUserData.put("StartingLevel", startLevel);
+        formatedUserData.put("GoalLevel", goalLevel);
+        formatedUserData.put("WorkoutPlan[ "+workoutPLan+" ]","("+" "+Arrays.toString(skillAreas.get(workoutPLan))+", "+workoutFrequency+", "+duration+")");
         userInformation.put(username, formatedUserData);
+        return "UserName: "+username+", StartingLevel: "+startLevel+", GoalLevel: "+goalLevel+", WorkoutPlan: "+workoutPLan+", WorkoutFrequency: "+workoutFrequency+", Duration: "+duration+" mins";
     };
+
+    public static String generateRecommendedWorkoutPlan(String username,String workoutPlan) {
+        return userInformation.get(username).get("WorkoutPlan[ "+workoutPlan+" ]");
+    }
+
+
+
+
 
 
     // hash maps to store workouts for skill area
@@ -99,14 +109,14 @@ public class Data {
 
 
 
-    public static boolean addUser (String filename, String userName, String skillLevel) throws Exception {
+    public static boolean addUser (String filename, String userName, String skillLevel,String goalSkill) throws Exception {
         // Check if the username already exists
         if (checkDuplicateUsername(filename, userName)){
             return false;
         }
 
         // Add username if it does not exist
-        storeDataToFile(filename,userName, skillLevel);
+        storeDataToFile(filename,userName, skillLevel,goalSkill);
         return true;
     }
 
@@ -136,17 +146,72 @@ public class Data {
     }
 
     // Appends data to the file
-    public static void storeDataToFile(String filename, String userName, String skillLevel) throws Exception {
+    public static void storeDataToFile(String filename, String userName, String skillLevel, String goalLevel) throws Exception {
         try {
             File file = new File(filename);
             FileWriter userInfo = new FileWriter(file, true);
-            userInfo.write(userName.toLowerCase() + "," + skillLevel+"\n");
+            userInfo.write(userName.toLowerCase() + "," + skillLevel + "," + goalLevel +"\n");
             userInfo.close();
         }
         catch (Exception e){
             System.out.println("Error writing user data to file: "+ e);
 
         }
+    }
+
+    //modify user data
+    public static void modifyUserInfo(String username, String newInfo, String FILE_PATH) throws Exception {
+        List<String> lines;
+
+        try {
+            // Read all lines from the file
+            lines = Files.readAllLines(Paths.get(FILE_PATH));
+
+            boolean userFound = false;
+            for (int i = 0; i < lines.size(); i++) {
+                String[] parts = lines.get(i).split(" ", 2); // Split at first space
+                if (parts[0].contains(username)) {
+                    lines.set(i, newInfo); // Overwrite line
+                    userFound = true;
+                    break;
+                }
+            }
+
+            if (!userFound) {
+                System.out.println("User not found. Adding new entry.");
+                lines.add(newInfo);
+            }
+
+            // Write the modified lines back to the file
+            Files.write(Paths.get(FILE_PATH), lines, StandardOpenOption.TRUNCATE_EXISTING);
+            System.out.println("User information updated successfully!");
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+    }
+        public static String[] getuserData(String FILE_PATH,String username) throws Exception {
+            try (BufferedReader br = new BufferedReader(new FileReader(FILE_PATH))) {
+                String line;
+                while ((line = br.readLine()) != null) {
+                    if (line.startsWith("UserName: " + username + ",")) { // Check if line starts with given username
+                        return extractUserInfo(line);
+                    }
+                }
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+            return null;
+        }
+
+    public static String[] extractUserInfo(String line) {
+        String[] keyValuePairs = line.split(", ");
+        String[] values = new String[keyValuePairs.length];
+        for (int i = 0; i < keyValuePairs.length; i++) {
+            values[i] = keyValuePairs[i].split(": ")[1]; // Extract values after colon
+        }
+        return values;
     }
 
 }

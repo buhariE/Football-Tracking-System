@@ -25,7 +25,7 @@ public class DataTest {
     @Test
     void testCheckDuplicateUsername() throws Exception {
 
-        Data.storeDataToFile("src/test_users.txt", "Brad11", "Beginner");
+        Data.storeDataToFile("src/test_users.txt", "Brad11", "Beginner","");
 
         assertTrue(Data.checkDuplicateUsername("src/test_users.txt", "BRad11")); // Duplicate Username
         assertFalse(Data.checkDuplicateUsername("src/test_users.txt", "Bradiee")); // New Username
@@ -34,8 +34,8 @@ public class DataTest {
     @Test
     void testAddUser() throws Exception {
 
-        assertTrue(Data.addUser("src/test_users.txt","Messi", "Intermediate"));
-        assertFalse(Data.addUser("src/test_users.txt","Messi", "Advanced"));
+        assertTrue(Data.addUser("src/test_users.txt","Messi", "Intermediate",""));
+        assertFalse(Data.addUser("src/test_users.txt","Messi", "Advanced",""));
     }
 
 }

@@ -1,3 +1,4 @@
+import java.io.IOException;
 import java.util.*;
 
 public class Menu {
@@ -57,7 +58,7 @@ public class Menu {
         }
 
         // Check for duplicate username
-        while (Data.checkDuplicateUsername("users.txt", userName)) {
+        while (Data.checkDuplicateUsername("src/users.txt", userName)) {
             System.out.println("--------------------------------------------------------------------");
             System.out.println("Username already exists.");
             System.out.print("ENTER YOUR USERNAME: ");
@@ -65,49 +66,26 @@ public class Menu {
         }
         System.out.println("--------------------------------------------------------------------");
 
-        String skillLevel;
         // Implement a Hash Set to store the valid Skill Set
         HashSet<String> validSkillSet = new HashSet<>();
         validSkillSet.add("Beginner");
         validSkillSet.add("Intermediate");
         validSkillSet.add("Advanced");
 
+        String[] levels =levelChecker(validSkillSet,sc);
 
-        int count = 0; // Counter to store the number of times the user attempts to input Skill Level
 
-        while(true){
-            System.out.print("ENTER YOUR CURRENT SKILL LEVEL\n[Beginner, Intermediate, Advanced] : ");
-            skillLevel = sc.nextLine().trim();
-
-            if (validSkillSet.contains(skillLevel)){
-                break;
-            }
-            else{
-                System.out.println();
-                System.out.println("Invalid Skill Level.");
-            }
-
-            count++;
-
-            // Check of the user fails to correctly input the Skill Level 3 consecutive times and display a message
-            if (count % 3 == 0){
-                System.out.println("--------------------------------------------------------------------");
-                System.out.println("You have already attempted "+ count +" times.\n" +
-                        "\nPLEASE MAKE SURE:" +
-                        "\nThe Skill Level starts with a Capital Letter, " +
-                        "\nThe spelling is correct, and " +
-                        "\nIt is one of the three Skill Sets mentioned.");
-                System.out.println("--------------------------------------------------------------------");
-            }
-        }
-
-        boolean success = Data.addUser("users.txt",userName, skillLevel);
+        boolean success = Data.addUser("src/users.txt",userName, levels[0],levels[1]);
         if (success) {
-            System.out.println("------------------------------");
-            System.out.println("|  REGISTERED SUCCESSFULLY!  |");
-            System.out.println("------------------------------");
+            System.out.println("                 ------------------------------");
+            System.out.println("                 |  REGISTERED SUCCESSFULLY!  |");
+            System.out.println("                 ------------------------------");
 
             // Ask the user for their goal level.
+            // goal level
+
+            // Captures user's goal data and store in users.txt file
+            captureWorkoutData(sc,userName,levels);
 
         }
         else {
@@ -133,5 +111,307 @@ public class Menu {
         }
         return 0; // Valid username
     }
+
+    // Helper function to capture user workout related data
+    public static void captureWorkoutData(Scanner sc,String username, String[] levels) throws Exception {
+
+        // Start by asking the user to enter position
+        System.out.println("--------------------------------------------------------------------");
+        System.out.println("CHOOSE YOUR POSITION");
+        System.out.println("--------------------------------------------------------------------");
+
+        String[] positions = Data.getSkillAreas().keySet().toArray(new String[0]); // gets an array string from Data class containing pre-defined values of position
+        displayList(positions); // helper method to display position options to user
+
+        int position;
+        // condition to check if the option chosen is valid
+        while (true) {
+            try {
+                System.out.print("CHOOSE A VALID POSITION (1, 2 or 3): ");
+                position = Integer.parseInt(sc.nextLine()); // Use nextLine() to avoid Scanner issues
+
+                if (position >= 1 && position <= 3) { // Check if input is valid
+                    break; // Exit loop if valid
+                } else {
+                    System.out.println("[!] Invalid input. Please enter 1, 2, or 3.");
+                }
+
+            } catch (NumberFormatException e) { // Catch invalid non-integer input
+                System.out.println("[!] Invalid input. Please enter a number.");
+            }
+        }
+
+
+
+
+
+
+        // Depending on the position chosen display workout areas for that position
+        String levelName = Data.getSkillAreas().keySet().toArray()[position-1].toString();
+        String[] worksets = Data.getSkillAreas().get(levelName);
+        System.out.println("--------------------------------------------------------------------");
+        System.out.println(levelName);
+        System.out.println("--------------------------------------------------------------------");
+        System.out.println("[ ] Your position has the following workout Set");
+        displayList(worksets);
+
+        // option to expand workout areas to see their respective sets
+        String workoutSet;
+
+        while (true) {
+            try {
+                System.out.print("[ ] Type 'e' to expand workout set or 'c' to continue, then press ENTER: ");
+                workoutSet = sc.nextLine(); // Use nextLine() to avoid Scanner issues
+
+                if (workoutSet.equals("e")){
+                    System.out.println("--------------------------------------------------------------------");
+                    System.out.println(levelName);
+                    System.out.println("--------------------------------------------------------------------");
+                    displayExpandedList(worksets);
+                    break;
+                } else if (workoutSet.equals("c")){
+                    break;
+                } else {
+                    System.out.println("[!] Invalid input");
+                }
+
+            } catch (NumberFormatException e) { // Catch invalid non-integer input
+                System.out.println("[!] Invalid input");
+            }
+        }
+
+
+
+
+        // get the frequency and duration for  workout from user
+        System.out.println("--------------------------------------------------------------------");
+        System.out.println("FREQUENCY FOR WORKOUTS");
+        System.out.println("--------------------------------------------------------------------");
+        String[] frequency = Data.getfrequency();
+        displayList(frequency);
+        int workoutFrequency;
+
+            // conditions to ensure valid frequncy option is selected
+        while (true) {
+            try{
+                System.out.print("CHOOSE A FREQUENCY FOR WORKOUTS (1, 2 or 3): ");
+                workoutFrequency = Integer.parseInt(sc.nextLine());
+                if (workoutFrequency >= 1 && workoutFrequency <= 3) {
+                    break;
+                } else {
+                    System.out.println("[!] Invalid input. Please enter a number.");
+                }
+            }catch(NumberFormatException e){
+                System.out.println("[!] Invalid input");
+            }
+        }
+
+
+        int duration;
+         // handle invalid  duration characters
+        while (true) {
+            try{
+                System.out.print("Enter number of minutes per Frequency (min: 10, Max: 60): ");
+                duration = Integer.parseInt(sc.nextLine());
+                if (duration >= 10 && duration <= 60) {
+                    break;
+                } else {
+                    System.out.println("[!] Invalid input");
+
+                }
+
+            } catch (NumberFormatException e) {
+                System.out.println("[!] Invalid input");
+            }
+        }
+
+
+
+
+        // milestone !
+        System.out.println("                 ------------------------------");
+        System.out.println("                 |    GOAL SET SUCCESSFULLY!   |");
+        System.out.println("                 ------------------------------");
+        String newinfo = Data.formatTrainigData(username,levels[0],levels[1],positions[position-1],frequency[workoutFrequency-1],duration);
+        Data.modifyUserInfo(username,newinfo,"src/users.txt");
+
+        menuFunctionality(username,positions[position-1],sc);
+    }
+
+    // display helper functions: they display a 2d array in a formatted form
+    public static void displayList(String[] list){
+        for (int i = 0; i < list.length; i++) {
+            System.out.println("["+(i+1)+"] "+list[i]);
+        }
+    }
+
+    public static void displayList(String[] list, String duration){
+        for (int i = 0; i < list.length; i++) {
+            System.out.println(" - "+list[i]+"("+duration+")");
+        }
+    }
+
+    public static void displayInlineList(String[] list){
+        System.out.println("   >>> "+ Arrays.toString(list));
+    }
+
+    public static void displayExpandedList(String[] list){
+        for (int i = 0; i < list.length; i++) {
+            System.out.println("["+(i+1)+"] "+list[i]);
+            displayInlineList(Data.getWorkoutPlan().get(list[i]));
+        }
+    }
+
+    // checks starting level and determines what to display next
+    public static String checkCurentLevel(String level){
+        String outputMessage = "";
+        switch(level){
+            case "Beginner":
+                outputMessage = "ENTER YOUR GOAL SKILL LEVEL\n[Intermediate, Advanced] : ";
+                break;
+            case "Intermediate":
+                outputMessage = "ENTER YOUR GOAL SKILL LEVEL\n[Advanced] : ";
+                break;
+        }
+        return outputMessage;
+    }
+
+    // helper function to validate spelling and format of input level
+    public static String[] levelChecker(HashSet<String> validSkillSet,Scanner sc){
+        int count = 0; // Counter to store the number of times the user attempts to input Skill Level
+        String skillLevel;
+        String goalLevel;
+        while(true){
+            System.out.print("ENTER YOUR CURRENT SKILL LEVEL\n[Beginner, Intermediate, Advanced] : ");
+            skillLevel = sc.nextLine().trim();
+
+            if (validSkillSet.contains(skillLevel)){
+                break;
+            }
+            else{
+                System.out.println();
+                System.out.println("Invalid Skill Level.");
+            }
+
+            count++;
+
+            // Check of the user fails to correctly input the Skill Level 3 consecutive times and display a message
+            if (count % 3 == 0){
+                System.out.println("--------------------------------------------------------------------");
+                System.out.println("You have already attempted "+ count +" times.\n" +
+                        "\nPLEASE MAKE SURE:" +
+                        "\nThe Skill Level starts with a Capital Letter, " +
+                        "\nThe spelling is correct, and " +
+                        "\nIt is one of the three Skill Sets mentioned.");
+                System.out.println("--------------------------------------------------------------------");
+            }
+        }
+        if (!checkCurentLevel(skillLevel).isEmpty()) {
+            System.out.print(checkCurentLevel(skillLevel));
+            goalLevel = sc.nextLine().trim();
+
+        } else {
+            goalLevel = "N/A";
+        }
+        return new String[]{skillLevel,goalLevel};
+    }
+
+    // displays a centered menu item
+    public static void displayCenteredMenu(Scanner sc){
+        System.out.println();
+        System.out.println();
+
+        System.out.println("                        |    MENU   |");
+        System.out.println("                 [G] Generate Workout Plan");
+        System.out.println("                 [L] Log Workout Progress");
+        System.out.println("                 [T] Track Progress");
+        System.out.println("                 [V] View Training History");
+        System.out.println("                [-1] Exit");
+
+
+    }
+
+    // menu item 'G' : displays workout details
+    public static void generateWorkoutPlan(String username,String position,Scanner sc) throws Exception {
+        String[] user = Data.getuserData("src/users.txt",username);
+        assert user != null;
+        String startLevel = user[1];
+        String goalLevel = user[2];
+        String userPosition = user[3];
+        String frequency = user[4];
+        String duration = user[5];
+
+        System.out.println("--------------------------------------------------------------------");
+        System.out.println("GENERATE WORKOUT PLAN >>"+position);
+        System.out.println("--------------------------------------------------------------------");
+
+        // if user just logged in
+        System.out.println(frequency+" Exercises");
+        String[] workOutPlans = Data.getSkillAreas().get(userPosition);
+        for (int i = 0; i < workOutPlans.length; i++) {
+            int trainingsetSize = Data.getWorkoutPlan().get(workOutPlans[i]).length;
+            System.out.println("    ["+(i+1)+"] "+workOutPlans[i]+"  ( "+(trainingsetSize)+" training sets )");
+        }
+        System.out.print("Type 1 through 7 to expand a particular training set or -1 to view Menu: ");
+        int trainingSet = sc.nextInt();
+        while(trainingSet <=7 && trainingSet >= 1){
+
+            String skilltoExpand = Data.getSkillAreas().get(userPosition)[trainingSet-1];
+            System.out.println("--------------------------------------------------------------------");
+            System.out.println("GENERATE WORKOUT PLAN >>"+position+" >>"+skilltoExpand);
+            System.out.println("--------------------------------------------------------------------");
+            displayList(Data.getWorkoutPlan().get(skilltoExpand),duration);
+            System.out.println("Type '<' to go back: <");
+            String back = sc.next();
+            while (!(back.equals("<"))) {
+                System.out.println("Type '<' to go back: <");
+                back = sc.next();
+            } trainingSet = -1;
+            generateWorkoutPlan(username,userPosition,sc);
+        }
+
+        if(trainingSet == -1){
+            menuFunctionality(username,userPosition,sc);
+        } else {
+            System.out.print("Type 1 through 7 to expand a particular training set or -1 to view Menu: ");
+            trainingSet = sc.nextInt();
+
+        }
+
+        // user persistent data
+
+    }
+
+    // displays menu and allow user to select options, go back or exit menu
+    public static void menuFunctionality(String username,String position,Scanner sc) throws Exception {
+        displayCenteredMenu(sc);
+        String[] acceptableMenuOption = {"g", "l", "t","v","G","L","T","V","-1"};
+        System.out.print("CHOOSE A MENU OPTION ABOVE : ");
+        String menuOption = sc.next();
+//        System.out.println();
+        while (!(Arrays.asList(acceptableMenuOption).contains(menuOption))) {
+            System.out.println("[!] Invalid input");
+            displayCenteredMenu(sc);
+            System.out.print("CHOOSE A MENU OPTION ABOVE : ");
+            menuOption = sc.next();
+            System.out.println();
+        }
+
+        switch (menuOption){
+            case "g":
+            case "G":
+                generateWorkoutPlan(username,position,sc);
+                break;
+            case "-1":
+                System.out.println("                 ------------------------------");
+                System.out.println("                 |             EXIT !         |");
+                System.out.println("                 ------------------------------");
+                break;
+            default:
+                System.out.println("___");
+                break;
+        }
+    }
+
 
 }
