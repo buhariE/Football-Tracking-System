@@ -58,7 +58,7 @@ public class Menu {
         }
 
         // Check for duplicate username
-        while (Data.checkDuplicateUsername("src/users.txt", userName)) {
+        while (Data.checkDuplicateUsername("users.txt", userName)) {
             System.out.println("--------------------------------------------------------------------");
             System.out.println("Username already exists.");
             System.out.print("ENTER YOUR USERNAME: ");
@@ -76,7 +76,7 @@ public class Menu {
         String[] levels =levelChecker(validSkillSet,sc);
 
 
-        boolean success = Data.addUser("src/users.txt",userName, levels[0],levels[1]);
+        boolean success = Data.addUser("users.txt",userName, levels[0],levels[1]);
         if (success) {
             System.out.println("                 ------------------------------");
             System.out.println("                 |  REGISTERED SUCCESSFULLY!  |");
@@ -234,7 +234,7 @@ public class Menu {
         System.out.println("                 |    GOAL SET SUCCESSFULLY!   |");
         System.out.println("                 ------------------------------");
         String newinfo = Data.formatTrainigData(username,levels[0],levels[1],positions[position-1],frequency[workoutFrequency-1],duration);
-        Data.modifyUserInfo(username,newinfo,"src/users.txt");
+        Data.modifyUserInfo(username,newinfo,"users.txt");
 
         menuFunctionality(username,positions[position-1],sc);
     }
@@ -320,14 +320,15 @@ public class Menu {
     // displays a centered menu item
     public static void displayCenteredMenu(Scanner sc){
         System.out.println();
-        System.out.println();
-
-        System.out.println("                        |    MENU   |");
-        System.out.println("                 [G] Generate Workout Plan");
-        System.out.println("                 [L] Log Workout Progress");
-        System.out.println("                 [T] Track Progress");
-        System.out.println("                 [V] View Training History");
-        System.out.println("                [-1] Exit");
+        System.out.println("------------------------------------------------");
+        System.out.println("|                      MENU                    |");
+        System.out.println("------------------------------------------------");
+        System.out.println("| [G]  Generate Workout Plan                   |");
+        System.out.println("| [L]  Log Workout Progress                    |");
+        System.out.println("| [T]  Track Progress                          |");
+        System.out.println("| [V]  View Training History                   |");
+        System.out.println("| [-1] Exit                                    |");
+        System.out.println("------------------------------------------------");
         System.out.println();
 
 
@@ -417,9 +418,9 @@ public class Menu {
                 trackUserTrainingHistory(username,position);
                 break;
             case "-1":
-                System.out.println("                 ------------------------------");
-                System.out.println("                 |             EXIT !         |");
-                System.out.println("                 ------------------------------");
+                System.out.println("                 --------------------------------------------");
+                System.out.println("                 |             EXITED SUCCESSFULLY!         |");
+                System.out.println("                 --------------------------------------------");
                 break;
             default:
                 System.out.println("___");
