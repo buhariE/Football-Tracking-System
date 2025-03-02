@@ -2,6 +2,7 @@ import java.io.*;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.nio.file.StandardOpenOption;
+import java.sql.SQLOutput;
 import java.util.*;
 
 public class Data {
@@ -215,7 +216,11 @@ public class Data {
         }
         return values;
     }
-    public static HashMap<String, String> getUserDataMap(String FILE_PATH, String username) {
+    // this function reads user.txt and finds the user by matching username with the name
+    // it then converts the users ine into a hashmap <string, string>
+    // it then returns the users workout details if they are found
+    // i use this for retrieving user details in adjustworkoutgoalsAdvanced and intermediate
+    public static HashMap<String, String> getUserDatahashMap(String FILE_PATH, String username) {
         HashMap<String, String> userDataMap = new HashMap<>();
 
         try (BufferedReader br = new BufferedReader(new FileReader(FILE_PATH))) {
@@ -240,9 +245,13 @@ public class Data {
 
         return null; // Return null if user is not found
     }
-    // Get a specific field (value) from the user's HashMap
-    public static String getUserField(String FILE_PATH, String username, String fieldKey) {
-        HashMap<String, String> userData = getUserDataMap(FILE_PATH, username);
+    // Get a specific (value) from the user's HashMap
+    // instead of going through all the text.txt file it just looks for the value requested
+    // returns "n/a" if value does not exist
+    // uses getusermap to get all the details
+
+    public static String getUserDirect(String FILE_PATH, String username, String fieldKey) {
+        HashMap<String, String> userData = getUserDatahashMap(FILE_PATH, username);
         if (userData != null) {
             return userData.getOrDefault(fieldKey, "N/A"); // Return the field value or "N/A" if missing
         }
@@ -250,11 +259,13 @@ public class Data {
     }
 
     // Get only the user's Goal Level
+    // uses getuserdirect to go to that specific line in user.txt and gets the value of GoalLevel
     public static String getUserGoal(String FILE_PATH, String username) {
-        return getUserField(FILE_PATH, username, "GoalLevel");
+        return getUserDirect(FILE_PATH, username, "GoalLevel");
     }
+    // this works the same as advancedworkout goals but just adds 10 instead
     public static void adjustWorkoutForIntermediateGoal(String FILE_PATH, String username) {
-        HashMap<String, String> userData = getUserDataMap(FILE_PATH, username);
+        HashMap<String, String> userData = getUserDatahashMap(FILE_PATH, username);
 
         if (userData == null) {
             System.out.println("Error: User not found.");
@@ -302,7 +313,7 @@ public class Data {
         System.out.println("--------------------------------------------------");
         System.out.println("Workout Plan: " + workoutPlan);
         System.out.println("Frequency: " + workoutFrequency);
-        System.out.println("New Duration: " + duration + " mins");
+        System.out.println("New Duration: " + duration + 10 + " mins");
         System.out.println("--------------------------------------------------");
         System.out.println("Exercises:");
         for (String exercise : exercises) {
@@ -312,37 +323,35 @@ public class Data {
         System.out.println("To get to your goal of " + goalLevel + ", this is your new workout!");
         System.out.println("--------------------------------------------------");
     }
-    public static void adjustWorkoutForAdvancedGoal(String FILE_PATH, String username) {
-        HashMap<String, String> userData = getUserDataMap(FILE_PATH, username);
-
+    // this function reads hashmap and basically finds the duration the user input by going to the "key" duration and then increases duration by 20 mins with a max of 60 mins
+    // so for example if the user is training for 20 mins but wants to get to advanced they have to train for 40 mins per workout
+    public static void adjustWorkoutForAdvancedGoal(String FILE_PATH, String username, Scanner sc) throws Exception {
+        HashMap<String, String> userData = getUserDatahashMap(FILE_PATH, username);
+// making sure that the userdata exists so code does not crash
         if (userData == null) {
             System.out.println("Error: User not found.");
             return;
         }
 
-        // Retrieve relevant user details
+        // Retrieve details from hashmap
         String goalLevel = userData.getOrDefault("GoalLevel", "N/A");
         String workoutPlan = userData.getOrDefault("WorkoutPlan", "N/A");
         String workoutFrequency = userData.getOrDefault("WorkoutFrequency", "N/A");
-        String durationStr = userData.getOrDefault("Duration", "10").replaceAll("[^0-9]", ""); // Extract numbers
-
+        String durationStr = userData.getOrDefault("Duration", "10").replaceAll("[^0-9]", ""); // Extract only numbers
+       // if a user has not put in a duration
         if (durationStr.isEmpty()) {
             System.out.println("Error: Duration data is missing.");
             return;
         }
 
-        int duration = Integer.parseInt(durationStr); // Convert duration to integer
+        int duration = Integer.parseInt(durationStr); // Convert duration to integer so we can add 20
 
         // Adjust duration if goal is Advanced
-        if (goalLevel.equalsIgnoreCase("Advanced")) {
-            duration = Math.min(duration + 20, 60); // Increase by 20, max 60 minutes
+        if (getUserGoal(FILE_PATH,username).equals("Advanced")) {// might be unnecessary since trackusergoal handles this
+            duration = Math.min(duration + 20, 60); // Ensure max is 60 minutes
         }
 
-        // Get the original workout plan exercises
-        HashMap<String, String[]> allWorkouts = getWorkoutPlan();
-        String[] exercises = allWorkouts.getOrDefault(workoutPlan, new String[]{"No workout found"});
-
-        // Update users.txt with new duration
+        // Update users.txt with new the duration
         String updatedInfo = "UserName: " + username + ", StartingLevel: " +
                 userData.get("StartingLevel") + ", GoalLevel: " +
                 goalLevel + ", WorkoutPlan: " + workoutPlan +
@@ -355,22 +364,65 @@ public class Data {
             System.out.println("Error updating workout duration.");
         }
 
-        // Print updated workout plan
+        // Notify the user that their workout has been updated
         System.out.println("--------------------------------------------------");
         System.out.println("          Updated Workout Plan for " + username);
         System.out.println("--------------------------------------------------");
-        System.out.println("Workout Plan: " + workoutPlan);
-        System.out.println("Frequency: " + workoutFrequency);
-        System.out.println("New Duration: " + (duration + 20) + " mins");
+        System.out.println( );
+        System.out.println( "initial duration is" + duration +  " mins");
+        System.out.println("New Duration: to get to your goal you must be"+" "+ (duration) + " mins ");
         System.out.println("--------------------------------------------------");
-        System.out.println("Exercises:");
-        for (String exercise : exercises) {
-            System.out.println(" - " + exercise);
-        }
+        System.out.println("To get to your goal of Advanced, follow this workout!");
+        System.out.println("remember following the recommended workout duration is not mandatory but recommended ");
         System.out.println("--------------------------------------------------");
-        System.out.println("To get to your goal of Advanced, this is your new workout!");
-        System.out.println("--------------------------------------------------");
+
+        // Call generateWorkoutPlan with updated duration
+        Menu.generateWorkoutPlan(username, workoutPlan, sc);
     }
+    // this basically asks the user if they are following the recommended duration and if they are it asks them how much minutes they have completed
+    // then it divides by recommended duration and multiplies by 100 the displays the progress in percents
+    public static void TrackWorkoutProgress(int duration, String username, Scanner sc) throws Exception {
+        HashMap<String, String> userData = getUserDatahashMap("src/users.txt", username);
+
+        if (userData == null) {
+            System.out.println("Error: User not found.");
+            return;
+        }
+
+        String goalLevel = userData.getOrDefault("GoalLevel", "N/A");
+        String workoutPlan = userData.getOrDefault("WorkoutPlan", "N/A");
+        if (workoutPlan.equals("N/A")) {
+            System.out.println("System could not finda workout plan.");
+
+        }
+        Menu.generateWorkoutPlan(username, workoutPlan, sc);
+
+        System.out.println("are you following the recommended workout duration?(yes or no)");
+        String answer1 = sc.nextLine().toLowerCase().trim();
+        int recomduration = duration;
+        if (answer1.equals("yes") && goalLevel.equalsIgnoreCase("Advanced")) {
+            recomduration = Math.min(duration + 20, 60);
+        }
+        int completedduration = -1;
+        while (true) {
+            System.out.println("how many minutes have you completed in your workout?");
+            String answer2 = sc.nextLine().toLowerCase().trim();
+            try {
+                completedduration = Integer.parseInt(answer2);
+                if (completedduration >=0 && completedduration <= recomduration) {
+                    break;
+                } else {
+                    System.out.println("Error: You have entered an invalid workout duration. please enter a number between 0 amd " + recomduration);
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("invalid please enter integer ");
+            }
+        }
+        double progress = ((double) completedduration / recomduration) * 100;
+        System.out.println("Progress: " + progress);
+
+    }
+
 
 
 

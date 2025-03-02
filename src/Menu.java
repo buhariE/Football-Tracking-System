@@ -378,17 +378,29 @@ public class Menu {
         // user persistent data
 
     }
+    // all this function does is track the user goals so if this function is called it
+    //starts by storing the goal level the user input as a string and then
+    // basicaly if the goal is intermediate it calls intermediate goal function but if its advanced it calls the advanced goal function
+    // if somehow no goal was added then it shows no goal was found
+    // catch expection catchs the error and gives an option for debugging
     public static void trackUserGoal(String username,  Scanner sc, String FILE_PATH) {
-        String goalLevel = Data.getUserGoal(FILE_PATH, username);
-        if (goalLevel.equals("Intermediate")) {
-            Data.adjustWorkoutForIntermediateGoal(FILE_PATH, username);
-        }else if (goalLevel.equals("Advanced")) {
-            Data.adjustWorkoutForAdvancedGoal(FILE_PATH, username);
+        try {
+            String goalLevel = Data.getUserGoal(FILE_PATH, username);
 
-        }else {
-            System.out.println("no goal was found/given");
+            if (goalLevel.equalsIgnoreCase("Intermediate")) {
+                Data.adjustWorkoutForIntermediateGoal(FILE_PATH, username);
+            } else if (goalLevel.equalsIgnoreCase("Advanced")) {
+                Data.adjustWorkoutForAdvancedGoal(FILE_PATH, username, sc);
+            } else {
+                System.out.println("No goal was found.");
+            }
+
+        } catch (Exception e) {
+            System.out.println("An error occurred while tracking user goal: " + e.getMessage());
+            e.printStackTrace(); //  Prints the full error stack trace for debugging
         }
     }
+
 
 
     // Track History
@@ -423,6 +435,9 @@ public class Menu {
             case "T":
                 trackUserGoal(username,sc, "src/users.txt");
                 break;
+            case "l":
+                case "L":
+       //             Data.TrackWorkoutProgress(Duration, username, sc);
             case "-1":
                 System.out.println("                 ------------------------------");
                 System.out.println("                 |             EXIT !         |");
