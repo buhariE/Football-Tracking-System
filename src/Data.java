@@ -132,12 +132,13 @@ public class Data {
             String [] separation = line.split(",");
 
             if (separation.length >= 2) {
-                String userName = separation[0];
+                String userName = separation[0].split(" ")[1];
 
                 if (userName.equals(inputUsername.toLowerCase())){
                     br.close();
                     return true;
                 }
+                System.out.println(userName);
             }
             line = br.readLine();
         }
@@ -150,7 +151,7 @@ public class Data {
         try {
             File file = new File(filename);
             FileWriter userInfo = new FileWriter(file, true);
-            userInfo.write(userName.toLowerCase() + "," + skillLevel + "," + goalLevel +"\n");
+            userInfo.write("Username: "+userName.toLowerCase() + ", " +"StartingLevel: "+ skillLevel + ", " +"GoalLevel: "+ goalLevel +"\n");
             userInfo.close();
         }
         catch (Exception e){

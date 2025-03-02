@@ -72,6 +72,7 @@ public class Menu {
         validSkillSet.add("Intermediate");
         validSkillSet.add("Advanced");
 
+        // store user level
         String[] levels =levelChecker(validSkillSet,sc);
 
 
@@ -81,8 +82,7 @@ public class Menu {
             System.out.println("                 |  REGISTERED SUCCESSFULLY!  |");
             System.out.println("                 ------------------------------");
 
-            // Ask the user for their goal level.
-            // goal level
+
 
             // Captures user's goal data and store in users.txt file
             captureWorkoutData(sc,userName,levels);
@@ -120,7 +120,8 @@ public class Menu {
         System.out.println("CHOOSE YOUR POSITION");
         System.out.println("--------------------------------------------------------------------");
 
-        String[] positions = Data.getSkillAreas().keySet().toArray(new String[0]); // gets an array string from Data class containing pre-defined values of position
+        // gets an array string from Data class containing pre-defined values of position
+        String[] positions = Data.getSkillAreas().keySet().toArray(new String[0]);
         displayList(positions); // helper method to display position options to user
 
         int position;
@@ -327,6 +328,7 @@ public class Menu {
         System.out.println("                 [T] Track Progress");
         System.out.println("                 [V] View Training History");
         System.out.println("                [-1] Exit");
+        System.out.println();
 
 
     }
@@ -382,6 +384,14 @@ public class Menu {
 
     }
 
+    // Track History
+    public static void trackUserTrainingHistory(String username,String position){
+        System.out.println("--------------------------------------------------------------------");
+        System.out.println("View Training History >> "+position);
+        System.out.println("--------------------------------------------------------------------");
+        displayList(Data.getSkillAreas().get(position));
+    }
+
     // displays menu and allow user to select options, go back or exit menu
     public static void menuFunctionality(String username,String position,Scanner sc) throws Exception {
         displayCenteredMenu(sc);
@@ -401,6 +411,10 @@ public class Menu {
             case "g":
             case "G":
                 generateWorkoutPlan(username,position,sc);
+                break;
+            case "t":
+            case "T":
+                trackUserTrainingHistory(username,position);
                 break;
             case "-1":
                 System.out.println("                 ------------------------------");
