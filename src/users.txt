@@ -1,0 +1,18 @@
+UserName: andre, StartingLevel: Advanced, GoalLevel: N/A, WorkoutPlan: Defending, WorkoutFrequency: Daily, Duration: 25 mins
+UserName: sophia, StartingLevel: Beginner, GoalLevel: Advanced, WorkoutPlan: Defending, WorkoutFrequency: Bi-weekly, Duration: 25 mins
+Username: scott, StartingLevel: Advanced, GoalLevel: N/A
+UserName: scott, StartingLevel: Advanced, GoalLevel: N/A, WorkoutPlan: Defending, WorkoutFrequency: Weekly, Duration: 25 mins
+Username: geff12, StartingLevel: Beginner, GoalLevel: Intermediate
+Username: geff123, StartingLevel: Beginner, GoalLevel: Intermediate
+UserName: geff123, StartingLevel: Beginner, GoalLevel: Intermediate, WorkoutPlan: Defending, WorkoutFrequency: Weekly, Duration: 40 mins
+Username: geff234, StartingLevel: Beginner, GoalLevel: Intermediate
+UserName: geff234, StartingLevel: Beginner, GoalLevel: Intermediate, WorkoutPlan: Defending, WorkoutFrequency: Weekly, Duration: 40 mins
+Username: geffer34, StartingLevel: Beginner, GoalLevel: Intermediate
+UserName: geffer34, StartingLevel: Beginner, GoalLevel: Intermediate, WorkoutPlan: Attacking, WorkoutFrequency: Weekly, Duration: 40 mins
+UserName: geffer34, StartingLevel: Beginner, GoalLevel: Intermediate, WorkoutPlan: N/A, WorkoutFrequency: N/A, Duration: 20 mins
+Username: hgrf, StartingLevel: Intermediate, GoalLevel: Advanced
+UserName: hgrf, StartingLevel: Intermediate, GoalLevel: Advanced, WorkoutPlan: Attacking, WorkoutFrequency: Weekly, Duration: 56 mins
+UserName: hgrf, StartingLevel: Intermediate, GoalLevel: Advanced, WorkoutPlan: N/A, WorkoutFrequency: N/A, Duration: 30 mins
+Username: sdfg, StartingLevel: Intermediate, GoalLevel: Advanced
+UserName: sdfg, StartingLevel: Intermediate, GoalLevel: Advanced, WorkoutPlan: Attacking, WorkoutFrequency: Weekly, Duration: 30 mins
+UserName: sdfg, StartingLevel: Intermediate, GoalLevel: Advanced, WorkoutPlan: N/A, WorkoutFrequency: N/A, Duration: 30 mins
