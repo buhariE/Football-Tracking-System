@@ -380,15 +380,16 @@ public class Data {
         // Call generateWorkoutPlan with updated duration
         Menu.generateWorkoutPlan(username, workoutPlan, sc);
     }
-    // this basically asks the user if they are following the recommended duration and if they are it asks them how much minutes they have completed
-    // then it divides by recommended duration and multiplies by 100 the displays the progress in percents
+    // this function tracksworkoutprogress by first reading the text file and looking for the duration they have already entered
+    // it then asks the user how much of the workout they have completed and then calculates the percentage
+    // the user can then continue to check there progess for the workout or they can go back to main menu
     public static void trackworkoutprogress(String username,  Scanner sc) throws Exception {
         String[] user = Data.getuserData("src/users.txt", username);
-      int answer1;
+      // get the userposition and duration from text file
         String userPosition = user[3];
         String durationstr = user[5];
         int duration = 10;
-        try {
+        try {// convert the duration that we got from the text file to an int so we can use it for calculation
             duration = Integer.parseInt(durationstr.replaceAll("[^0-9]", ""));
         }catch (NumberFormatException e){
             System.out.println("Error: Duration data is missing.");
@@ -397,6 +398,7 @@ public class Data {
 
 
       int answer2;
+        // this loop asks the user for the amount of the workout they have completed so that we can use this as the numerator to divide by duration
       while (true){
           System.out.println(" out of " + duration +  " minutes, how long have you done your workout for");
           if (sc.hasNextInt()) {
@@ -412,6 +414,7 @@ public class Data {
           System.out.println("Error: Invalid entry.");
 
       }
+      // this calculates the percentage the user has of the workout and allows them to continue checking their progress or go back to menu
       while (true){
           double final_answer = ((double)answer2 / duration) * 100;
           System.out.println("--------------------------------------------");

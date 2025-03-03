@@ -433,12 +433,12 @@ public class Menu {
                 break;
             case "t":
             case "T":
-                trackUserGoal(username,sc, "src/users.txt");
+                trackUserGoal(username,sc, "src/users.txt");// still needs some work
                 break;
             case "l":
                 case "L":
 
-                    Data.trackworkoutprogress(username, sc);
+                    Data.trackworkoutprogress(username, sc);// calls track workout progress when L or l is entered
                     break;
             case "-1":
                 System.out.println("                 ------------------------------");
