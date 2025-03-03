@@ -138,7 +138,7 @@ public class Data {
                     br.close();
                     return true;
                 }
-                System.out.println(userName);
+//                System.out.println(userName);
             }
             line = br.readLine();
         }
@@ -170,8 +170,8 @@ public class Data {
 
             boolean userFound = false;
             for (int i = 0; i < lines.size(); i++) {
-                String[] parts = lines.get(i).split(" ", 2); // Split at first space
-                if (parts[0].contains(username)) {
+                String[] parts = lines.get(i).split(": ", 2); // Split at first ': '
+                if (parts[1].contains(username)) { // fixed user repetition storage bug
                     lines.set(i, newInfo); // Overwrite line
                     userFound = true;
                     break;

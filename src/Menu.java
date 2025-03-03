@@ -58,7 +58,7 @@ public class Menu {
         }
 
         // Check for duplicate username
-        while (Data.checkDuplicateUsername("src/users.txt", userName)) {
+        while (Data.checkDuplicateUsername("users.txt", userName)) {
             System.out.println("--------------------------------------------------------------------");
             System.out.println("Username already exists.");
             System.out.print("ENTER YOUR USERNAME: ");
@@ -76,7 +76,7 @@ public class Menu {
         String[] levels =levelChecker(validSkillSet,sc);
 
 
-        boolean success = Data.addUser("src/users.txt",userName, levels[0],levels[1]);
+        boolean success = Data.addUser("users.txt",userName, levels[0],levels[1]);
         if (success) {
             System.out.println("                 ------------------------------");
             System.out.println("                 |  REGISTERED SUCCESSFULLY!  |");
@@ -231,10 +231,10 @@ public class Menu {
 
         // milestone !
         System.out.println("                 ------------------------------");
-        System.out.println("                 |    GOAL SET SUCCESSFULLY!   |");
+        System.out.println("                 |    GOAL SET SUCCESSFULLY!  |");
         System.out.println("                 ------------------------------");
         String newinfo = Data.formatTrainigData(username,levels[0],levels[1],positions[position-1],frequency[workoutFrequency-1],duration);
-        Data.modifyUserInfo(username,newinfo,"src/users.txt");
+        Data.modifyUserInfo(username,newinfo,"users.txt");
 
         menuFunctionality(username,positions[position-1],sc);
     }
@@ -335,7 +335,7 @@ public class Menu {
 
     // menu item 'G' : displays workout details
     public static void generateWorkoutPlan(String username,String position,Scanner sc) throws Exception {
-        String[] user = Data.getuserData("src/users.txt",username);
+        String[] user = Data.getuserData("users.txt",username);
         assert user != null;
         String startLevel = user[1];
         String goalLevel = user[2];
