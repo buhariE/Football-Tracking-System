@@ -437,7 +437,9 @@ public class Menu {
                 break;
             case "l":
                 case "L":
-       //             Data.TrackWorkoutProgress(Duration, username, sc);
+
+                    Data.trackworkoutprogress(username, sc);
+                    break;
             case "-1":
                 System.out.println("                 ------------------------------");
                 System.out.println("                 |             EXIT !         |");

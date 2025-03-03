@@ -3,6 +3,7 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.nio.file.StandardOpenOption;
 import java.sql.SQLOutput;
+import java.time.Duration;
 import java.util.*;
 
 public class Data {
@@ -369,7 +370,7 @@ public class Data {
         System.out.println("          Updated Workout Plan for " + username);
         System.out.println("--------------------------------------------------");
         System.out.println( );
-        System.out.println( "initial duration is" + duration +  " mins");
+        System.out.println( "initial duration is" + duration + 20 +  " mins");
         System.out.println("New Duration: to get to your goal you must be"+" "+ (duration) + " mins ");
         System.out.println("--------------------------------------------------");
         System.out.println("To get to your goal of Advanced, follow this workout!");
@@ -381,45 +382,68 @@ public class Data {
     }
     // this basically asks the user if they are following the recommended duration and if they are it asks them how much minutes they have completed
     // then it divides by recommended duration and multiplies by 100 the displays the progress in percents
-    public static void TrackWorkoutProgress(int duration, String username, Scanner sc) throws Exception {
-        HashMap<String, String> userData = getUserDatahashMap("src/users.txt", username);
-
-        if (userData == null) {
-            System.out.println("Error: User not found.");
-            return;
+    public static void trackworkoutprogress(String username,  Scanner sc) throws Exception {
+        String[] user = Data.getuserData("src/users.txt", username);
+      int answer1;
+        String userPosition = user[3];
+        String durationstr = user[5];
+        int duration = 10;
+        try {
+            duration = Integer.parseInt(durationstr.replaceAll("[^0-9]", ""));
+        }catch (NumberFormatException e){
+            System.out.println("Error: Duration data is missing.");
         }
 
-        String goalLevel = userData.getOrDefault("GoalLevel", "N/A");
-        String workoutPlan = userData.getOrDefault("WorkoutPlan", "N/A");
-        if (workoutPlan.equals("N/A")) {
-            System.out.println("System could not finda workout plan.");
 
-        }
-        Menu.generateWorkoutPlan(username, workoutPlan, sc);
 
-        System.out.println("are you following the recommended workout duration?(yes or no)");
-        String answer1 = sc.nextLine().toLowerCase().trim();
-        int recomduration = duration;
-        if (answer1.equals("yes") && goalLevel.equalsIgnoreCase("Advanced")) {
-            recomduration = Math.min(duration + 20, 60);
-        }
-        int completedduration = -1;
-        while (true) {
-            System.out.println("how many minutes have you completed in your workout?");
-            String answer2 = sc.nextLine().toLowerCase().trim();
-            try {
-                completedduration = Integer.parseInt(answer2);
-                if (completedduration >=0 && completedduration <= recomduration) {
-                    break;
-                } else {
-                    System.out.println("Error: You have entered an invalid workout duration. please enter a number between 0 amd " + recomduration);
-                }
-            } catch (NumberFormatException e) {
-                System.out.println("invalid please enter integer ");
-            }
-        }
-        double progress = ((double) completedduration / recomduration) * 100;
-        System.out.println("Progress: " + progress);
+      int answer2;
+      while (true){
+          System.out.println(" out of " + duration +  " minutes, how long have you done your workout for");
+          if (sc.hasNextInt()) {
+          answer2 = sc.nextInt();
+          sc.nextLine();
+
+          if (answer2 <= duration && answer2 >= 0) {
+              break;
+          }
+          }else {
+              sc.nextLine();
+          }
+          System.out.println("Error: Invalid entry.");
+
+      }
+      while (true){
+          double final_answer = ((double)answer2 / duration) * 100;
+          System.out.println("--------------------------------------------");
+          System.out.println(" you have comepleted " + final_answer + "% of your workout.");
+          System.out.println("press '<' to restart, 's' to stop or ENTER to update progress" );
+          System.out.println("--------------------------------------------");
+          System.out.println("what is your choice?");
+          String choice = sc.nextLine().trim().toLowerCase();
+          if (choice.equals("s")) {
+              System.out.println("workout tracking stopped, Good job");
+              Menu. menuFunctionality(username, userPosition, sc);
+          }else if (choice.equals("<")) {
+              System.out.println("restarting workout progress tracking...\n");
+              trackworkoutprogress(username, sc);
+          }else {
+              System.out.println("enter additional minutes completed: ");
+              if (sc.hasNextInt()) {
+                  int additional = sc.nextInt();
+                  sc.nextLine();
+                  if (answer2 + additional <= duration ) {
+                      answer2 += additional;
+                  }else {
+                      System.out.println("error");
+                  }
+              }else {
+                  sc.nextLine();
+                  System.out.println("error");
+              }
+
+          }
+      }
+
 
     }
 
