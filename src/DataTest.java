@@ -4,6 +4,12 @@ import java.io.*;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.List;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.util.HashMap;
 
 public class DataTest {
 
@@ -87,6 +93,25 @@ public class DataTest {
 
         assertArrayEquals(new String[]{"alice", "Beginner", "Intermediate", "Attacking", "Weekly", "30"},
                 extractedData, "Extracted data should match expected values.");
+    }
+    private static final String TEST_FILE_PATH = "src/test_users.txt";
+    private void createTestFile() {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(TEST_FILE_PATH))){
+            writer.write("username: testuser, email: test@example.com, age: 25, country: Canada\n");
+            writer.write("username: anotheruser, email: another@example.com, age: 30, country: USA\n");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+    @Test
+    public void testgetuserdatahashmapvaliduser() {
+        createTestFile();
+        HashMap<String, String> result = Data.getUserDatahashMap(TEST_FILE_PATH, "testuser");
+        assertNotNull(result);
+        assertEquals("testuser", result.get("username"));
+        assertEquals("test@example.com", result.get("email"));
+        assertEquals("25", result.get("age"));
+        assertEquals("Canada", result.get("country"));
     }
 
 }

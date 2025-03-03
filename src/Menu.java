@@ -10,7 +10,7 @@ public class Menu {
         String initial = sc.nextLine();
 
         // Make sure that the system doesn't load before the user presses ENTER
-        while (!(initial.isEmpty())){
+        while (!(initial.isEmpty())) {
             System.out.print("PRESS ENTER TO CONTINUE");
             initial = sc.nextLine();
         }
@@ -30,7 +30,7 @@ public class Menu {
         String userName = sc.nextLine().trim().toLowerCase(); // Removes whitespace at the beginning and the end of the input
 
 
-        while(!(validateUsername(userName) == 0)) {
+        while (!(validateUsername(userName) == 0)) {
             switch (validateUsername(userName)) {
                 case 1:
                     System.out.println("--------------------------------------------------------------------");
@@ -73,7 +73,7 @@ public class Menu {
         validSkillSet.add("Advanced");
 
         // store user level
-        String[] levels =levelChecker(validSkillSet,sc);
+        String[] levels = levelChecker(validSkillSet, sc);
 
 
         boolean success = Data.addUser("users.txt",userName, levels[0],levels[1]);
@@ -85,10 +85,9 @@ public class Menu {
 
 
             // Captures user's goal data and store in users.txt file
-            captureWorkoutData(sc,userName,levels);
+            captureWorkoutData(sc, userName, levels);
 
-        }
-        else {
+        } else {
             System.out.println("--------------------------------------------");
             System.out.println("|  THERE WAS SOME ERROR STORING THE DATA.  |");
             System.out.println("--------------------------------------------");
@@ -222,8 +221,9 @@ public class Menu {
         int workoutFrequency;
 
         // conditions to ensure valid frequency option is selected
+        // conditions to ensure valid frequncy option is selected
         while (true) {
-            try{
+            try {
                 System.out.print("CHOOSE A FREQUENCY FOR WORKOUTS (1, 2 or 3): ");
                 workoutFrequency = Integer.parseInt(sc.nextLine());
                 // option has to be between 1 and 3, there are 3 options to select from.
@@ -478,15 +478,39 @@ public class Menu {
 
 
     }
+    // all this function does is track the user goals so if this function is called it
+    //starts by storing the goal level the user input as a string and then
+    // basicaly if the goal is intermediate it calls intermediate goal function but if its advanced it calls the advanced goal function
+    // if somehow no goal was added then it shows no goal was found
+    // catch expection catchs the error and gives an option for debugging
+    public static void trackUserGoal(String username,  Scanner sc, String FILE_PATH) {
+        try {
+            String goalLevel = Data.getUserGoal(FILE_PATH, username);
+
+            if (goalLevel.equalsIgnoreCase("Intermediate")) {
+                Data.adjustWorkoutForIntermediateGoal( username, sc);
+            } else if (goalLevel.equalsIgnoreCase("Advanced")) {
+                Data.adjustWorkoutForAdvancedGoal( username, sc);
+            } else {
+                System.out.println("No goal was found.");
+            }
+
+        } catch (Exception e) {
+            System.out.println("An error occurred while tracking user goal: " + e.getMessage());
+            e.printStackTrace(); //  Prints the full error stack trace for debugging
+        }
+    }
+
+
 
     /**
      * @param username String username
      * @param position String position
      */
     // Track History
-    public static void trackUserTrainingHistory(String username,String position){
+    public static void trackUserTrainingHistory(String username, String position) {
         System.out.println("--------------------------------------------------------------------");
-        System.out.println("View Training History >> "+position);
+        System.out.println("View Training History >> " + position);
         System.out.println("--------------------------------------------------------------------");
         displayList(Data.getSkillAreas().get(position));
     }
@@ -527,10 +551,15 @@ public class Menu {
             case "T":
                 trackUserTrainingHistory(username,position);
                 break;
-            case "-1": // exit case, closes the entire program and prints an exit message
-                System.out.println("                 --------------------------------------------");
-                System.out.println("                 |             EXITED SUCCESSFULLY!         |");
-                System.out.println("                 --------------------------------------------");
+            case "l":
+                case "L":
+
+                    Data.trackworkoutprogress(username, sc);// calls track workout progress when L or l is entered
+                    break;
+            case "-1":
+                System.out.println("                 ------------------------------");
+                System.out.println("                 |             EXIT !         |");
+                System.out.println("                 ------------------------------");
                 break;
             default:
                 System.out.println("___");
