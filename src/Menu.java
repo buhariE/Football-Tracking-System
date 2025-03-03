@@ -1,5 +1,3 @@
-import jdk.jfr.Frequency;
-
 import java.util.*;
 
 public class Menu {
@@ -231,6 +229,7 @@ public class Menu {
         int workoutFrequency; // Variable to store the user-selected frequency option
 
         // Loop until the user provides a valid frequency selection
+        label:
         while (true) {
                 // Prompt the user to choose a valid workout frequency (1, 2, or 3)
                 System.out.print("CHOOSE A FREQUENCY FOR WORKOUTS (1, 2, 3 OR 4): ");
@@ -241,34 +240,76 @@ public class Menu {
                 // If the user-selected frequency is within the valid range (1 to 4)
                 if (workoutFrequency >= 1 && workoutFrequency <= 4) {
 
-                    if (frequency[workoutFrequency - 1].equals("CUSTOM")){
-                        displayList(custom);
+                    switch (workoutFrequency) {
+                        case 2:
 
-                        while (true){
-                            System.out.print("CHOOSE A CUSTOM FREQUENCY (1, 2 OR 3): ");
+                            while (true) {
+                                System.out.print("HOW MANY DAYS DO YOU WANT TO WORKOUT " + frequency[workoutFrequency - 1] + "? ");
 
-                            int customFrequency;
+                                try {
+                                    int weekDays = Integer.parseInt(sc.nextLine());
 
-                            try{
-                                customFrequency = Integer.parseInt(sc.nextLine());
-
-                                if (customFrequency >= 1 && customFrequency <= 3){
-                                    System.out.print("HOW MANY DAYS DO YOU WANT TO WORKOUT "+ custom[customFrequency - 1]+"? ");
-                                    int customDays = Integer.parseInt(sc.nextLine());
-                                    break;
-                                }
-                                else {
-                                    // Display error message if the frequency is out-of-range
-                                    System.out.println("[!] INVALID INPUT. FREQUENCY MUST BE ANY ONE OF 1, 2 OR 3.");
+                                    if (weekDays >= 1 && weekDays <= 7) {
+                                        break;
+                                    } else {
+                                        System.out.println("[ ] INVALID INPUT. THE NUMBER OF DAYS SHOULD BE BETWEEN 1 AND 7.");
+                                    }
+                                } catch (NumberFormatException e) {
+                                    // Catch non-numeric input and display an error message
+                                    System.out.println("[!] INVALID INPUT. MAYBE YOU ARE MISSING A NUMBER?");
                                 }
                             }
-                            catch(NumberFormatException e) {
-                                // Catch non-numeric input and display an error message
-                                System.out.println("[!] INVALID INPUT. MAYBE YOU ARE MISSING A NUMBER?");
-                            }
-                        }
+                            break;
 
+                        case 3:
+
+                            while (true) {
+                                System.out.print("HOW MANY DAYS DO YOU WANT TO WORKOUT " + frequency[workoutFrequency - 1] + "? ");
+
+                                try {
+                                    int biWeekDays = Integer.parseInt(sc.nextLine());
+
+                                    if (biWeekDays >= 1 && biWeekDays <= 14) {
+                                        break;
+                                    } else {
+                                        System.out.println("[ ] INVALID INPUT. THE NUMBER OF DAYS SHOULD BE BETWEEN 1 AND 14.");
+                                    }
+                                } catch (NumberFormatException e) {
+                                    // Catch non-numeric input and display an error message
+                                    System.out.println("[!] INVALID INPUT. MAYBE YOU ARE MISSING A NUMBER?");
+                                }
+                            }
+                            break;
+
+                        case 4:
+                            displayList(custom);
+
+                            while (true) {
+                                System.out.print("CHOOSE A CUSTOM FREQUENCY (1, 2 OR 3): ");
+
+                                int customFrequency;
+
+                                try {
+                                    customFrequency = Integer.parseInt(sc.nextLine());
+
+                                    if (customFrequency >= 1 && customFrequency <= 3) {
+                                        System.out.print("HOW MANY DAYS DO YOU WANT TO WORKOUT " + custom[customFrequency - 1] + "? ");
+                                        int customDays = Integer.parseInt(sc.nextLine());
+                                        break;
+                                    }
+                                    else {
+                                        // Display error message if the frequency is out-of-range
+                                        System.out.println("[!] INVALID INPUT. FREQUENCY MUST BE ANY ONE OF 1, 2 OR 3.");
+                                    }
+                                } catch (NumberFormatException e) {
+                                    // Catch non-numeric input and display an error message
+                                    System.out.println("[!] INVALID INPUT. MAYBE YOU ARE MISSING A NUMBER?");
+                                }
+                            }
+
+                            break;
                     }
+
                     break; // Exit the loop if the frequency is valid
                 } else {
                     // Display error message if the frequency is out-of-range

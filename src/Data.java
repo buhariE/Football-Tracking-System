@@ -1,9 +1,5 @@
 import java.io.*;
-import java.nio.file.Files;
-import java.nio.file.Paths;
-import java.nio.file.StandardOpenOption;
-import java.sql.SQLOutput;
-import java.time.Duration;
+import java.nio.file.*;
 import java.util.*;
 
 public class Data {
@@ -292,7 +288,7 @@ public class Data {
     // in simple terms if the user has a goal of advance the need to train more often and for longer
     // this function then gives the user the option to end the system or go back to menu
     public static void adjustWorkoutForIntermediateGoal( String username, Scanner sc) throws Exception {
-        String[] user = Data.getuserData("src/users.txt", username);
+        String[] user = Data.getuserData("users.txt", username);
         String startLevel = user[1];
         String goalLevel = user[2];
         String userPosition = user[3];
@@ -354,7 +350,7 @@ public class Data {
     // in simple terms if the user has a goal of advance the need to train more often and for longer
     // this function then gives the user the option to end the system or go back to menu
     public static void adjustWorkoutForAdvancedGoal( String username, Scanner sc) throws Exception {
-        String[] user = Data.getuserData("src/users.txt", username);
+        String[] user = Data.getuserData("users.txt", username);
         String startLevel = user[1];
         String goalLevel = user[2];
         String userPosition = user[3];
@@ -417,7 +413,7 @@ public class Data {
     // it then asks the user how much of the workout they have completed and then calculates the percentage
     // the user can then continue to check there progess for the workout or they can go back to main menu
     public static void trackworkoutprogress(String username,  Scanner sc) throws Exception {
-        String[] user = Data.getuserData("src/users.txt", username);
+        String[] user = Data.getuserData("users.txt", username);
       // get the userposition and duration from text file
         String userPosition = user[3];
         String durationstr = user[5];
