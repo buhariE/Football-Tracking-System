@@ -41,10 +41,9 @@ public class Data {
     }
 
 
-
-
-
-
+    /**
+     * @return HashMap of training sets for each skill
+     */
     // hash maps to store workouts for skill area
     public static HashMap<String, String[]> getWorkoutPlan() {
         HashSet<String> processedSkills = new HashSet<>();
@@ -160,6 +159,12 @@ public class Data {
         }
     }
 
+    /**
+     * @param username String username to locate user on file
+     * @param newInfo String formatted information to be added to user
+     * @param FILE_PATH String relative file path of file to be written to
+     * @throws Exception catches exception
+     */
     //modify user data
     public static void modifyUserInfo(String username, String newInfo, String FILE_PATH) throws Exception {
         List<String> lines;
@@ -192,20 +197,32 @@ public class Data {
         }
 
     }
-        public static String[] getuserData(String FILE_PATH,String username) throws Exception {
-            try (BufferedReader br = new BufferedReader(new FileReader(FILE_PATH))) {
-                String line;
-                while ((line = br.readLine()) != null) {
-                    if (line.startsWith("UserName: " + username + ",")) { // Check if line starts with given username
-                        return extractUserInfo(line);
-                    }
-                }
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
-            return null;
-        }
 
+    /**
+     * @param FILE_PATH String relative path of file to be read
+     * @param username String username used to locate user
+     * @return String array of user information or null if user no-existent
+     * @throws Exception catches exception
+     */
+    public static String[] getuserData(String FILE_PATH,String username) throws Exception {
+        try (BufferedReader br = new BufferedReader(new FileReader(FILE_PATH))) {
+            String line;
+            while ((line = br.readLine()) != null) {
+                if (line.startsWith("UserName: " + username + ",")) { // Check if line starts with given username
+                    return extractUserInfo(line);
+                }
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
+
+    /**
+     * @param line String line read from a filer
+     * @return String array of read data from file
+     */
     public static String[] extractUserInfo(String line) {
         String[] keyValuePairs = line.split(", ");
         String[] values = new String[keyValuePairs.length];
