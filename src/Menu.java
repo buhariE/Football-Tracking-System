@@ -320,14 +320,15 @@ public class Menu {
     // displays a centered menu item
     public static void displayCenteredMenu(Scanner sc){
         System.out.println();
-        System.out.println();
-
-        System.out.println("                        |    MENU   |");
-        System.out.println("                 [G] Generate Workout Plan");
-        System.out.println("                 [L] Log Workout Progress");
-        System.out.println("                 [T] Track Progress");
-        System.out.println("                 [V] View Training History");
-        System.out.println("                [-1] Exit");
+        System.out.println("------------------------------------------------");
+        System.out.println("|                      MENU                    |");
+        System.out.println("------------------------------------------------");
+        System.out.println("| [G]  Generate Workout Plan                   |");
+        System.out.println("| [L]  Log Workout Progress                    |");
+        System.out.println("| [T]  Track Progress                          |");
+        System.out.println("| [V]  View Training History                   |");
+        System.out.println("| [-1] Exit                                    |");
+        System.out.println("------------------------------------------------");
         System.out.println();
 
 
@@ -417,9 +418,9 @@ public class Menu {
                 trackUserTrainingHistory(username,position);
                 break;
             case "-1":
-                System.out.println("                 ------------------------------");
-                System.out.println("                 |             EXIT !         |");
-                System.out.println("                 ------------------------------");
+                System.out.println("                 --------------------------------------------");
+                System.out.println("                 |             EXITED SUCCESSFULLY!         |");
+                System.out.println("                 --------------------------------------------");
                 break;
             default:
                 System.out.println("___");

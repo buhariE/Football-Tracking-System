@@ -28,7 +28,7 @@ public class DataTest {
     @Test
     void testCheckDuplicateUsername() throws Exception {
 
-        Data.storeDataToFile("src/test_users.txt", "Username: Brad11", "StartingLevel: Beginner","GoalLevel: N/A");
+        Data.storeDataToFile("src/test_users.txt", "Brad11", "Beginner","Advanced");
 
         assertTrue(Data.checkDuplicateUsername("src/test_users.txt", "BRad11")); // Duplicate Username
         assertFalse(Data.checkDuplicateUsername("src/test_users.txt", "Bradiee")); // New Username
