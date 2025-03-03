@@ -5,58 +5,7 @@ UserName: scott, StartingLevel: Advanced, GoalLevel: N/A, WorkoutPlan: Defending
 Username: geff12, StartingLevel: Beginner, GoalLevel: Intermediate
 Username: geff123, StartingLevel: Beginner, GoalLevel: Intermediate
 UserName: geff123, StartingLevel: Beginner, GoalLevel: Intermediate, WorkoutPlan: Defending, WorkoutFrequency: Weekly, Duration: 40 mins
-Username: geff234, StartingLevel: Beginner, GoalLevel: Intermediate
-UserName: geff234, StartingLevel: Beginner, GoalLevel: Intermediate, WorkoutPlan: Defending, WorkoutFrequency: Weekly, Duration: 40 mins
-Username: geffer34, StartingLevel: Beginner, GoalLevel: Intermediate
-UserName: geffer34, StartingLevel: Beginner, GoalLevel: Intermediate, WorkoutPlan: Attacking, WorkoutFrequency: Weekly, Duration: 40 mins
-UserName: geffer34, StartingLevel: Beginner, GoalLevel: Intermediate, WorkoutPlan: N/A, WorkoutFrequency: N/A, Duration: 20 mins
-Username: hgrf, StartingLevel: Intermediate, GoalLevel: Advanced
-UserName: hgrf, StartingLevel: Intermediate, GoalLevel: Advanced, WorkoutPlan: Attacking, WorkoutFrequency: Weekly, Duration: 56 mins
-UserName: hgrf, StartingLevel: Intermediate, GoalLevel: Advanced, WorkoutPlan: N/A, WorkoutFrequency: N/A, Duration: 30 mins
-Username: sdfg, StartingLevel: Intermediate, GoalLevel: Advanced
-UserName: sdfg, StartingLevel: Intermediate, GoalLevel: Advanced, WorkoutPlan: Attacking, WorkoutFrequency: Weekly, Duration: 30 mins
-UserName: sdfg, StartingLevel: Intermediate, GoalLevel: Advanced, WorkoutPlan: N/A, WorkoutFrequency: N/A, Duration: 30 mins
-Username: vgfrdt, StartingLevel: Beginner, GoalLevel: Intermediate
-UserName: vgfrdt, StartingLevel: Beginner, GoalLevel: Intermediate, WorkoutPlan: Attacking, WorkoutFrequency: Weekly, Duration: 30 mins
-Username: ghsud, StartingLevel: Beginner, GoalLevel: Advanced
-UserName: ghsud, StartingLevel: Beginner, GoalLevel: Advanced, WorkoutPlan: Attacking, WorkoutFrequency: Weekly, Duration: 30 mins
-Username: hsyuah, StartingLevel: Beginner, GoalLevel: Advanced
-UserName: hsyuah, StartingLevel: Beginner, GoalLevel: Advanced, WorkoutPlan: Attacking, WorkoutFrequency: Weekly, Duration: 40 mins
-UserName: hsyuah, StartingLevel: Beginner, GoalLevel: Advanced, WorkoutPlan: N/A, WorkoutFrequency: N/A, Duration: 30 mins
-Username: jnanfksd, StartingLevel: Beginner, GoalLevel: Advanced
-UserName: jnanfksd, StartingLevel: Beginner, GoalLevel: Advanced, WorkoutPlan: Attacking, WorkoutFrequency: Weekly, Duration: 30 mins
-UserName: jnanfksd, StartingLevel: Beginner, GoalLevel: Advanced, WorkoutPlan: N/A, WorkoutFrequency: N/A, Duration: 30 mins
-Username: jnnjks, StartingLevel: Beginner, GoalLevel: Advanced
-UserName: jnnjks, StartingLevel: Beginner, GoalLevel: Advanced, WorkoutPlan: Attacking, WorkoutFrequency: Weekly, Duration: 30 mins
-UserName: jnnjks, StartingLevel: Beginner, GoalLevel: Advanced, WorkoutPlan: N/A, WorkoutFrequency: N/A, Duration: 30 mins
-Username: vgdutry, StartingLevel: Beginner, GoalLevel: Advanced
-UserName: vgdutry, StartingLevel: Beginner, GoalLevel: Advanced, WorkoutPlan: Attacking, WorkoutFrequency: Weekly, Duration: 30 mins
-UserName: vgdutry, StartingLevel: Beginner, GoalLevel: Advanced, WorkoutPlan: N/A, WorkoutFrequency: N/A, Duration: 30 mins
-Username: kankd, StartingLevel: Beginner, GoalLevel: Advanced
-UserName: kankd, StartingLevel: Beginner, GoalLevel: Advanced, WorkoutPlan: Attacking, WorkoutFrequency: Weekly, Duration: 30 mins
-UserName: kankd, StartingLevel: Beginner, GoalLevel: Advanced, WorkoutPlan: N/A, WorkoutFrequency: N/A, Duration: 30 mins
-Username: bkasbf, StartingLevel: Beginner, GoalLevel: Advanced
-UserName: bkasbf, StartingLevel: Beginner, GoalLevel: Advanced, WorkoutPlan: Attacking, WorkoutFrequency: Weekly, Duration: 30 mins
-UserName: bkasbf, StartingLevel: Beginner, GoalLevel: Advanced, WorkoutPlan: N/A, WorkoutFrequency: N/A, Duration: 30 mins
-Username: hbyby, StartingLevel: Beginner, GoalLevel: Advanced
-UserName: hbyby, StartingLevel: Beginner, GoalLevel: Advanced, WorkoutPlan: Attacking, WorkoutFrequency: Bi-weekly, Duration: 40 mins
-Username: hvhbu, StartingLevel: Beginner, GoalLevel: Advanced
-UserName: hvhbu, StartingLevel: Beginner, GoalLevel: Advanced, WorkoutPlan: Attacking, WorkoutFrequency: Bi-weekly, Duration: 30 mins
-Username: hvugvi, StartingLevel: Beginner, GoalLevel: Advanced
-UserName: hvugvi, StartingLevel: Beginner, GoalLevel: Advanced, WorkoutPlan: Goal keeping, WorkoutFrequency: Weekly, Duration: 54 mins
-Username: gjvtuou, StartingLevel: Beginner, GoalLevel: Advanced
-UserName: gjvtuou, StartingLevel: Beginner, GoalLevel: Advanced, WorkoutPlan: Attacking, WorkoutFrequency: Bi-weekly, Duration: 40 mins
-Username: hvgyvu, StartingLevel: Beginner, GoalLevel: Advanced
-UserName: hvgyvu, StartingLevel: Beginner, GoalLevel: Advanced, WorkoutPlan: Attacking, WorkoutFrequency: Bi-weekly, Duration: 29 mins
-Username: gcuut, StartingLevel: Beginner, GoalLevel: Advanced
-UserName: gcuut, StartingLevel: Beginner, GoalLevel: Advanced, WorkoutPlan: Goal keeping, WorkoutFrequency: Bi-weekly, Duration: 30 mins
-Username: vguft, StartingLevel: Beginner, GoalLevel: Advanced
-UserName: vguft, StartingLevel: Beginner, GoalLevel: Advanced, WorkoutPlan: Attacking, WorkoutFrequency: Weekly, Duration: 30 mins
-Username: jfnjinew, StartingLevel: Beginner, GoalLevel: Advanced
-UserName: jfnjinew, StartingLevel: Beginner, GoalLevel: Advanced, WorkoutPlan: Attacking, WorkoutFrequency: Weekly, Duration: 20 mins
-Username: bhsbqub, StartingLevel: Beginner, GoalLevel: Advanced
-UserName: bhsbqub, StartingLevel: Beginner, GoalLevel: Advanced, WorkoutPlan: Attacking, WorkoutFrequency: Weekly, Duration: 30 mins
-Username: bhdsvquiyhfj, StartingLevel: Beginner, GoalLevel: Advanced
-UserName: bhdsvquiyhfj, StartingLevel: Beginner, GoalLevel: Advanced, WorkoutPlan: Attacking, WorkoutFrequency: Weekly, Duration: 30 mins
-Username: nfhbiw, StartingLevel: Beginner, GoalLevel: Intermediate
-UserName: nfhbiw, StartingLevel: Beginner, GoalLevel: Intermediate, WorkoutPlan: Attacking, WorkoutFrequency: Weekly, Duration: 30 mins
+Username: geffinter, StartingLevel: Beginner, GoalLevel: Intermediate
+UserName: geffinter, StartingLevel: Beginner, GoalLevel: Intermediate, WorkoutPlan: Attacking, WorkoutFrequency: Bi-weekly, Duration: 30 mins
+Username: geffadvan, StartingLevel: Intermediate, GoalLevel: Advanced
+UserName: geffadvan, StartingLevel: Intermediate, GoalLevel: Advanced, WorkoutPlan: Attacking, WorkoutFrequency: Bi-weekly, Duration: 30 mins

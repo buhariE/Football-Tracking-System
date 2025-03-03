@@ -388,9 +388,9 @@ public class Menu {
             String goalLevel = Data.getUserGoal(FILE_PATH, username);
 
             if (goalLevel.equalsIgnoreCase("Intermediate")) {
-                Data.adjustWorkoutForIntermediateGoal(FILE_PATH, username);
+                Data.adjustWorkoutForIntermediateGoal( username, sc);
             } else if (goalLevel.equalsIgnoreCase("Advanced")) {
-                Data.adjustWorkoutForAdvancedGoal(FILE_PATH, username, sc);
+                Data.adjustWorkoutForAdvancedGoal( username, sc);
             } else {
                 System.out.println("No goal was found.");
             }
