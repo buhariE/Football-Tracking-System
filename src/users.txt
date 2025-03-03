@@ -14,3 +14,4 @@ UserName: sdasas, StartingLevel: Advanced, GoalLevel: N/A, WorkoutPlan: Goal kee
 UserName: gdyribs, StartingLevel: Advanced, GoalLevel: N/A, WorkoutPlan: Goal keeping, WorkoutFrequency: Bi-weekly, Duration: 25 mins
 UserName: mario, StartingLevel: Advanced, GoalLevel: N/A, WorkoutPlan: Goal keeping, WorkoutFrequency: Bi-weekly, Duration: 25 mins
 UserName: sadert, StartingLevel: Advanced, GoalLevel: N/A, WorkoutPlan: Goal keeping, WorkoutFrequency: Bi-weekly, Duration: 25 mins
+UserName: geff, StartingLevel: Advanced, GoalLevel: N/A, WorkoutPlan: Defending, WorkoutFrequency: Bi-weekly, Duration: 25 mins
