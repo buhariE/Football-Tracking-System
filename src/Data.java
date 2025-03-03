@@ -24,13 +24,13 @@ public class Data {
     };
 
     // array of frequency of workout
-    public static String[] getfrequency() {
+    public static String[] getFrequency() {
         return workoutFrequency;
     }
 
 
     // store user goal information
-    public static String formatTrainigData(String username,String startLevel,String goalLevel,String workoutPLan,String workoutFrequency,int duration) {
+    public static String formatTrainingData(String username, String startLevel, String goalLevel, String workoutPLan, String workoutFrequency, int duration) {
         // might not need this later om
         formatedUserData.put("StartingLevel", startLevel);
         formatedUserData.put("GoalLevel", goalLevel);
