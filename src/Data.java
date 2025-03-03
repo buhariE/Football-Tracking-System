@@ -12,7 +12,8 @@ public class Data {
 
     private static HashMap<String, String[]> skillAreas = new HashMap<>();
     private static HashMap<String, String[]> workoutplan = new HashMap<>();
-    private static String[] workoutFrequency  = {"Daily", "Three times per week", "Weekly", "Bi-weekly"};
+    private static String[] workoutFrequency  = {"DAILY", "WEEKLY", "BI-WEEKLY", "CUSTOM"};
+    private static String[] customFrequency  = {"WEEKLY", "BI-WEEKLY", "MONTHLY"};
 
 
     // hash maps to store skills
@@ -26,6 +27,10 @@ public class Data {
     // array of frequency of workout
     public static String[] getFrequency() {
         return workoutFrequency;
+    }
+
+    public static String[] getCustomFrequency(){
+        return customFrequency;
     }
 
 
@@ -371,7 +376,6 @@ public class Data {
             }
             System.out.println("---------------------------------------");
         }
-
 
     }
     // this function uses getuserdata to get the data of the user and from that specific user it goes to the index of user and returns the value from that index
