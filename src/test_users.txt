@@ -1,1 +1,2 @@
-UserName: john, StartingLevel: Intermediate, GoalLevel: Advanced, WorkoutPlan: Attacking, WorkoutFrequency: Daily, Duration: 25
+username: testuser, email: test@example.com, age: 25, country: Canada
+username: anotheruser, email: another@example.com, age: 30, country: USA

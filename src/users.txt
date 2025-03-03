@@ -1,11 +1,1 @@
-UserName: andre, StartingLevel: Advanced, GoalLevel: N/A, WorkoutPlan: Defending, WorkoutFrequency: Daily, Duration: 25 mins
-UserName: sophia, StartingLevel: Beginner, GoalLevel: Advanced, WorkoutPlan: Defending, WorkoutFrequency: Bi-weekly, Duration: 25 mins
-Username: scott, StartingLevel: Advanced, GoalLevel: N/A
-UserName: scott, StartingLevel: Advanced, GoalLevel: N/A, WorkoutPlan: Defending, WorkoutFrequency: Weekly, Duration: 25 mins
-Username: geff12, StartingLevel: Beginner, GoalLevel: Intermediate
-Username: geff123, StartingLevel: Beginner, GoalLevel: Intermediate
-UserName: geff123, StartingLevel: Beginner, GoalLevel: Intermediate, WorkoutPlan: Defending, WorkoutFrequency: Weekly, Duration: 40 mins
-Username: geffinter, StartingLevel: Beginner, GoalLevel: Intermediate
-UserName: geffinter, StartingLevel: Beginner, GoalLevel: Intermediate, WorkoutPlan: Attacking, WorkoutFrequency: Bi-weekly, Duration: 30 mins
-Username: geffadvan, StartingLevel: Intermediate, GoalLevel: Advanced
-UserName: geffadvan, StartingLevel: Intermediate, GoalLevel: Advanced, WorkoutPlan: Attacking, WorkoutFrequency: Bi-weekly, Duration: 30 mins
+Username: password,  StartingLevel: Beginner, GoalLevel: Intermediate

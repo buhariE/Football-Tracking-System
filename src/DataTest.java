@@ -75,14 +75,14 @@ public class DataTest {
     void testGetUserData_ValidUser() throws Exception {
         String updatedUserInfo = "UserName: john, StartingLevel: Intermediate, GoalLevel: Advanced, WorkoutPlan: Attacking, WorkoutFrequency: Daily, Duration: 25";
         Data.modifyUserInfo("john", updatedUserInfo, "src/test_users.txt");
-        String[] userData = Data.getuserData("src/test_users.txt", "john");
+        String[] userData = Data.getUserData("src/test_users.txt", "john");
         assertNotNull(userData, "User data should not be null.");
         assertArrayEquals(new String[]{"john", "Intermediate", "Advanced", "Attacking", "Daily", "25"}, userData, "User data should match expected values.");
     }
 
     @Test
     void testGetUserData_UserNotFound() throws Exception {
-        String[] userData = Data.getuserData("src/test_users.txt", "unknownUser");
+        String[] userData = Data.getUserData("src/test_users.txt", "unknownUser");
         assertNull(userData, "Should return null for a user that does not exist.");
     }
 

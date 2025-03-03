@@ -195,7 +195,7 @@ public class Data {
         }
 
     }
-        public static String[] getuserData(String FILE_PATH,String username) throws Exception {
+        public static String[] getUserData(String FILE_PATH,String username) throws Exception {
             try (BufferedReader br = new BufferedReader(new FileReader(FILE_PATH))) {
                 String line;
                 while ((line = br.readLine()) != null) {
@@ -221,6 +221,14 @@ public class Data {
     // it then converts the users ine into a hashmap <string, string>
     // it then returns the users workout details if they are found
     // i use this for retrieving user details in adjustworkoutgoalsAdvanced and intermediate
+
+    /**
+     * Retrieves user data from a file and stores it in a HashMap.
+     *
+     * @param FILE_PATH The file path where user data is stored.
+     * @param username The username of the user whose data is being retrieved.
+     * @return A HashMap containing key-value pairs of user data, or null if the user is not found.
+     */
     public static HashMap<String, String> getUserDatahashMap(String FILE_PATH, String username) {
         HashMap<String, String> userDataMap = new HashMap<>();
 
@@ -251,6 +259,16 @@ public class Data {
     // returns "n/a" if value does not exist
     // uses getusermap to get all the details
 
+
+    /**
+     * Retrieves a specific field value for a user from a data file.
+     *
+     * @param FILE_PATH The file path where user data is stored.
+     * @param username The username of the user whose data is being retrieved.
+     * @param fieldKey The key for the specific field to retrieve.
+     * @return The field value if found, "N/A" if missing, or "User not found" if the username does not exist.
+     *  */
+
     public static String getUserDirect(String FILE_PATH, String username, String fieldKey) {
         HashMap<String, String> userData = getUserDatahashMap(FILE_PATH, username);
         if (userData != null) {
@@ -261,142 +279,32 @@ public class Data {
 
     // Get only the user's Goal Level
     // uses getuserdirect to go to that specific line in user.txt and gets the value of GoalLevel
+
+    /**
+     * Retrieves the goal level of a specific user from a data file.
+     *
+     * @param FILE_PATH The file path where user data is stored.
+     * @param username The username of the user whose goal level is being retrieved.
+     * @return The goal level of the specified user as a string.
+     */
     public static String getUserGoal(String FILE_PATH, String username) {
         return getUserDirect(FILE_PATH, username, "GoalLevel");
     }
-    // this works the same as advancedworkout goals but just adds 10 instead
-    // this function uses getuserdata to get the data of the user and from that specific user it goes to the index of user and returns the value from that index
-    // this information is then used to adjust the duration and frequency
-    // in simple terms if the user has a goal of advance the need to train more often and for longer
-    // this function then gives the user the option to end the system or go back to menu
-    public static void adjustWorkoutForIntermediateGoal( String username, Scanner sc) throws Exception {
-        String[] user = Data.getuserData("src/users.txt", username);
-        String startLevel = user[1];
-        String goalLevel = user[2];
-        String userPosition = user[3];
-        String frequency = user[4];
-        String durationstr = user[5];
-        System.out.println("-------------------------------------");
-            System.out.println("USERNAME :" + username );
-            System.out.println("START LEVEL :" + startLevel );
-            System.out.println("GOAL LEVEL :" + goalLevel );
-            System.out.println("USER POSITION :" + userPosition );
-        System.out.println("-------------------------------------");
-        System.out.println("to achieve your goal level of  " + goalLevel + " from " + startLevel);
 
-
-        int duration = 25;// initialize the duration incase we don't get a duration
-        try {// convert the duration that we got from the text file to an int so we can use it for calculation
-            duration = Integer.parseInt(durationstr.replaceAll("[^0-9]", ""));
-        }catch (NumberFormatException e){
-            System.out.println("Error: Duration data is missing.");
-        }
-        double new_duration = duration + 10;
-        System.out.println("your new duration is " + new_duration + " minutes");
-        if (frequency.equals("Weekly")) {
-            frequency = "Daily";
-            System.out.println("your new frequency to get to your goal is " + frequency);
-        }
-        if (frequency.equals("Bi-weekly")) {
-            String new_frequency = "Weekly";
-            System.out.println("your new frequency to get to your goal is " + new_frequency);
-        }else {
-            if (frequency.equals("Daily")) {
-                String new_daily = "Daily";
-                System.out.println("your new frequency to get to your goal is " + new_daily);
-            }
-        }
-
-        while (true) {
-            System.out.println("to return to menu enter '<' to end the progrom press 's' ");
-            System.out.println("what is your choice ");
-            String answer = sc.nextLine().toLowerCase().trim();
-
-            if (answer.equals("s")) {
-                System.out.println("enjoy your day");
-                return;
-            } else if (answer.equals("<")) {
-                Menu.menuFunctionality(username, userPosition, sc);
-                return;
-
-
-            }else {
-                System.out.println("Invalid answer. Try again.");
-            }
-            System.out.println("---------------------------------------");
-        }
-
-
-    }
-    // this function uses getuserdata to get the data of the user and from that specific user it goes to the index of user and returns the value from that index
-    // this information is then used to adjust the duration and frequency
-    // in simple terms if the user has a goal of advance the need to train more often and for longer
-    // this function then gives the user the option to end the system or go back to menu
-    public static void adjustWorkoutForAdvancedGoal( String username, Scanner sc) throws Exception {
-        String[] user = Data.getuserData("src/users.txt", username);
-        String startLevel = user[1];
-        String goalLevel = user[2];
-        String userPosition = user[3];
-        String frequency = user[4];
-        String durationstr = user[5];
-        System.out.println("-------------------------------------");
-        System.out.println("USERNAME :" + username );
-        System.out.println("START LEVEL :" + startLevel );
-        System.out.println("GOAL LEVEL :" + goalLevel );
-        System.out.println("USER POSITION :" + userPosition );
-        System.out.println("-------------------------------------");
-        System.out.println("to achieve your goal level of  " + goalLevel + " from "+ startLevel);
-
-
-        int duration = 25;// initialize the duration incase we don't get a duration
-        try {// convert the duration that we got from the text file to an int so we can use it for calculation
-            duration = Integer.parseInt(durationstr.replaceAll("[^0-9]", ""));
-        }catch (NumberFormatException e){
-            System.out.println("Error: Duration data is missing.");
-        }
-        double new_duration = duration + 20;
-        System.out.println("your new duration is " + new_duration + " minutes");
-        if (frequency.equals("Weekly")) {
-            frequency = "Daily";
-            System.out.println("your new frequency to get to your goal of " + goalLevel+ " is " + frequency );
-        }
-        if (frequency.equals("Bi-weekly")) {
-            String new_frequency = "Weekly";
-            System.out.println("your new frequency to get to your goal of " + goalLevel+ " is " + new_frequency);
-        }else {
-            if (frequency.equals("Daily")) {
-                String new_daily = "Daily";
-                System.out.println("your new frequency to get to your goal of " + goalLevel+ " is " + new_daily);
-            }
-        }
-
-        while (true) {
-            System.out.println("to return to menu enter '<' to end the progrom press 's' ");
-            System.out.println("what is your choice ");
-            String answer = sc.nextLine().toLowerCase().trim();
-
-            if (answer.equals("s")) {
-                System.out.println("enjoy your day");
-                return;
-            } else if (answer.equals("<")) {
-                Menu.menuFunctionality(username, userPosition, sc);
-                return;
-
-
-            }else {
-                System.out.println("Invalid answer. Try again.");
-            }
-            System.out.println("---------------------------------------");
-        }
-
-
-
-    }
-    // this function tracksworkoutprogress by first reading the text file and looking for the duration they have already entered
-    // it then asks the user how much of the workout they have completed and then calculates the percentage
-    // the user can then continue to check there progess for the workout or they can go back to main menu
-    public static void trackworkoutprogress(String username,  Scanner sc) throws Exception {
-        String[] user = Data.getuserData("src/users.txt", username);
+    /**
+     * Tracks the user's workout progress by prompting them to enter the duration of their completed workout.
+     * The method retrieves user data from a text file and calculates the percentage of the workout completed.
+     *  It provides options for the user to restart, stop, update progress, or return to the main menu.
+     *
+     * @param username The username of the user whose workout progress is being tracked.
+     * @param sc A Scanner object to read user input from the console.
+     * @throws Exception If there is an issue retrieving user data from the file.
+     */
+    // this function tracks the users progress by giving them the option to log their time pf the workout they have done
+    // from the workout the time the input example 20 mins, it is then divided by the duration they originally selected and
+    // gives the user a percentage of how much they have done. they also have an option to restart or continue to add minutes to their workout until it is at 100%
+    public static void trackWorkoutProgress(String username,  Scanner sc) throws Exception {
+        String[] user = Data.getUserData("users.txt", username);
       // get the userposition and duration from text file
         String userPosition = user[3];
         String durationstr = user[5];
@@ -411,8 +319,9 @@ public class Data {
 
       int answer2;
         // this loop asks the user for the amount of the workout they have completed so that we can use this as the numerator to divide by duration
+        System.out.println(" out of " + duration +  " minutes, how long have you done your workout for");
       while (true){
-          System.out.println(" out of " + duration +  " minutes, how long have you done your workout for");
+
           if (sc.hasNextInt()) {
           answer2 = sc.nextInt();
           sc.nextLine();
@@ -422,8 +331,10 @@ public class Data {
           }
           }else {
               sc.nextLine();
+              System.out.println("Error: Invalid entry. (enter an integer less than or equal to "+duration+")");
           }
-          System.out.println("Error: Invalid entry.");
+          System.out.println("---------------------------------------");
+
 
       }
       // this calculates the percentage the user has of the workout and allows them to continue checking their progress or go back to menu
@@ -431,32 +342,35 @@ public class Data {
           double final_answer = ((double)answer2 / duration) * 100;
           System.out.println("--------------------------------------------");
           System.out.println(" you have comepleted " + final_answer + "% of your workout.");
-          System.out.println("press '<' to restart, 's' to stop or ENTER to update progress" );
+          System.out.println("press 'r' to restart, 's' to stop, '<' to go back to menu or ENTER to update progress" );
           System.out.println("--------------------------------------------");
           System.out.println("what is your choice?");
           String choice = sc.nextLine().trim().toLowerCase();
           if (choice.equals("s")) {
               System.out.println("workout tracking stopped, Good job");
               Menu. menuFunctionality(username, userPosition, sc);
-          }else if (choice.equals("<")) {
+          }else if (choice.equals("r")) {
               System.out.println("restarting workout progress tracking...\n");
-              trackworkoutprogress(username, sc);
-          }else {
+              trackWorkoutProgress(username, sc);
+
+          }else if (choice.isEmpty()) {
               System.out.println("enter additional minutes completed: ");
               if (sc.hasNextInt()) {
                   int additional = sc.nextInt();
                   sc.nextLine();
                   if (answer2 + additional <= duration ) {
                       answer2 += additional;
-                  }else {
-                      System.out.println("error");
                   }
-              }else {
-                  sc.nextLine();
-                  System.out.println("error");
               }
 
+          }else if (choice.equals("<")) {
+              System.out.println("enjoy your day ");
+              Menu.menuFunctionality(username, userPosition, sc);
+
+          }else {
+              System.out.println("error, must be less than duration");
           }
+
       } 
 
 
