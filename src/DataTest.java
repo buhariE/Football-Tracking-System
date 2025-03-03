@@ -51,7 +51,7 @@ public class DataTest {
     void testModifyUserInfo_AddNewUser() throws Exception {
         // New user entry
         String newUser = "UserName: mike, StartingLevel: Advanced, GoalLevel: N/A, WorkoutPlan: Defending, WorkoutFrequency: Daily, Duration: 15";
-        Data.modifyUserInfo("mike", newUser, "src/test_users.txt");
+        Data.modifyUserInfo("mike", newUser, "test_users.txt",true);
 
         // Read file to check if the new user was added
         List<String> lines = Files.readAllLines(Paths.get("src/test_users.txt"));
@@ -62,7 +62,7 @@ public class DataTest {
     void testModifyUserInfo_UpdateExistingUser() throws Exception {
         // Update existing user's workout plan
         String updatedUserInfo = "UserName: john, StartingLevel: Intermediate, GoalLevel: Advanced, WorkoutPlan: Attacking, WorkoutFrequency: Daily, Duration: 25";
-        Data.modifyUserInfo("john", updatedUserInfo, "src/test_users.txt");
+        Data.modifyUserInfo("john", updatedUserInfo, "test_users.txt",true);
 
         // Read file to check if the existing user's data was updated
         List<String> lines = Files.readAllLines(Paths.get("src/test_users.txt"));
@@ -74,7 +74,7 @@ public class DataTest {
     @Test
     void testGetUserData_ValidUser() throws Exception {
         String updatedUserInfo = "UserName: john, StartingLevel: Intermediate, GoalLevel: Advanced, WorkoutPlan: Attacking, WorkoutFrequency: Daily, Duration: 25";
-        Data.modifyUserInfo("john", updatedUserInfo, "src/test_users.txt");
+        Data.modifyUserInfo("john", updatedUserInfo, "test_users.txt",true);
         String[] userData = Data.getuserData("src/test_users.txt", "john");
         assertNotNull(userData, "User data should not be null.");
         assertArrayEquals(new String[]{"john", "Intermediate", "Advanced", "Attacking", "Daily", "25"}, userData, "User data should match expected values.");

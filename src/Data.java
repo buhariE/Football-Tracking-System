@@ -12,7 +12,7 @@ public class Data {
 
     private static HashMap<String, String[]> skillAreas = new HashMap<>();
     private static HashMap<String, String[]> workoutplan = new HashMap<>();
-    private static String[] workoutFrequency  = {"Daily", "Weekly", "Bi-weekly"};
+    private static String[] workoutFrequency  = {"Daily", "Three times per week", "Weekly", "Bi-weekly"};
 
 
     // hash maps to store skills
@@ -106,22 +106,36 @@ public class Data {
     };
 
 
-
-
-
-
-
+    /**
+     * Adds a new user to the file if the username does not already exist.
+     *
+     * @param filename The name of the file where user data is stored.
+     * @param userName The username to be added.
+     * @param skillLevel The skill level of the user.
+     * @param goalSkill The skill goal of the user.
+     * @return true if the user was successfully added, false if the username already exists.
+     * @throws Exception If an error occurs during file operations.
+     */
     public static boolean addUser (String filename, String userName, String skillLevel,String goalSkill) throws Exception {
-        // Check if the username already exists
+        // Check if the username already exists in the file
         if (checkDuplicateUsername(filename, userName)){
             return false;
         }
 
-        // Add username if it does not exist
+        // Store the user data in the file if the username does not exist
         storeDataToFile(filename,userName, skillLevel,goalSkill);
-        return true;
+        return true; // Return true indicating successful addition of the user
     }
 
+
+    /**
+     * Reads the specified file and checks if a given username already exists.
+     *
+     * @param filename The name of the file containing user data.
+     * @param inputUsername The username to check for duplicates.
+     * @return true if the username already exists, false otherwise.
+     * @throws Exception
+     */
     // Read the file user.txt and checks for any Duplicate username
     public static boolean checkDuplicateUsername(String filename, String inputUsername) throws Exception {
 
@@ -140,7 +154,7 @@ public class Data {
                     br.close();
                     return true;
                 }
-//                System.out.println(userName);
+
             }
             line = br.readLine();
         }
@@ -165,26 +179,38 @@ public class Data {
     /**
      * @param username String username to locate user on file
      * @param newInfo String formatted information to be added to user
-     * @param FILE_PATH String relative file path of file to be written to
+     * @param filePath String relative file path of file to be written to
      * @throws Exception catches exception
      */
     //modify user data
-    public static void modifyUserInfo(String username, String newInfo, String FILE_PATH) throws Exception {
+    public static void modifyUserInfo(String username, String newInfo, String filePath, boolean overWrite) throws Exception {
         List<String> lines;
 
         try {
             // Read all lines from the file
-            lines = Files.readAllLines(Paths.get(FILE_PATH));
+            lines = Files.readAllLines(Paths.get(filePath));
 
             boolean userFound = false;
-            for (int i = 0; i < lines.size(); i++) {
-                String[] parts = lines.get(i).split(": ", 2); // Split at first ': '
-                if (parts[1].contains(username)) { // fixed user repetition storage bug
-                    lines.set(i, newInfo); // Overwrite line
-                    userFound = true;
-                    break;
+            if(overWrite){
+                for (int i = 0; i < lines.size(); i++) {
+                    String[] parts = lines.get(i).split(": ", 2); // Split at first ': '
+                    if (parts[1].contains(username)) { // fixed user repetition storage bug
+                        lines.set(i, newInfo); // Overwrite line
+                        userFound = true;
+                        break;
+                    }
+                }
+            } else {
+                for (int i = 0; i < lines.size(); i++) {
+                    String[] parts = lines.get(i).split(": ", 2); // Split at first ': '
+                    if (parts[1].contains(username)) { // fixed user repetition storage bug
+                        lines.set(i, lines.get(i)+", "+newInfo);
+                        userFound = true;
+                        break;
+                    }
                 }
             }
+
 
             if (!userFound) {
                 System.out.println("User not found. Adding new entry.");
@@ -192,7 +218,7 @@ public class Data {
             }
 
             // Write the modified lines back to the file
-            Files.write(Paths.get(FILE_PATH), lines, StandardOpenOption.TRUNCATE_EXISTING);
+            Files.write(Paths.get(filePath), lines, StandardOpenOption.TRUNCATE_EXISTING);
             System.out.println("User information updated successfully!");
 
         } catch (IOException e) {
@@ -234,6 +260,8 @@ public class Data {
         }
         return values;
     }
+
+
     // this function reads user.txt and finds the user by matching username with the name
     // it then converts the users ine into a hashmap <string, string>
     // it then returns the users workout details if they are found
@@ -281,13 +309,14 @@ public class Data {
     public static String getUserGoal(String FILE_PATH, String username) {
         return getUserDirect(FILE_PATH, username, "GoalLevel");
     }
+
     // this works the same as advancedworkout goals but just adds 10 instead
     // this function uses getuserdata to get the data of the user and from that specific user it goes to the index of user and returns the value from that index
     // this information is then used to adjust the duration and frequency
     // in simple terms if the user has a goal of advance the need to train more often and for longer
     // this function then gives the user the option to end the system or go back to menu
     public static void adjustWorkoutForIntermediateGoal( String username, Scanner sc) throws Exception {
-        String[] user = Data.getuserData("src/users.txt", username);
+        String[] user = Data.getuserData("users.txt", username);
         String startLevel = user[1];
         String goalLevel = user[2];
         String userPosition = user[3];
@@ -350,7 +379,7 @@ public class Data {
     // in simple terms if the user has a goal of advance the need to train more often and for longer
     // this function then gives the user the option to end the system or go back to menu
     public static void adjustWorkoutForAdvancedGoal( String username, Scanner sc) throws Exception {
-        String[] user = Data.getuserData("src/users.txt", username);
+        String[] user = Data.getuserData("users.txt", username);
         String startLevel = user[1];
         String goalLevel = user[2];
         String userPosition = user[3];
@@ -411,9 +440,9 @@ public class Data {
     }
     // this function tracksworkoutprogress by first reading the text file and looking for the duration they have already entered
     // it then asks the user how much of the workout they have completed and then calculates the percentage
-    // the user can then continue to check there progess for the workout or they can go back to main menu
+    // the user can then continue to check there progess for the workout, or they can go back to main menu
     public static void trackworkoutprogress(String username,  Scanner sc) throws Exception {
-        String[] user = Data.getuserData("src/users.txt", username);
+        String[] user = Data.getuserData("users.txt", username);
       // get the userposition and duration from text file
         String userPosition = user[3];
         String durationstr = user[5];

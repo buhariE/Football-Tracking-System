@@ -6,6 +6,7 @@ public class Menu {
         // Scanner object for reading user input from the console
         Scanner sc = new Scanner(System.in);
 
+//        System.out.println(Arrays.toString(skill));
         // Welcome message prompting the user to press ENTER to continue
         System.out.print("WELCOME TO SOCCER TRAINING SYSTEM! (PRESS ENTER)");
         String initial = sc.nextLine();
@@ -286,7 +287,7 @@ public class Menu {
                 duration); // The chosen duration in minutes
 
         // Write the formatted user data to the `users.txt` file to save their workout plan
-        Data.modifyUserInfo(username,newInfo,"users.txt");
+        Data.modifyUserInfo(username,newInfo,"users.txt",true);
 
         // Redirect the user to the main menu where they can choose further actions
         menuFunctionality(username,positions[position-1],sc);
@@ -426,6 +427,8 @@ public class Menu {
         System.out.println();
     }
 
+
+
     /**
      * Menu item 'G' : displays workout details
      * @param username String username
@@ -487,7 +490,7 @@ public class Menu {
                     displayList(Data.getWorkoutPlan().get(skillToExpand),duration); // Show the training exercises and duration
 
                     // Allow user to return to the previous menu
-                    System.out.println("Type '<' to go back: <");
+                    System.out.print("Type '<' to go back: ");
                     String back = sc.next();
 
                     while (!(back.equals("<"))) {
@@ -512,26 +515,36 @@ public class Menu {
             }
         }
     }
-    // all this function does is track the user goals so if this function is called it
-    //starts by storing the goal level the user input as a string and then
-    // basicaly if the goal is intermediate it calls intermediate goal function but if its advanced it calls the advanced goal function
-    // if somehow no goal was added then it shows no goal was found
-    // catch expection catchs the error and gives an option for debugging
-    public static void trackUserGoal(String username,  Scanner sc, String FILE_PATH) {
-        try {
-            String goalLevel = Data.getUserGoal(FILE_PATH, username);
 
+    /**
+     * Tracks the user's fitness goal and adjusts their workout accordingly
+     * @param username The name of the user whose goal is being tracked.
+     * @param sc The Scanner object for user input.
+     * @param filePath The file path where user goals are stored.
+     */
+    public static void trackUserGoal(String username,  Scanner sc, String filePath) {
+        try {
+            // Retrieve the user's goal level from the stored data
+            String goalLevel = Data.getUserGoal(filePath, username);
+
+            // Check the goal level and adjust the workout accordingly
             if (goalLevel.equalsIgnoreCase("Intermediate")) {
+                // Calls the method to adjust the workout for an intermediate-level goal
                 Data.adjustWorkoutForIntermediateGoal( username, sc);
             } else if (goalLevel.equalsIgnoreCase("Advanced")) {
+                // Calls the method to adjust the workout for an advanced-level goal
                 Data.adjustWorkoutForAdvancedGoal( username, sc);
             } else {
+                // If no valid goal is found, notify the user
                 System.out.println("No goal was found.");
             }
 
         } catch (Exception e) {
+            // Handle any exceptions that may occur during goal tracking
             System.out.println("An error occurred while tracking user goal: " + e.getMessage());
-            e.printStackTrace(); //  Prints the full error stack trace for debugging
+
+            //  Prints the full error stack trace for debugging
+            e.printStackTrace();
         }
     }
 
@@ -542,11 +555,12 @@ public class Menu {
      * @param username String representing the user's username
      * @param position String representing the user's position
      */
-    public static void trackUserTrainingHistory(String username,String position){
+    public static void trackUserTrainingHistory(String username,String position) throws Exception {
         System.out.println("--------------------------------------------------------------------");
         System.out.println("View Training History >> "+position);
         System.out.println("--------------------------------------------------------------------");
         displayList(Data.getSkillAreas().get(position)); // Retrieve the list of skill areas for the given position
+        Data.modifyUserInfo(username,"Test123","users.txt",false);
     }
 
     /**
@@ -562,7 +576,7 @@ public class Menu {
         displayCenteredMenu();
 
         // Define an array of valid menu options
-        String[] acceptableMenuOption = {"g", "l", "t","v","G","L","T","V","-1"};
+        String[] acceptableMenuOption = {"g", "l", "t","v","-1"};
 
         // Prompt the user to choose a menu option
         System.out.print("CHOOSE A MENU OPTION ABOVE : ");
@@ -586,21 +600,24 @@ public class Menu {
             case "g":
                 generateWorkoutPlan(username,position,sc); // Generate workout plan
                 break;
+            case "l":
+                Data.trackworkoutprogress(username, sc);// calls track workout progress when L or l is entered
+                break;
             case "t":
+                trackUserGoal(username,sc,"users.txt"); // Track training history
+                break;
+            case "v":
                 trackUserTrainingHistory(username,position); // Track training history
                 break;
-            case "l":
-                    Data.trackworkoutprogress(username, sc);// calls track workout progress when L or l is entered
-                    break;
             case "-1": // Exit case: closes the entire program and prints an exit message
                 System.out.println("                 --------------------------------------------");
                 System.out.println("                 |             EXITED SUCCESSFULLY!         |");
                 System.out.println("                 --------------------------------------------");
                 break;
-            default:
-                System.out.println("___");
-                break;
+
         }
+
+
     }
 
 }
