@@ -1,4 +1,3 @@
-import java.io.IOException;
 import java.util.*;
 
 public class Menu {
@@ -213,8 +212,8 @@ public class Menu {
         System.out.println("FREQUENCY FOR WORKOUTS");
         System.out.println("--------------------------------------------------------------------");
 
-        // call getfrequency method in Data.java, it has an array of predefined options displayed to the user
-        String[] frequency = Data.getfrequency();
+        // call getFrequency method in Data.java, it has an array of predefined options displayed to the user
+        String[] frequency = Data.getFrequency();
 
         // call helper function to display option in formatted form
         displayList(frequency);
@@ -272,9 +271,9 @@ public class Menu {
 
         // update user info in users.txt to reflect stored goal
         // first format the information in text friendly manner
-        String newinfo = Data.formatTrainigData(username,levels[0],levels[1],positions[position-1],frequency[workoutFrequency-1],duration);
+        String newInfo = Data.formatTrainingData(username,levels[0],levels[1],positions[position-1],frequency[workoutFrequency-1],duration);
         // then write to users.txt file to store data.
-        Data.modifyUserInfo(username,newinfo,"users.txt");
+        Data.modifyUserInfo(username,newInfo,"users.txt");
 
         menuFunctionality(username,positions[position-1],sc);
     }
