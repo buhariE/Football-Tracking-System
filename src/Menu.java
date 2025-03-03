@@ -241,7 +241,7 @@ public class Menu {
 
         // initialize variable to store duration input
         int duration;
-         // handle invalid  duration characters
+        // handle invalid  duration characters
         while (true) {
             try{
                 System.out.print("Enter number of minutes per Frequency (min: 10, Max: 60): ");
@@ -549,7 +549,7 @@ public class Menu {
                 break;
             case "t":
             case "T":
-                trackUserTrainingHistory(username,position);
+                trackUserGoal(username,sc,"users.txt");
                 break;
             case "l":
                 case "L":
