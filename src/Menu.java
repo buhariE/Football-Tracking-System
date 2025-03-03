@@ -1,3 +1,5 @@
+import jdk.jfr.Frequency;
+
 import java.util.*;
 
 public class Menu {
@@ -189,7 +191,7 @@ public class Menu {
             // Prompt the user two options:
             // 'e' - expand skill areas to see the specific exercises
             // 'c' - continue without expanding
-            System.out.print("[ ] Type 'e' to expand skill areas or 'c' to continue, then press ENTER: ");
+            System.out.print("[ ] TYPE 'e' TO EXPAND SKILL AREAS OR 'c' TO CONTINUE, THEN PRESS ENTER: ");
             expandWorkSet = sc.nextLine().toLowerCase(); // Read user input
 
             if (expandWorkSet.equals("e")){
@@ -217,8 +219,11 @@ public class Menu {
         System.out.println("FREQUENCY FOR WORKOUTS");
         System.out.println("--------------------------------------------------------------------");
 
-        // // Retrieve predefined workout frequency options from Data class which are stored in an array
+        // Retrieve predefined workout frequency options from Data class which are stored in an array
         String[] frequency = Data.getFrequency();
+
+        // Retrieve predefined custom frequency options from Data class which are stored in an array
+        String[] custom = Data.getCustomFrequency();
 
         // Display available workout frequency options in a formatted list
         displayList(frequency);
@@ -228,17 +233,46 @@ public class Menu {
         // Loop until the user provides a valid frequency selection
         while (true) {
                 // Prompt the user to choose a valid workout frequency (1, 2, or 3)
-                System.out.print("CHOOSE A FREQUENCY FOR WORKOUTS (1, 2 or 3): ");
+                System.out.print("CHOOSE A FREQUENCY FOR WORKOUTS (1, 2, 3 OR 4): ");
 
             try{
                 workoutFrequency = Integer.parseInt(sc.nextLine()); // Read user input and convert it to an integer
 
-                // If the user-selected frequency is within the valid range (1 to 3)
-                if (workoutFrequency >= 1 && workoutFrequency <= 3) {
+                // If the user-selected frequency is within the valid range (1 to 4)
+                if (workoutFrequency >= 1 && workoutFrequency <= 4) {
+
+                    if (frequency[workoutFrequency - 1].equals("CUSTOM")){
+                        displayList(custom);
+
+                        while (true){
+                            System.out.print("CHOOSE A CUSTOM FREQUENCY (1, 2 OR 3): ");
+
+                            int customFrequency;
+
+                            try{
+                                customFrequency = Integer.parseInt(sc.nextLine());
+
+                                if (customFrequency >= 1 && customFrequency <= 3){
+                                    System.out.print("HOW MANY DAYS DO YOU WANT TO WORKOUT "+ custom[customFrequency - 1]+"? ");
+                                    int customDays = Integer.parseInt(sc.nextLine());
+                                    break;
+                                }
+                                else {
+                                    // Display error message if the frequency is out-of-range
+                                    System.out.println("[!] INVALID INPUT. FREQUENCY MUST BE ANY ONE OF 1, 2 OR 3.");
+                                }
+                            }
+                            catch(NumberFormatException e) {
+                                // Catch non-numeric input and display an error message
+                                System.out.println("[!] INVALID INPUT. MAYBE YOU ARE MISSING A NUMBER?");
+                            }
+                        }
+
+                    }
                     break; // Exit the loop if the frequency is valid
                 } else {
                     // Display error message if the frequency is out-of-range
-                    System.out.println("[!] INVALID INPUT. FREQUENCY MUST BE ANY ONE OF 1, 2 OR 3.");
+                    System.out.println("[!] INVALID INPUT. FREQUENCY MUST BE ANY ONE OF 1, 2, 3 OR 4.");
                 }
             }catch(NumberFormatException e){
                 // Catch non-numeric input and display an error message
