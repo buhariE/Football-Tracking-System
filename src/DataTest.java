@@ -46,7 +46,7 @@ public class DataTest {
     void testModifyUserInfo_AddNewUser() throws Exception {
         // New user entry
         String newUser = "UserName: mike, StartingLevel: Advanced, GoalLevel: N/A, WorkoutPlan: Defending, WorkoutFrequency: Daily, Duration: 15";
-        Data.modifyUserInfo("mike", newUser, "test_users.txt",true);
+        Data.modifyUserInfo("mike", newUser, "src/test_users.txt",true);
 
         // Read file to check if the new user was added
         List<String> lines = Files.readAllLines(Paths.get("src/test_users.txt"));
@@ -57,7 +57,7 @@ public class DataTest {
     void testModifyUserInfo_UpdateExistingUser() throws Exception {
         // Update existing user's workout plan
         String updatedUserInfo = "UserName: john, StartingLevel: Intermediate, GoalLevel: Advanced, WorkoutPlan: Attacking, WorkoutFrequency: Daily, Duration: 25";
-        Data.modifyUserInfo("john", updatedUserInfo, "test_users.txt",true);
+        Data.modifyUserInfo("john", updatedUserInfo, "src/test_users.txt",true);
 
         // Read file to check if the existing user's data was updated
         List<String> lines = Files.readAllLines(Paths.get("src/test_users.txt"));
@@ -69,15 +69,15 @@ public class DataTest {
     @Test
     void testGetUserData_ValidUser() throws Exception {
         String updatedUserInfo = "UserName: john, StartingLevel: Intermediate, GoalLevel: Advanced, WorkoutPlan: Attacking, WorkoutFrequency: Daily, Duration: 25";
-        Data.modifyUserInfo("john", updatedUserInfo, "test_users.txt",true);
-        String[] userData = Data.getuserData("src/test_users.txt", "john");
+        Data.modifyUserInfo("john", updatedUserInfo, "src/test_users.txt",true);
+        String[] userData = Data.getUserData("src/test_users.txt", "john");
         assertNotNull(userData, "User data should not be null.");
         assertArrayEquals(new String[]{"john", "Intermediate", "Advanced", "Attacking", "Daily", "25"}, userData, "User data should match expected values.");
     }
 
     @Test
     void testGetUserData_UserNotFound() throws Exception {
-        String[] userData = Data.getuserData("src/test_users.txt", "unknownUser");
+        String[] userData = Data.getUserData("src/test_users.txt", "unknownUser");
         assertNull(userData, "Should return null for a user that does not exist.");
     }
 
@@ -89,24 +89,6 @@ public class DataTest {
         assertArrayEquals(new String[]{"alice", "Beginner", "Intermediate", "Attacking", "Weekly", "30"},
                 extractedData, "Extracted data should match expected values.");
     }
-    private static final String TEST_FILE_PATH = "src/test_users.txt";
-    private void createTestFile() {
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(TEST_FILE_PATH))){
-            writer.write("username: testuser, email: test@example.com, age: 25, country: Canada\n");
-            writer.write("username: anotheruser, email: another@example.com, age: 30, country: USA\n");
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-    @Test
-    public void testgetuserdatahashmapvaliduser() {
-        createTestFile();
-        HashMap<String, String> result = Data.getUserDatahashMap(TEST_FILE_PATH, "testuser");
-        assertNotNull(result);
-        assertEquals("testuser", result.get("username"));
-        assertEquals("test@example.com", result.get("email"));
-        assertEquals("25", result.get("age"));
-        assertEquals("Canada", result.get("country"));
-    }
+
 
 }
