@@ -1,1 +1,0 @@
-UserName: holaamigo69, StartingLevel: Advanced, GoalLevel: N/A, WorkoutPlan: Attacking, WorkoutFrequency: CUSTOM, Duration: 40 mins

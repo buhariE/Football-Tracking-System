@@ -6,7 +6,6 @@ public class Menu {
         // Scanner object for reading user input from the console
         Scanner sc = new Scanner(System.in);
 
-//        System.out.println(Arrays.toString(skill));
         // Welcome message prompting the user to press ENTER to continue
         System.out.print("WELCOME TO SOCCER TRAINING SYSTEM! (PRESS ENTER)");
         String initial = sc.nextLine();
@@ -150,36 +149,17 @@ public class Menu {
 
         // Ensure the user selects a valid position (1, 2, or 3)
         int position; // Initialize position variable that stores the user input
-        while (true) {
-                // Prompt the user to select a position
-                System.out.print("CHOOSE A VALID POSITION (1, 2 or 3): ");
-
-            try {
-                position = Integer.parseInt(sc.nextLine()); // Read the user input and convert it to an integer.
-
-                // Check if the entered position is within the valid range (1, 2, or 3)
-                if (position >= 1 && position <= 3) {
-                    break; // Exit the loop if valid
-                }
-                else {
-                    // Display an error message if the input is invalid
-                    System.out.println("[!] INVALID INPUT. POSITION MUST BE ANY ONE OF 1, 2 OR 3.");
-                }
-
-            } catch (NumberFormatException e) {
-                // Catch invalid non-integer input and display an error message
-                System.out.println("[!] INVALID INPUT. MAYBE YOU ARE MISSING A NUMBER?");
-            }
-        }
+        position = getValidIntegerInRange(sc, "CHOOSE A VALID POSITION ", 1, 3);
 
 
         // Store the selected position and display available workout sets
         String levelName = positions[position - 1]; // Get the position name based on user input
         String[] workSets = Data.getSkillAreas().get(levelName); // Call getSkillAreas() and pass the stored value of levelName
         System.out.println("--------------------------------------------------------------------");
-        System.out.println("                           "+levelName);
+        System.out.println("                           "+levelName.toUpperCase());
         System.out.println("--------------------------------------------------------------------");
         System.out.println("[ ] YOUR POSITION HAS THE FOLLOWING WORKOUT SET");
+        System.out.println();
         displayList(workSets); // Display the list of workout sets for the selected position
 
         // Option to expand workout areas to see detailed skill sets
@@ -190,13 +170,14 @@ public class Menu {
             // Prompt the user two options:
             // 'e' - expand skill areas to see the specific exercises
             // 'c' - continue without expanding
+            System.out.println();
             System.out.print("[ ] TYPE 'e' TO EXPAND SKILL AREAS OR 'c' TO CONTINUE, THEN PRESS ENTER: ");
             expandWorkSet = sc.nextLine().toLowerCase(); // Read user input
 
             if (expandWorkSet.equals("e")){
                 // If the user chose to expand and view more details about skill areas
                 System.out.println("--------------------------------------------------------------------");
-                System.out.println("                           "+levelName);
+                System.out.println("                           "+levelName.toUpperCase());
                 System.out.println("--------------------------------------------------------------------");
 
                 // Call helper function to display expanded workout details for each skill area
@@ -220,134 +201,60 @@ public class Menu {
 
         // Retrieve predefined workout frequency options from Data class which are stored in an array
         String[] frequency = Data.getFrequency();
+        System.out.println();
 
         // Retrieve predefined custom frequency options from Data class which are stored in an array
         String[] custom = Data.getCustomFrequency();
 
-        // Display available workout frequency options in a formatted list
-        displayList(frequency);
+        displayList(frequency); // Display available workout frequency options in a formatted list
+        System.out.println();
+        int workoutFrequency = getValidIntegerInRange(sc, "CHOOSE A FREQUENCY FOR WORKOUTS ", 1, 4);
 
-        int workoutFrequency; // Variable to store the user-selected frequency option
+        String selectedFrequency = frequency[workoutFrequency - 1];
 
-        // Loop until the user provides a valid frequency selection
+        int workoutDays = 0;
 
-        while (true) {
-                // Prompt the user to choose a valid workout frequency (1, 2, or 3)
-                System.out.print("CHOOSE A FREQUENCY FOR WORKOUTS (1, 2, 3 OR 4): ");
+        switch (workoutFrequency){
+            case 2:
+                System.out.println("--------------------------------------------------------------------");
+                workoutDays = getValidIntegerInRange(sc, "ENTER THE NUMBER OF DAYS THAT YOU WANT TO WORKOUT "+selectedFrequency + "? ",1, 7);
+                break;
+            case 3:
+                System.out.println("--------------------------------------------------------------------");
+                workoutDays = getValidIntegerInRange(sc, "ENTER THE NUMBER OF DAYS THAT YOU WANT TO WORKOUT " + selectedFrequency + "? ", 1, 14);
+                break;
+            case 4:
+                System.out.println("--------------------------------------------------------------------");
+                System.out.println("CUSTOM FREQUENCY OPTIONS");
+                System.out.println("--------------------------------------------------------------------");
+                displayList(custom);
+                System.out.println();
+                int customFrequency = getValidIntegerInRange(sc, "CHOOSE A CUSTOM FREQUENCY ", 1, 3);
+                selectedFrequency = custom[customFrequency - 1];
 
-            try{
-                workoutFrequency = Integer.parseInt(sc.nextLine()); // Read user input and convert it to an integer
-
-                // If the user-selected frequency is within the valid range (1 to 4)
-                if (workoutFrequency >= 1 && workoutFrequency <= 4) {
-
-                    switch (workoutFrequency) {
-                        case 2:
-
-                            while (true) {
-                                System.out.print("HOW MANY DAYS DO YOU WANT TO WORKOUT " + frequency[workoutFrequency - 1] + "? ");
-
-                                try {
-                                    int weekDays = Integer.parseInt(sc.nextLine());
-
-                                    if (weekDays >= 1 && weekDays <= 7) {
-                                        break;
-                                    } else {
-                                        System.out.println("[ ] INVALID INPUT. THE NUMBER OF DAYS SHOULD BE BETWEEN 1 AND 7.");
-                                    }
-                                } catch (NumberFormatException e) {
-                                    // Catch non-numeric input and display an error message
-                                    System.out.println("[!] INVALID INPUT. MAYBE YOU ARE MISSING A NUMBER?");
-                                }
-                            }
-                            break;
-
-                        case 3:
-
-                            while (true) {
-                                System.out.print("HOW MANY DAYS DO YOU WANT TO WORKOUT " + frequency[workoutFrequency - 1] + "? ");
-
-                                try {
-                                    int biWeekDays = Integer.parseInt(sc.nextLine());
-
-                                    if (biWeekDays >= 1 && biWeekDays <= 14) {
-                                        break;
-                                    } else {
-                                        System.out.println("[ ] INVALID INPUT. THE NUMBER OF DAYS SHOULD BE BETWEEN 1 AND 14.");
-                                    }
-                                } catch (NumberFormatException e) {
-                                    // Catch non-numeric input and display an error message
-                                    System.out.println("[!] INVALID INPUT. MAYBE YOU ARE MISSING A NUMBER?");
-                                }
-                            }
-                            break;
-
-                        case 4:
-                            displayList(custom);
-
-                            while (true) {
-                                System.out.print("CHOOSE A CUSTOM FREQUENCY (1, 2 OR 3): ");
-
-                                int customFrequency;
-
-                                try {
-                                    customFrequency = Integer.parseInt(sc.nextLine());
-
-                                    if (customFrequency >= 1 && customFrequency <= 3) {
-                                        System.out.print("HOW MANY DAYS DO YOU WANT TO WORKOUT " + custom[customFrequency - 1] + "? ");
-                                        int customDays = Integer.parseInt(sc.nextLine());
-                                        break;
-                                    }
-                                    else {
-                                        // Display error message if the frequency is out-of-range
-                                        System.out.println("[!] INVALID INPUT. FREQUENCY MUST BE ANY ONE OF 1, 2 OR 3.");
-                                    }
-                                } catch (NumberFormatException e) {
-                                    // Catch non-numeric input and display an error message
-                                    System.out.println("[!] INVALID INPUT. MAYBE YOU ARE MISSING A NUMBER?");
-                                }
-                            }
-
-                            break;
-                    }
-
-                    break; // Exit the loop if the frequency is valid
-                } else {
-                    // Display error message if the frequency is out-of-range
-                    System.out.println("[!] INVALID INPUT. FREQUENCY MUST BE ANY ONE OF 1, 2, 3 OR 4.");
+                switch (customFrequency) {
+                    case 1:
+                        System.out.println("--------------------------------------------------------------------");
+                        workoutDays = getValidIntegerInRange(sc, "ENTER THE NUMBER OF DAYS THAT YOU WANT TO WORKOUT " + selectedFrequency + "? ", 1, 7);
+                        break;
+                    case 2:
+                        System.out.println("--------------------------------------------------------------------");
+                        workoutDays = getValidIntegerInRange(sc, "ENTER THE NUMBER OF DAYS THAT YOU WANT TO WORKOUT " + selectedFrequency + "? ", 1, 14);
+                        break;
+                    case 3:
+                        System.out.println("--------------------------------------------------------------------");
+                        workoutDays = getValidIntegerInRange(sc, "ENTER THE NUMBER OF DAYS THAT YOU WANT TO WORKOUT " + selectedFrequency + "? ", 1, 30);
+                        break;
                 }
-            }catch(NumberFormatException e){
-                // Catch non-numeric input and display an error message
-                System.out.println("[!] INVALID INPUT. MAYBE YOU ARE MISSING A NUMBER?");
-            }
         }
 
-        // initialize variable to store duration input
-        int duration;
-        // handle invalid  duration characters
-        while (true) {
-            // Prompt the user to enter the minutes in number
-            System.out.print("ENTER THE NUMBER OF MINUTES PER FREQUENCY (MIN: 10, MAX: 60): ");
-
-            try{
-                duration = Integer.parseInt(sc.nextLine()); // Read user input and convert it to an integer
-
-                // Check if duration entered is between 10 and 60 minutes
-                if (duration >= 10 && duration <= 60) {
-                    break; // Exit the loop if the duration is valid
-                } else {
-                    // Display error message if the duration is out-of-range
-                    System.out.println("[!] INVALID INPUT. DURATION MUST BE BETWEEN 10 AND 60 MINUTES");
-                }
-
-            } catch (NumberFormatException e) {
-                // Catch non-numeric input and display an error message
-                System.out.println("[!] INVALID INPUT. MAYBE YOU ARE MISSING A NUMBER?");
-            }
-        }
+        System.out.println("--------------------------------------------------------------------");
+        int duration; // Initialize variable to store duration of each workout
+        duration = getValidIntegerInRange(sc, "ENTER THE NUMBER OF MINUTES PER FREQUENCY ", 10, 60);
 
 
         // Milestone! The user has successfully set their workout goal!
+        System.out.println();
         System.out.println("                 ------------------------------");
         System.out.println("                 |    GOAL SET SUCCESSFULLY!  |");
         System.out.println("                 ------------------------------");
@@ -430,6 +337,35 @@ public class Menu {
                 break;
         }
         return outputMessage;
+    }
+
+    /**
+     * Prompts the user for a number within a specified range and validates input.
+     *
+     * @param sc Scanner object for user input
+     * @param prompt The message to display when asking for input
+     * @param min Minimum allowed value
+     * @param max Maximum allowed value
+     * @return A valid integer within the specified range
+     */
+    public static int getValidIntegerInRange(Scanner sc, String prompt, int min, int max) {
+        int value;
+
+        while (true) {
+            System.out.print(prompt + "(" + min + "-" + max + "): ");
+
+            try {
+                value = Integer.parseInt(sc.nextLine());
+
+                if (value >= min && value <= max) {
+                    return value;
+                } else {
+                    System.out.println("[!] INVALID INPUT. PLEASE ENTER A NUMBER BETWEEN " + min + " AND " + max + ".");
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("[!] INVALID INPUT. MAYBE YOU ARE MISSING A NUMBER?");
+            }
+        }
     }
 
     /**
@@ -655,7 +591,7 @@ public class Menu {
 
         // Prompt the user to choose a menu option
         System.out.print("CHOOSE A MENU OPTION ABOVE : ");
-        String menuOption = sc.next();
+        String menuOption = sc.next().toLowerCase();
 
         // Loop to handle invalid menu selections
         while (!(Arrays.asList(acceptableMenuOption).contains(menuOption))) {
@@ -671,7 +607,7 @@ public class Menu {
         }
 
         // switch handles menu selection, menu options are case in-sensitive
-        switch (menuOption.toLowerCase()){
+        switch (menuOption){
             case "g":
                 generateWorkoutPlan(username,position,sc); // Generate workout plan
                 break;
@@ -834,8 +770,6 @@ public class Menu {
             }
 
         }
-
-
 
     }
 }
