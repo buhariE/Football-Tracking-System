@@ -1,3 +1,4 @@
+import java.time.LocalDate;
 import java.util.*;
 
 public class Menu {
@@ -491,12 +492,13 @@ public class Menu {
     public static void displayCenteredMenu(){
         System.out.println();
         System.out.println("------------------------------------------------");
-        System.out.println("|                      MENU                    |");
+        System.out.println("|                    MENU                      |");
         System.out.println("------------------------------------------------");
         System.out.println("| [G]  Generate Workout Plan                   |");
         System.out.println("| [L]  Log Workout Progress                    |");
         System.out.println("| [T]  Track Progress                          |");
         System.out.println("| [V]  View Training History                   |");
+        System.out.println("| [R]  Generate Activity Report                |");
         System.out.println("| [-1] Exit                                    |");
         System.out.println("------------------------------------------------");
         System.out.println();
@@ -576,9 +578,8 @@ public class Menu {
                     // Recursively call the function to regenerate the workout plan menu
                     generateWorkoutPlan(username,position,sc);
                     break;
-                }
+                } else if (trainingSet == -1){
                 // If user chooses -1, return to the main menu
-                else if (trainingSet == -1){
                     menuFunctionality(username,userPosition,sc);
                     break;
                 } else {
@@ -651,11 +652,11 @@ public class Menu {
         displayCenteredMenu();
 
         // Define an array of valid menu options
-        String[] acceptableMenuOption = {"g", "l", "t","v","-1"};
+        String[] acceptableMenuOption = {"g", "l", "t","v","r","-1"};
 
         // Prompt the user to choose a menu option
         System.out.print("CHOOSE A MENU OPTION ABOVE : ");
-        String menuOption = sc.next();
+        String menuOption = sc.nextLine().toLowerCase();
 
         // Loop to handle invalid menu selections
         while (!(Arrays.asList(acceptableMenuOption).contains(menuOption))) {
@@ -671,18 +672,21 @@ public class Menu {
         }
 
         // switch handles menu selection, menu options are case in-sensitive
-        switch (menuOption.toLowerCase()){
+        switch (menuOption){
             case "g":
                 generateWorkoutPlan(username,position,sc); // Generate workout plan
                 break;
             case "l":
-                Data.trackWorkoutProgress(username, sc);// calls track workout progress when L or l is entered
+                trackWorkoutProgress(username, sc);// calls track workout progress when L or l is entered
                 break;
             case "t":
                 trackUserGoal(username,sc,"users.txt"); // Track training history
                 break;
             case "v":
                 trackUserTrainingHistory(username,position); // Track training history
+                break;
+            case "r":
+                System.out.println("Generate Activity reports");
                 break;
             case "-1": // Exit case: closes the entire program and prints an exit message
                 System.out.println("                 --------------------------------------------");
@@ -691,6 +695,143 @@ public class Menu {
                 break;
 
         }
+    }
+
+    public static void trackWorkoutProgress(String username,  Scanner sc) throws Exception {
+        String[] user = Data.getUserData("users.txt", username);
+        String userPosition = user[3];
+        int duration = Integer.parseInt(user[5].replaceAll("[^0-9]", ""));
+        System.out.println("--------------------------------------------------------------------");
+        System.out.println("Log Workout Progress >> "+userPosition);
+        System.out.println("--------------------------------------------------------------------");
+        String[] skills = Data.getSkillAreas().get(userPosition);
+        displayList(skills);
+
+        int logProgressChoice;
+
+        while(true){
+            try{
+                System.out.print("CHOOSE THE SKILL AREA TO LOG PROGRESS OR '-1' TO GO MENU :");
+                logProgressChoice = sc.nextInt();
+                if (logProgressChoice >=1 && logProgressChoice <=7) {
+                    break;
+                } else if (logProgressChoice == -1) {
+                    menuFunctionality(userPosition,userPosition,sc);
+                } else {
+                    System.out.println("[!] Invalid input");
+                }
+            } catch (Exception e) {
+                System.out.println("[!] Invalid input");
+            }
+
+        }
+
+        System.out.println("--------------------------------------------------------------------");
+        System.out.println("Log Workout Progress >> "+userPosition+" >> "+skills[logProgressChoice-1]);
+        System.out.println("--------------------------------------------------------------------");
+        String[] exercises = Data.getWorkoutPlan().get(skills[logProgressChoice-1]);
+        displayList(exercises);
+
+        String logExerciseprogress;
+
+        while(true){
+            try{
+                System.out.print("Choose the exercise to log progress or '<' to go back: ");
+                sc.nextLine();
+                logExerciseprogress = sc.nextLine();
+                if (Integer.parseInt(logExerciseprogress) >= 1 && Integer.parseInt(logExerciseprogress) <= 5) {
+                    break;
+                } else if(logExerciseprogress.equals("<")) {
+                    menuFunctionality(userPosition,userPosition,sc);
+                }
+            } catch (Exception e) {
+                System.out.println("[!] Invalid input");
+            }
+        }
+
+        System.out.println("--------------------------------------------------------------------");
+        System.out.println("logging [ "+exercises[logProgressChoice-1]+" ] PROGRESS");
+        System.out.println("--------------------------------------------------------------------");
+        int durationProgression;
+        while(true){
+            try{
+                System.out.println("ENTER THE NUMBER OF MINUTES COMPLETED FOR "+exercises[logProgressChoice-1]);
+                durationProgression = sc.nextInt();
+                if (durationProgression >= 10 && durationProgression <= 60) {
+                    double percentage = ((double) durationProgression /duration)*100;
+                    LocalDate localDate = LocalDate.now();
+                    String formattedDurationProgression = exercises[logProgressChoice-1]+": "+percentage + "%, " +"Date: "+localDate;
+                    Data.modifyUserInfo(username,formattedDurationProgression,"users.txt",false);
+                    System.out.println("--------------------------------------------------------------------");
+                    System.out.println("Logged successfully :: "+percentage+"% "+exercises[logProgressChoice-1]+" | "+localDate+" | ");
+                    System.out.println("--------------------------------------------------------------------");
+                    System.out.println("[*] Worked "+durationProgression+" / "+duration+" minutes today. Keep up the grind!!! ");
+                    break;
+                } else {
+                    System.out.println("[!] Invalid input");
+                }
+            }catch(Exception e){
+                System.out.println("[!] Invalid input");
+            }
+        }
+        /*
+        int answer2;
+        // this loop asks the user for the amount of the workout they have completed so that we can use this as the numerator to divide by duration
+        System.out.println(" out of " + duration +  " minutes, how long have you done your workout for");
+        while (true){
+
+              if (sc.hasNextInt()) {
+              answer2 = sc.nextInt();
+              sc.nextLine();
+
+              if (answer2 <= duration && answer2 >= 0) {
+                  break;
+              }
+              }else {
+                  sc.nextLine();
+                  System.out.println("Error: Invalid entry. (enter an integer less than or equal to "+duration+")");
+              }
+              System.out.println("---------------------------------------");
+
+
+          }
+      // this calculates the percentage the user has of the workout and allows them to continue checking their progress or go back to menu
+      while (true){
+          double final_answer = ((double)answer2 / duration) * 100;
+          System.out.println("--------------------------------------------");
+          System.out.println(" you have comepleted " + final_answer + "% of your workout.");
+          System.out.println("press 'r' to restart, 's' to stop, '<' to go back to menu or ENTER to update progress" );
+          System.out.println("--------------------------------------------");
+          System.out.println("what is your choice?");
+          String choice = sc.nextLine().trim().toLowerCase();
+          if (choice.equals("s")) {
+              System.out.println("workout tracking stopped, Good job");
+              Menu. menuFunctionality(username, userPosition, sc);
+          }else if (choice.equals("r")) {
+              System.out.println("restarting workout progress tracking...\n");
+              trackWorkoutProgress(username, sc);
+
+          }else if (choice.isEmpty()) {
+              System.out.println("enter additional minutes completed: ");
+              if (sc.hasNextInt()) {
+                  int additional = sc.nextInt();
+                  sc.nextLine();
+                  if (answer2 + additional <= duration ) {
+                      answer2 += additional;
+                  }
+              }
+
+          }else if (choice.equals("<")) {
+              System.out.println("enjoy your day ");
+              Menu.menuFunctionality(username, userPosition, sc);
+
+          }else {
+              System.out.println("error, must be less than duration");
+          }
+
+      }
+
+    */
     }
 
     /**
