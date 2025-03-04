@@ -1,3 +1,1 @@
-UserName: ghio, StartingLevel: Advanced, GoalLevel: N/A, WorkoutPlan: Defending, WorkoutFrequency: DAILY, Duration: 25 mins, Resistance Running: 0.0%, Date: 2025-03-03
-UserName: vbhjkop, StartingLevel: Advanced, GoalLevel: N/A, WorkoutPlan: Defending, WorkoutFrequency: DAILY, Duration: 25 mins, Lateral Hops: 72.0%, Date: 2025-03-03
-UserName: saed, StartingLevel: Advanced, GoalLevel: N/A, WorkoutPlan: Defending, WorkoutFrequency: CUSTOM, Duration: 25 mins
+UserName: holaamigo69, StartingLevel: Advanced, GoalLevel: N/A, WorkoutPlan: Attacking, WorkoutFrequency: CUSTOM, Duration: 40 mins

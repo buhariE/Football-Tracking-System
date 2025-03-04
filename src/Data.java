@@ -5,13 +5,13 @@ import java.nio.file.StandardOpenOption;
 import java.util.*;
 
 public class Data {
-    private static HashMap<String, String> formatedUserData = new HashMap<>();
+    private static final HashMap<String, String> formatedUserData = new HashMap<>();
     public static HashMap<String, HashMap<String, String>> userInformation = new HashMap<>();
 
-    private static HashMap<String, String[]> skillAreas = new HashMap<>();
-    private static HashMap<String, String[]> workoutplan = new HashMap<>();
-    private static String[] workoutFrequency  = {"DAILY", "WEEKLY", "BI-WEEKLY", "CUSTOM"};
-    private static String[] customFrequency  = {"WEEKLY", "BI-WEEKLY", "MONTHLY"};
+    private static final HashMap<String, String[]> skillAreas = new HashMap<>();
+    private static final HashMap<String, String[]> workoutPlan = new HashMap<>();
+    private static final String[] workoutFrequency  = {"DAILY", "WEEKLY", "BI-WEEKLY", "CUSTOM"};
+    private static final String[] customFrequency  = {"WEEKLY", "BI-WEEKLY", "MONTHLY"};
 
 
     // hash maps to store skills
@@ -61,43 +61,43 @@ public class Data {
 
                     switch (skill) {
                         case "Stamina":
-                            workoutplan.put(skill, new String[]{"Interval Running", "Shuttle Runs", "Endurance Drills", "Sprints with Ball", "Agility Ladder"});
+                            workoutPlan.put(skill, new String[]{"Interval Running", "Shuttle Runs", "Endurance Drills", "Sprints with Ball", "Agility Ladder"});
                             break;
                         case "Speed":
-                            workoutplan.put(skill, new String[]{"Sprint Drills", "Resistance Running", "Plyometric Jumps", "Speed Ladder", "Acceleration Drills"});
+                            workoutPlan.put(skill, new String[]{"Sprint Drills", "Resistance Running", "Plyometric Jumps", "Speed Ladder", "Acceleration Drills"});
                             break;
                         case "Shooting":
-                            workoutplan.put(skill, new String[]{"Finishing Drills", "One-Touch Shooting", "Long-Range Shots", "Penalty Kicks", "Volleys"});
+                            workoutPlan.put(skill, new String[]{"Finishing Drills", "One-Touch Shooting", "Long-Range Shots", "Penalty Kicks", "Volleys"});
                             break;
                         case "Aerial":
-                            workoutplan.put(skill, new String[]{"Jump Training", "Heading Drills", "Aerial Challenges", "Chest Control", "Timed Jumps"});
+                            workoutPlan.put(skill, new String[]{"Jump Training", "Heading Drills", "Aerial Challenges", "Chest Control", "Timed Jumps"});
                             break;
                         case "Ball control":
-                            workoutplan.put(skill, new String[]{"Cone Dribbling", "First Touch Drills", "Close Control Dribbling", "Juggling", "Wall Passing"});
+                            workoutPlan.put(skill, new String[]{"Cone Dribbling", "First Touch Drills", "Close Control Dribbling", "Juggling", "Wall Passing"});
                             break;
                         case "Dribbling":
-                            workoutplan.put(skill, new String[]{"1v1 Dribbling", "Cone Weaving", "Speed Dribbling", "Dribble and Shoot", "Change of Direction"});
+                            workoutPlan.put(skill, new String[]{"1v1 Dribbling", "Cone Weaving", "Speed Dribbling", "Dribble and Shoot", "Change of Direction"});
                             break;
                         case "Passing":
-                            workoutplan.put(skill, new String[]{"Short Passing Drills", "Long Ball Practice", "One-Touch Passing", "Through Ball Training", "Wall Passing"});
+                            workoutPlan.put(skill, new String[]{"Short Passing Drills", "Long Ball Practice", "One-Touch Passing", "Through Ball Training", "Wall Passing"});
                             break;
                         case "Agility":
-                            workoutplan.put(skill, new String[]{"Lateral Hops", "Speed Ladder", "Cone Drills", "Quick Turns", "Explosive Starts"});
+                            workoutPlan.put(skill, new String[]{"Lateral Hops", "Speed Ladder", "Cone Drills", "Quick Turns", "Explosive Starts"});
                             break;
                         case "Crossing":
-                            workoutplan.put(skill, new String[]{"Crossing Under Pressure", "Timed Crosses", "Cut-back Crosses", "Long Ball Accuracy", "Driven Crosses"});
+                            workoutPlan.put(skill, new String[]{"Crossing Under Pressure", "Timed Crosses", "Cut-back Crosses", "Long Ball Accuracy", "Driven Crosses"});
                             break;
                         case "Tackling":
-                            workoutplan.put(skill, new String[]{"Standing Tackles", "Slide Tackles", "Interception Drills", "One-on-One Defense", "Shoulder Challenges"});
+                            workoutPlan.put(skill, new String[]{"Standing Tackles", "Slide Tackles", "Interception Drills", "One-on-One Defense", "Shoulder Challenges"});
                             break;
                         case "Distribution":
-                            workoutplan.put(skill, new String[]{"Throwing Accuracy", "Goal Kicks", "Punt Practice", "Quick Passes", "Rolling Distribution"});
+                            workoutPlan.put(skill, new String[]{"Throwing Accuracy", "Goal Kicks", "Punt Practice", "Quick Passes", "Rolling Distribution"});
                             break;
                         case "Diving":
-                            workoutplan.put(skill, new String[]{"Low Dive Saves", "High Dive Saves", "Angle Blocking", "One-Handed Saves", "Diving Reflex Drills"});
+                            workoutPlan.put(skill, new String[]{"Low Dive Saves", "High Dive Saves", "Angle Blocking", "One-Handed Saves", "Diving Reflex Drills"});
                             break;
                         case "Reflex":
-                            workoutplan.put(skill, new String[]{"Reaction Ball Drills", "Rapid Shot Stops", "Reflex Training Lights", "Fast Hand-Eye Coordination", "Close-Range Saves"});
+                            workoutPlan.put(skill, new String[]{"Reaction Ball Drills", "Rapid Shot Stops", "Reflex Training Lights", "Fast Hand-Eye Coordination", "Close-Range Saves"});
                             break;
                         default:
                             break;
@@ -105,7 +105,7 @@ public class Data {
                 }
             }
         }
-        return workoutplan;
+        return workoutPlan;
     };
 
 
@@ -473,17 +473,7 @@ public class Data {
             System.out.println("---------------------------------------");
         }
 
-
-
     }
-
-
-
-
-
-
-
-
 
 
 
