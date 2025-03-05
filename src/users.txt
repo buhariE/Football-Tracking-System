@@ -1,1 +1,1 @@
-UserName: user1, StartingLevel: Advanced, GoalLevel: N/A, WorkoutPlan: Defending, WorkoutFrequency: DAILY, Duration: 25 minutes, Passing: 72.80% 2025-03-05, Ball control: 75.20%, Date: 2025-03-05, Aerial: 75.20%,  2025-03-05
+UserName: aaditya34, StartingLevel: Beginner, GoalLevel: Advanced, WorkoutPlan: Attacking, WorkoutFrequency: BI-WEEKLY( 6 days ), Duration: 30 minutes, Stamina: 56.67% 2025-03-05, Speed: 54.00% 2025-03-05
