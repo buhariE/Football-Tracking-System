@@ -167,7 +167,7 @@ public class DataTest {
         assertArrayEquals(new String[] {"Agility", "Distribution", "Crossing","Diving","Ball control","Reflex","Passing" }, SkillAreas.get("Goal keeping"));
     }
     @Test
-    void testFormaetTrainingData(){
+    void testFormatTrainingData(){
         String data = Data.formatTrainingData("username1","Beginner","Advanced","Attacking", "weekly", 30 );
         String expecteddataoutput = "UserName: username1, StartingLevel: Beginner, GoalLevel: Advanced, WorkoutPlan: Attacking, WorkoutFrequency: weekly, Duration: 30 minutes";
         assertEquals(expecteddataoutput, data, "Formatted data should match expected values.");
