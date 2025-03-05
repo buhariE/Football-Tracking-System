@@ -11,7 +11,6 @@ public class Data {
     private static final HashMap<String, String[]> skillAreas = new HashMap<>();
     private static final HashMap<String, String[]> workoutPlan = new HashMap<>();
     private static final String[] workoutFrequency  = {"DAILY", "WEEKLY", "BI-WEEKLY", "MONTHLY"};
-    private static final String[] customFrequency  = {"WEEKLY", "BI-WEEKLY", "MONTHLY"};
 
 
     // hash maps to store skills
@@ -25,10 +24,6 @@ public class Data {
     // array of frequency of workout
     public static String[] getFrequency() {
         return workoutFrequency;
-    }
-
-    public static String[] getCustomFrequency(){
-        return customFrequency;
     }
 
 
@@ -170,7 +165,7 @@ public class Data {
         try {
             File file = new File(filename);
             FileWriter userInfo = new FileWriter(file, true);
-            userInfo.write("Username: "+userName.toLowerCase() + ", " +"StartingLevel: "+ skillLevel + ", " +"GoalLevel: "+ goalLevel +"\n");
+            userInfo.write("UserName: "+userName.toLowerCase() + ", " +"StartingLevel: "+ skillLevel + ", " +"GoalLevel: "+ goalLevel +"\n");
             userInfo.close();
         }
         catch (Exception e){
@@ -321,47 +316,7 @@ public class Data {
         if (userData != null) {
             return userData.getOrDefault(userKey, "N/A"); // Return the field value or "N/A" if missing
         }
-        return "User not found"; // If username is not found
-    }
-
-
-
-
-
-
-
-
-    public static String generateUserReport(String username) {
-        HashMap<String, String> userData = getUserDatahashMap("users.txt", username);
-
-        if (userData == null) {
-            return "[!] USER NOT FOUND. CANNOT GENERATE REPORT";
-        }
-
-        String report = "";
-        report += "-------------------------------------------------\n";
-        report += "               USER TRAINING REPORT              \n";
-        report += "-------------------------------------------------\n";
-        report += "Username       :" + username + "\n";
-        report += "Starting Level :" + getUserDirect("users.txt",username,"StartingLevel") + "\n";
-        report += "Goal Level     :" + getUserDirect("users.txt",username,"GoalLevel") + "\n";
-        report += "Workout Plan   :" + getUserDirect("users.txt",username,"WorkoutPlan") + "\n";
-        report += "Frequency      :" + getUserDirect("users.txt",username,"WorkoutFrequency") + "\n";
-        report += "Duration       :" + getUserDirect("users.txt",username,"Duration")+ "\n";
-
-        // Retrieve Progress Data
-        String progress = getUserDirect("users.txt", username, "Crossing");
-        if (progress.equals("N/A")) {
-            report += "Progress       :Not Available\n";
-        } else {
-            report += "Progress       :" + progress + "%\n";
-        }
-
-        // Retrieve Training History
-        report += "\nTRAINING HISTORY:\n";
-        report += "Workout: Dribbling Basics, Date: 2025-02-14";
-
-        return report;
+        return null; // If username is not found
     }
 
 }

@@ -1,3 +1,1 @@
-UserName: user11, StartingLevel: Advanced, GoalLevel: N/A, WorkoutPlan: Defending, WorkoutFrequency: DAILY, Duration: 30 minutes, Agility: 96.67% 2025-03-05, Speed: 96.67% 2025-03-05, Crossing: 98.00% 2025-03-05
-UserName: user22, StartingLevel: Advanced, GoalLevel: N/A, WorkoutPlan: Defending, WorkoutFrequency: MONTHLY( 30 days ), Duration: 25 minutes
-UserName: user33, StartingLevel: Advanced, GoalLevel: N/A, WorkoutPlan: Attacking, WorkoutFrequency: DAILY, Duration: 15 minutes
+UserName: userid1, StartingLevel: Advanced, GoalLevel: N/A, WorkoutPlan: Defending, WorkoutFrequency: WEEKLY( 5 days ), Duration: 30 minutes, Agility: 94.00% 2025-03-05
