@@ -256,35 +256,32 @@ public class Data {
      * @return String array of read data from file
      */
     public static String[] extractUserInfo(String line) {
-        String[] keyValuePairs = splitStringBySeperator(line, ", ");
+        String[] keyValuePairs = splitStringBySeparator(line, ", ");
         String[] values = new String[keyValuePairs.length];
         for (int i = 0; i < keyValuePairs.length; i++) {
-            values[i] = splitStringBySeperator(keyValuePairs[i],": ")[1]; // Extract values after colon
+            values[i] = splitStringBySeparator(keyValuePairs[i],": ")[1]; // Extract values after colon
         }
         return values;
     }
 
-    public static String[] splitStringBySeperator(String line, String seperator) {
-        return line.split(seperator);
+    public static String[] splitStringBySeparator(String line, String separator) {
+        return line.split(separator);
     };
 
 
-    // this function reads user.txt and finds the user by matching username with the name
-    // it then converts the users ine into a hashmap <string, string>
-    // it then returns the users workout details if they are found
-    // I use this for retrieving user details in adjustworkoutgoalsAdvanced and intermediate
 
     /**
      * Retrieves user data from a file and stores it in a HashMap.
      *
-     * @param FILE_PATH The file path where user data is stored.
+     * @param filePath The file path where user data is stored.
      * @param username The username of the user whose data is being retrieved.
      * @return A HashMap containing key-value pairs of user data, or null if the user is not found.
      */
-    public static HashMap<String, String> getUserDatahashMap(String FILE_PATH, String username) {
+    public static HashMap<String, String> getUserDatahashMap(String filePath, String username) {
         HashMap<String, String> userDataMap = new HashMap<>();
 
-        try (BufferedReader br = new BufferedReader(new FileReader(FILE_PATH))) {
+        try{
+            BufferedReader br = new BufferedReader(new FileReader(filePath));
             String line;
             while ((line = br.readLine()) != null) {
                 if (line.toLowerCase().startsWith("username: " + username.toLowerCase() + ",")) {
@@ -296,57 +293,36 @@ public class Data {
                             userDataMap.put(entry[0].trim(), entry[1].trim()); // Store key-value pair
                         }
                     }
-                    return userDataMap; // Return user data as HashMap
+                    // Return user data as HashMap
+                    return userDataMap;
                 }
             }
         } catch (IOException e) {
             e.printStackTrace();
         }
 
-
-        return null; // Return null if user is not found
+        // Return an empty hashmap if no user found
+        return userDataMap;
     }
 
-
-    // Get a specific (value) from the user's HashMap
-    // instead of going through all the text.txt file it just looks for the value requested
-    // returns "n/a" if value does not exist
-    // uses getusermap to get all the details
 
 
     /**
      * Retrieves a specific field value for a user from a data file.
      *
-     * @param FILE_PATH The file path where user data is stored.
+     * @param filePath The file path where user data is stored.
      * @param username The username of the user whose data is being retrieved.
-     * @param fieldKey The key for the specific field to retrieve.
+     * @param userKey The key for the specific field to retrieve.
      * @return The field value if found, "N/A" if missing, or "User not found" if the username does not exist.
      *  */
 
-    public static String getUserDirect(String FILE_PATH, String username, String fieldKey) {
-        HashMap<String, String> userData = getUserDatahashMap(FILE_PATH, username);
+    public static String getUserDirect(String filePath, String username, String userKey) {
+        HashMap<String, String> userData = getUserDatahashMap(filePath, username);
         if (userData != null) {
-            return userData.getOrDefault(fieldKey, "N/A"); // Return the field value or "N/A" if missing
+            return userData.getOrDefault(userKey, "N/A"); // Return the field value or "N/A" if missing
         }
         return "User not found"; // If username is not found
     }
-
-
-
-    // Get only the user's Goal Level
-    // uses getuserdirect to go to that specific line in user.txt and gets the value of GoalLevel
-
-    /**
-     * Retrieves the goal level of a specific user from a data file.
-     *
-     * @param FILE_PATH The file path where user data is stored.
-     * @param username The username of the user whose goal level is being retrieved.
-     * @return The goal level of the specified user as a string.
-     */
-    public static String getUserGoal(String FILE_PATH, String username) {
-        return getUserDirect(FILE_PATH, username, "GoalLevel");
-    }
-
 
 
 
@@ -367,11 +343,11 @@ public class Data {
         report += "               USER TRAINING REPORT              \n";
         report += "-------------------------------------------------\n";
         report += "Username       :" + username + "\n";
-        report += "Starting Level :" + userData.getOrDefault("StartingLevel", "N/A") + "\n";
-        report += "Goal Level     :" + userData.getOrDefault("GoalLevel", "N/A") + "\n";
-        report += "Workout Plan   :" + userData.getOrDefault("WorkoutPlan", "N/A") + "\n";
-        report += "Frequency      :" + userData.getOrDefault("WorkoutFrequency", "N/A") + "\n";
-        report += "Duration       :" + userData.getOrDefault("Duration", "N/A")+ "\n";
+        report += "Starting Level :" + getUserDirect("users.txt",username,"StartingLevel") + "\n";
+        report += "Goal Level     :" + getUserDirect("users.txt",username,"GoalLevel") + "\n";
+        report += "Workout Plan   :" + getUserDirect("users.txt",username,"WorkoutPlan") + "\n";
+        report += "Frequency      :" + getUserDirect("users.txt",username,"WorkoutFrequency") + "\n";
+        report += "Duration       :" + getUserDirect("users.txt",username,"Duration")+ "\n";
 
         // Retrieve Progress Data
         String progress = getUserDirect("users.txt", username, "Progress");
