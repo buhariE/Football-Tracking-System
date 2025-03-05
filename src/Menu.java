@@ -221,8 +221,6 @@ public class Menu {
         String[] frequency = Data.getFrequency();
         System.out.println();
 
-        // Retrieve predefined custom frequency options from Data class which are stored in an array
-        String[] custom = Data.getCustomFrequency();
 
         displayList(frequency); // Display available workout frequency options in a formatted list
         System.out.println();
@@ -245,30 +243,10 @@ public class Menu {
                 break;
             case 4:
                 System.out.println("--------------------------------------------------------------------");
-                System.out.println("CUSTOM FREQUENCY OPTIONS");
-                System.out.println("--------------------------------------------------------------------");
-                displayList(custom);
-                System.out.println();
-                int customFrequency = getValidIntegerInRange(sc, "CHOOSE A CUSTOM FREQUENCY ", 1, 3);
-                selectedFrequency = custom[customFrequency - 1];
+                workoutDays = getValidIntegerInRange(sc, "ENTER THE NUMBER OF DAYS THAT YOU WANT TO WORKOUT " + selectedFrequency + "? ", 1, 30);
+                selectedFrequency += "( "+ workoutDays + " days )";
+                break;
 
-                switch (customFrequency) {
-                    case 1:
-                        System.out.println("--------------------------------------------------------------------");
-                        workoutDays = getValidIntegerInRange(sc, "ENTER THE NUMBER OF DAYS THAT YOU WANT TO WORKOUT " + selectedFrequency + "? ", 1, 7);
-                        selectedFrequency += "( "+ workoutDays + " days )";
-                        break;
-                    case 2:
-                        System.out.println("--------------------------------------------------------------------");
-                        workoutDays = getValidIntegerInRange(sc, "ENTER THE NUMBER OF DAYS THAT YOU WANT TO WORKOUT " + selectedFrequency + "? ", 1, 14);
-                        selectedFrequency += "( "+ workoutDays + " days )";
-                        break;
-                    case 3:
-                        System.out.println("--------------------------------------------------------------------");
-                        workoutDays = getValidIntegerInRange(sc, "ENTER THE NUMBER OF DAYS THAT YOU WANT TO WORKOUT " + selectedFrequency + "? ", 1, 30);
-                        selectedFrequency += "( "+ workoutDays + " days )";
-                        break;
-                }
         }
 
         System.out.println("--------------------------------------------------------------------");
@@ -665,10 +643,9 @@ public class Menu {
                     System.out.println("--------------------------------------------------------------------");
                     System.out.println("Logged successfully :: "+String.format("%.2f",percentage)+"% "+skills[logProgressChoice-1]+" | "+localDate+" | ");
                     System.out.println("--------------------------------------------------------------------");
-
                     break;
                 } else if (logProgressChoice == -1) {
-                    menuFunctionality(userPosition,userPosition,sc);
+                    break;
                 } else {
                     System.out.println("[!] Invalid input");
                 }
@@ -677,7 +654,6 @@ public class Menu {
             }
 
         }
-
 
     }
 

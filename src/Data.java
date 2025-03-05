@@ -10,7 +10,7 @@ public class Data {
 
     private static final HashMap<String, String[]> skillAreas = new HashMap<>();
     private static final HashMap<String, String[]> workoutPlan = new HashMap<>();
-    private static final String[] workoutFrequency  = {"DAILY", "WEEKLY", "BI-WEEKLY", "CUSTOM"};
+    private static final String[] workoutFrequency  = {"DAILY", "WEEKLY", "BI-WEEKLY", "MONTHLY"};
     private static final String[] customFrequency  = {"WEEKLY", "BI-WEEKLY", "MONTHLY"};
 
 
@@ -350,7 +350,7 @@ public class Data {
         report += "Duration       :" + getUserDirect("users.txt",username,"Duration")+ "\n";
 
         // Retrieve Progress Data
-        String progress = getUserDirect("users.txt", username, "Progress");
+        String progress = getUserDirect("users.txt", username, "Crossing");
         if (progress.equals("N/A")) {
             report += "Progress       :Not Available\n";
         } else {
