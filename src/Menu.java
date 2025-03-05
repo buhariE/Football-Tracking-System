@@ -17,84 +17,101 @@ public class Menu {
             initial = sc.nextLine();
         }
 
-        // A user-friendly and easy-to-understand display
-        System.out.println("--------------------------------------------------------------------");
-        System.out.println("LET'S CREATE A USERNAME");
-        System.out.println("--------------------------------------------------------------------");
+        System.out.print("USERNAME: ");
+        String userName = sc.nextLine().trim().toLowerCase(); // Normalize username input
 
-        // Username requirements for validation
-        System.out.println("Username Requirements:");
-        System.out.println("1. Must not be empty.");
-        System.out.println("2. Must not start with a number.");
-        System.out.println("3. Must only have letters, numbers, and underscores.");
-        System.out.println("4. Must be at least 4 characters long.");
-        System.out.println("--------------------------------------------------------------------");
-
-
-        System.out.print("ENTER YOUR USERNAME: ");
-        String userName = sc.nextLine().trim().toLowerCase(); // Trims spaces and converts to lowercase
-
-
-         // The loop continuously asks the user for a valid username until it meets all validation criteria.
-         // The validateUsername() function returns an integer indicating the type of validation error.
-        while(!(validateUsername(userName) == 0)) {
-            switch (validateUsername(userName)) {
-                case 1:
-                    System.out.println("--------------------------------------------------------------------");
-                    System.out.println("Username cannot be empty.");
-                    break;
-                case 2:
-                    System.out.println("--------------------------------------------------------------------");
-                    System.out.println("Username can not start with a number.");
-                    break;
-                case 3:
-                    System.out.println("--------------------------------------------------------------------");
-                    System.out.println("Username contains invalid characters.");
-                    break;
-                case 4:
-                    System.out.println("--------------------------------------------------------------------");
-                    System.out.println("Username has to be at least 4 characters long.");
-                    break;
-            }
-            System.out.print("ENTER YOUR USERNAME: ");
-            userName = sc.nextLine().trim().toLowerCase();
-        }
-
-        // Check for duplicate username to make sure that each username is unique
-        while (Data.checkDuplicateUsername("users.txt", userName)) {
+        // Check if the username exists in users.txt
+        if (Data.checkDuplicateUsername("users.txt", userName)) {
             System.out.println("--------------------------------------------------------------------");
-            System.out.println("Username already exists.");
-            System.out.print("ENTER YOUR USERNAME: "); // Prompt user for a new username if the username entered already exists
-            userName = sc.nextLine().trim();
-        }
-        System.out.println("--------------------------------------------------------------------");
+            System.out.println("USER FOUND. LOGGING IN...");
+            System.out.println("--------------------------------------------------------------------");
+
+            // Retrieve user's position from file
+            String userPosition = Data.getUserDirect("users.txt", userName, "WorkoutPlan");
+
+            // Directly jump to menu
+            menuFunctionality(userName, userPosition, sc);
+        } else {
+
+            // A user-friendly and easy-to-understand display
+            System.out.println("--------------------------------------------------------------------");
+            System.out.println("USERNAME DOES NOT EXIST");
+            System.out.println("LET'S CREATE A USERNAME");
+            System.out.println("--------------------------------------------------------------------");
+
+            // Username requirements for validation
+            System.out.println("Username Requirements:");
+            System.out.println("1. Must not be empty.");
+            System.out.println("2. Must not start with a number.");
+            System.out.println("3. Must only have letters, numbers, and underscores.");
+            System.out.println("4. Must be at least 4 characters long.");
+            System.out.println("--------------------------------------------------------------------");
 
 
-         // Register the user by storing their username in (`users.txt`)
-         // At this point, we do not yet have their skill levels, so we store `"N/A"` as placeholders
-         // These will be updated later after the user selects their skill levels
-        boolean success = Data.addUser("users.txt",userName, "N/A","N/A");
-        if (success) {
-            System.out.println("                 ------------------------------");
-            System.out.println("                 |  REGISTERED SUCCESSFULLY!  |");
-            System.out.println("                 ------------------------------");
+            System.out.print("ENTER A USERNAME: ");
+            userName = sc.nextLine().trim().toLowerCase(); // Trims spaces and converts to lowercase
 
-             // Now that the user is successfully registered, we prompt them to select their skill levels
-             // The valid skill levels are predefined: "Beginner", "Intermediate", and "Advanced"
-            HashSet<String> validSkillSet = new HashSet<>(Arrays.asList("Beginner", "Intermediate", "Advanced"));
 
-            // Call `levelChecker()` to ensure the user picks a valid skill level.
-            String[] levels =levelChecker(validSkillSet, sc);
+            // The loop continuously asks the user for a valid username until it meets all validation criteria.
+            // The validateUsername() function returns an integer indicating the type of validation error.
+            while (!(validateUsername(userName) == 0)) {
+                switch (validateUsername(userName)) {
+                    case 1:
+                        System.out.println("--------------------------------------------------------------------");
+                        System.out.println("Username cannot be empty.");
+                        break;
+                    case 2:
+                        System.out.println("--------------------------------------------------------------------");
+                        System.out.println("Username can not start with a number.");
+                        break;
+                    case 3:
+                        System.out.println("--------------------------------------------------------------------");
+                        System.out.println("Username contains invalid characters.");
+                        break;
+                    case 4:
+                        System.out.println("--------------------------------------------------------------------");
+                        System.out.println("Username has to be at least 4 characters long.");
+                        break;
+                }
+                System.out.print("ENTER YOUR USERNAME: ");
+                userName = sc.nextLine().trim().toLowerCase();
+            }
 
-             // Once the user has set their skill levels, we collect their workout goals and store this data in `users.txt`.
-            captureWorkoutData(sc, userName, levels);
+            // Check for duplicate username to make sure that each username is unique
+            while (Data.checkDuplicateUsername("users.txt", userName)) {
+                System.out.println("--------------------------------------------------------------------");
+                System.out.println("Username already exists.");
+                System.out.print("ENTER YOUR USERNAME: "); // Prompt user for a new username if the username entered already exists
+                userName = sc.nextLine().trim();
+            }
+            System.out.println("--------------------------------------------------------------------");
 
-        }
-        else {
-            // Display an appropriate message if the registration fails due to an error
-            System.out.println("--------------------------------------------");
-            System.out.println("|  THERE WAS SOME ERROR STORING THE DATA.  |");
-            System.out.println("--------------------------------------------");
+
+            // Register the user by storing their username in (`users.txt`)
+            // At this point, we do not yet have their skill levels, so we store `"N/A"` as placeholders
+            // These will be updated later after the user selects their skill levels
+            boolean success = Data.addUser("users.txt", userName, "N/A", "N/A");
+            if (success) {
+                System.out.println("                 ------------------------------");
+                System.out.println("                 |  REGISTERED SUCCESSFULLY!  |");
+                System.out.println("                 ------------------------------");
+
+                // Now that the user is successfully registered, we prompt them to select their skill levels
+                // The valid skill levels are predefined: "Beginner", "Intermediate", and "Advanced"
+                HashSet<String> validSkillSet = new HashSet<>(Arrays.asList("Beginner", "Intermediate", "Advanced"));
+
+                // Call `levelChecker()` to ensure the user picks a valid skill level.
+                String[] levels = levelChecker(validSkillSet, sc);
+
+                // Once the user has set their skill levels, we collect their workout goals and store this data in `users.txt`.
+                captureWorkoutData(sc, userName, levels);
+
+            } else {
+                // Display an appropriate message if the registration fails due to an error
+                System.out.println("--------------------------------------------");
+                System.out.println("|  THERE WAS SOME ERROR STORING THE DATA.  |");
+                System.out.println("--------------------------------------------");
+            }
         }
     }
 
@@ -437,9 +454,7 @@ public class Menu {
         System.out.println("------------------------------------------------");
         System.out.println("| [G]  Generate Workout Plan                   |");
         System.out.println("| [L]  Log Workout Progress                    |");
-        System.out.println("| [T]  Track Progress                          |");
-        System.out.println("| [V]  View Training History                   |");
-        System.out.println("| [R]  Generate Activity Report                |");
+        System.out.println("| [R]  View Activity Report                    |");
         System.out.println("| [-1] Exit                                    |");
         System.out.println("------------------------------------------------");
         System.out.println();
@@ -482,8 +497,8 @@ public class Menu {
 
         // Display available skill areas along with the number of training sets
         for (int i = 0; i < workOutPlans.length; i++) {
-            int trainingsetSize = Data.getWorkoutPlan().get(workOutPlans[i]).length;
-            System.out.println("    [" + (i+1) + "] " + workOutPlans[i] + "  ( " + (trainingsetSize) + " training sets )");
+            int trainingSetSize = Data.getWorkoutPlan().get(workOutPlans[i]).length;
+            System.out.println("    [" + (i+1) + "] " + workOutPlans[i] + "  ( " + (trainingSetSize) + " training sets )");
         }
 
         int trainingSet;
@@ -519,8 +534,9 @@ public class Menu {
                     // Recursively call the function to regenerate the workout plan menu
                     generateWorkoutPlan(username,position,sc);
                     break;
-                } else if (trainingSet == -1){
+                }
                 // If user chooses -1, return to the main menu
+                else if (trainingSet == -1){
                     menuFunctionality(username,userPosition,sc);
                     break;
                 } else {
@@ -595,11 +611,11 @@ public class Menu {
         displayCenteredMenu();
 
         // Define an array of valid menu options
-        String[] acceptableMenuOption = {"g", "l", "t","v","r","-1"};
+        String[] acceptableMenuOption = {"g", "l","r","-1"};
 
         // Prompt the user to choose a menu option
         System.out.print("CHOOSE A MENU OPTION ABOVE : ");
-        String menuOption = sc.nextLine().toLowerCase();
+        String menuOption = sc.next().toLowerCase();
 
         // Loop to handle invalid menu selections
         while (!(Arrays.asList(acceptableMenuOption).contains(menuOption))) {
@@ -627,9 +643,8 @@ public class Menu {
                 break;
             case "v":
                 trackUserTrainingHistory(username,position); // Track training history
-                break;
             case "r":
-                System.out.println("Generate Activity reports");
+                System.out.println(Data.generateUserReport(username));
                 break;
             case "-1": // Exit case: closes the entire program and prints an exit message
                 System.out.println("                 --------------------------------------------");
@@ -920,6 +935,8 @@ public class Menu {
         }
 
     }
+
+    // -------------------------------------------------------------
 
     // this works the same as advancedworkout goals but just adds 10 instead
     // this function uses getuserdata to get the data of the user and from that specific user it goes to the index of user and returns the value from that index
