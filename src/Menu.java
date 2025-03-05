@@ -331,7 +331,7 @@ public class Menu {
         System.out.println("   >>> "+ Arrays.toString(list));
     }
 
-    
+
     /**
      * Displays an expanded list where each item is printed with an associated sub-list
      *
@@ -636,6 +636,36 @@ public class Menu {
                 System.out.print("CHOOSE THE SKILL AREA TO LOG PROGRESS OR '-1' TO GO MENU :");
                 logProgressChoice = sc.nextInt();
                 if (logProgressChoice >=1 && logProgressChoice <=7) {
+                    System.out.println("--------------------------------------------------------------------");
+                    System.out.println("Log Workout Progress >> "+userPosition+" >> "+skills[logProgressChoice-1]);
+                    System.out.println("--------------------------------------------------------------------");
+                    String[] exercises = Data.getWorkoutPlan().get(skills[logProgressChoice-1]);
+                    displayList(exercises);
+
+                    String logExerciseprogress;
+                    int durationProgression;
+
+                    // we want to loop here
+                    LocalDate localDate = LocalDate.now();
+                    sc.nextLine(); // consumes EOL
+                    double percentage = 0;
+                    for(String exercise : exercises){
+                        durationProgression = getValidIntegerInRange(sc,"Log progress for "+exercise+" :",0,duration);
+
+                        System.out.println("[*] Logged "+durationProgression+" / "+duration+" minutes for "+exercise);
+
+                        percentage += ((double) durationProgression /duration)*100;
+
+                    }
+
+
+                    percentage = percentage / exercises.length;
+                    String formattedDurationProgression = skills[logProgressChoice-1]+": "+ String.format("%.2f",percentage) + "% "+localDate;
+                    Data.modifyUserInfo(username,formattedDurationProgression,"users.txt",false);
+                    System.out.println("--------------------------------------------------------------------");
+                    System.out.println("Logged successfully :: "+String.format("%.2f",percentage)+"% "+skills[logProgressChoice-1]+" | "+localDate+" | ");
+                    System.out.println("--------------------------------------------------------------------");
+
                     break;
                 } else if (logProgressChoice == -1) {
                     menuFunctionality(userPosition,userPosition,sc);
@@ -648,54 +678,6 @@ public class Menu {
 
         }
 
-        System.out.println("--------------------------------------------------------------------");
-        System.out.println("Log Workout Progress >> "+userPosition+" >> "+skills[logProgressChoice-1]);
-        System.out.println("--------------------------------------------------------------------");
-        String[] exercises = Data.getWorkoutPlan().get(skills[logProgressChoice-1]);
-        displayList(exercises);
-
-        String logExerciseprogress;
-
-        while(true){
-            try{
-                System.out.print("Choose the exercise to log progress or '<' to go back: ");
-                sc.nextLine();
-                logExerciseprogress = sc.nextLine();
-                if (Integer.parseInt(logExerciseprogress) >= 1 && Integer.parseInt(logExerciseprogress) <= 5) {
-                    break;
-                } else if(logExerciseprogress.equals("<")) {
-                    menuFunctionality(userPosition,userPosition,sc);
-                }
-            } catch (Exception e) {
-                System.out.println("[!] Invalid input");
-            }
-        }
-
-        System.out.println("--------------------------------------------------------------------");
-        System.out.println("logging [ "+exercises[logProgressChoice-1]+" ] PROGRESS");
-        System.out.println("--------------------------------------------------------------------");
-        int durationProgression;
-        while(true){
-            try{
-                System.out.println("ENTER THE NUMBER OF MINUTES COMPLETED FOR "+exercises[logProgressChoice-1]);
-                durationProgression = sc.nextInt();
-                if (durationProgression >= 10 && durationProgression <= 60) {
-                    double percentage = ((double) durationProgression /duration)*100;
-                    LocalDate localDate = LocalDate.now();
-                    String formattedDurationProgression = exercises[logProgressChoice-1]+": "+percentage + "%, " +"Date: "+localDate;
-                    Data.modifyUserInfo(username,formattedDurationProgression,"users.txt",false);
-                    System.out.println("--------------------------------------------------------------------");
-                    System.out.println("Logged successfully :: "+percentage+"% "+exercises[logProgressChoice-1]+" | "+localDate+" | ");
-                    System.out.println("--------------------------------------------------------------------");
-                    System.out.println("[*] Worked "+durationProgression+" / "+duration+" minutes today. Keep up the grind!!! ");
-                    break;
-                } else {
-                    System.out.println("[!] Invalid input");
-                }
-            }catch(Exception e){
-                System.out.println("[!] Invalid input");
-            }
-        }
 
     }
 
