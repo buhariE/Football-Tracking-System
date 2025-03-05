@@ -586,7 +586,7 @@ public class Menu {
                 logWorkoutProgress(username, sc);// calls track workout progress when L or l is entered
                 break;
             case "r":
-                System.out.println(Data.generateUserReport(username));
+                generateUserReport(sc, username, position);
                 break;
             case "-1": // Exit case: closes the entire program and prints an exit message
                 System.out.println("                 --------------------------------------------");
@@ -620,7 +620,6 @@ public class Menu {
                     String[] exercises = Data.getWorkoutPlan().get(skills[logProgressChoice-1]);
                     displayList(exercises);
 
-                    String logExerciseprogress;
                     int durationProgression;
 
                     // we want to loop here
@@ -636,31 +635,79 @@ public class Menu {
 
                     }
 
-
                     percentage = percentage / exercises.length;
                     String formattedDurationProgression = skills[logProgressChoice-1]+": "+ String.format("%.2f",percentage) + "% "+localDate;
                     Data.modifyUserInfo(username,formattedDurationProgression,"users.txt",false);
                     System.out.println("--------------------------------------------------------------------");
                     System.out.println("Logged successfully :: "+String.format("%.2f",percentage)+"% "+skills[logProgressChoice-1]+" | "+localDate+" | ");
                     System.out.println("--------------------------------------------------------------------");
+
                     break;
                 } else if (logProgressChoice == -1) {
-                    break;
+                    menuFunctionality(userPosition,userPosition,sc);
                 } else {
                     System.out.println("[!] Invalid input");
                 }
             } catch (Exception e) {
                 System.out.println("[!] Invalid input");
             }
-
         }
+
+        returnToMenu(sc, username, userPosition);
 
     }
 
+    public static void generateUserReport(Scanner sc, String username, String position) throws Exception {
+        HashMap<String, String> userData = Data.getUserDatahashMap("users.txt", username);
 
+        if (userData == null) {
+            System.out.println("[!] USER NOT FOUND. CANNOT GENERATE REPORT.");
+            return;
+        }
 
+        System.out.println("\n=============================================================");
+        System.out.println("                      USER TRAINING REPORT                    ");
+        System.out.println("=============================================================");
+        System.out.printf("%-18s: %s%n", "Username", username);
+        System.out.printf("%-18s: %s%n", "Starting Level", Data.getUserDirect("users.txt", username, "StartingLevel"));
+        System.out.printf("%-18s: %s%n", "Goal Level", Data.getUserDirect("users.txt", username, "GoalLevel"));
+        System.out.printf("%-18s: %s%n", "Workout Plan", Data.getUserDirect("users.txt", username, "WorkoutPlan"));
+        System.out.printf("%-18s: %s%n", "Frequency", Data.getUserDirect("users.txt", username, "WorkoutFrequency"));
+        System.out.printf("%-18s: %s%n", "Duration", Data.getUserDirect("users.txt", username, "Duration"));
 
+        System.out.println("\n====================== TRAINING HISTORY ======================");
+        System.out.printf("%-23s | %-20s | %-15s%n", "DATE RANGE", "WORKOUT", "COMPLETION %");
+        System.out.println("--------------------------------------------------------------");
 
+        String[] skillAreas = Data.getSkillAreas().get(position);
 
+        for (String skill : skillAreas) {
+            String fetchedUserData = Data.getUserDirect("users.txt", username, skill);
+            if (!fetchedUserData.equals("N/A")) {
+                String percentage = fetchedUserData.split(" ")[0];
+                String date = fetchedUserData.split(" ")[1];
+
+                System.out.printf("%-20s | %-20s | %-15s%n", date + " - " + LocalDate.now(), skill, percentage);
+            }
+        }
+
+        System.out.println("\n=============================================================");
+
+        returnToMenu(sc, username, position);
+    }
+
+    public static void returnToMenu(Scanner sc, String username, String position) throws Exception {
+        while (true) {
+            System.out.print("\n[?] ENTER '-1' TO RETURN TO MENU: ");
+            int choice = sc.nextInt();
+
+            if (choice == -1) {
+                menuFunctionality(username, position, sc);
+                return;
+            } else {
+                System.out.println("[!] INVALID INPUT. PLEASE ENTER '-1' TO RETURN TO MENU.");
+            }
+        }
+    }
 }
 
