@@ -1,2 +1,1 @@
-UserName: aaditya34, StartingLevel: Beginner, GoalLevel: Advanced, WorkoutPlan: Attacking, WorkoutFrequency: BI-WEEKLY( 6 days ), Duration: 30 minutes, Stamina: 56.67% 2025-03-05, Speed: 54.00% 2025-03-05
-UserName: user, StartingLevel: Beginner, GoalLevel: Advanced, WorkoutPlan: Attacking, WorkoutFrequency: BI-WEEKLY( 10 days ), Duration: 10 minutes, Stamina: 50.00% 2025-03-05
+UserName: userid1, StartingLevel: Advanced, GoalLevel: N/A, WorkoutPlan: Defending, WorkoutFrequency: WEEKLY( 5 days ), Duration: 30 minutes, Agility: 94.00% 2025-03-05

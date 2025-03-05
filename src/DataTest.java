@@ -90,5 +90,20 @@ public class DataTest {
                 extractedData, "Extracted data should match expected values.");
     }
 
+    @Test
+    void logWorkoutProgressTest1() throws Exception {
+        Data.addUser("src/test_users.txt", "john", "Intermediate","Advanced");
+        String testNewInfo = "WorkoutPlan: Attacking, WorkoutFrequency: BI-WEEKLY( 10 days ), Duration: 10 minutes";
+        Data.modifyUserInfo("john", testNewInfo, "src/test_users.txt",false);
+        String formattedProgressData = "Stamina: 50.00% 2025-03-05";
+        Data.modifyUserInfo("john", formattedProgressData, "src/test_users.txt",false);
+        String[] expectedNewUserData = {"john","Intermediate","Advanced","Attacking","BI-WEEKLY( 10 days )","10 minutes","50.00% 2025-03-05"};
+        String[] actualNewUserData = Data.getUserData("src/test_users.txt","john");
+        System.out.println(Arrays.toString(actualNewUserData));
+        assertArrayEquals(expectedNewUserData, actualNewUserData);
+
+    }
+
+
 
 }

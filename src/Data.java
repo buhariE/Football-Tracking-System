@@ -165,7 +165,7 @@ public class Data {
         try {
             File file = new File(filename);
             FileWriter userInfo = new FileWriter(file, true);
-            userInfo.write("Username: "+userName.toLowerCase() + ", " +"StartingLevel: "+ skillLevel + ", " +"GoalLevel: "+ goalLevel +"\n");
+            userInfo.write("UserName: "+userName.toLowerCase() + ", " +"StartingLevel: "+ skillLevel + ", " +"GoalLevel: "+ goalLevel +"\n");
             userInfo.close();
         }
         catch (Exception e){
