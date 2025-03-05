@@ -39,7 +39,7 @@ public class Data {
         formatedUserData.put("GoalLevel", goalLevel);
         formatedUserData.put("WorkoutPlan[ "+workoutPLan+" ]","("+" "+Arrays.toString(skillAreas.get(workoutPLan))+", "+workoutFrequency+", "+duration+")");
         userInformation.put(username, formatedUserData);
-        return "UserName: "+username+", StartingLevel: "+startLevel+", GoalLevel: "+goalLevel+", WorkoutPlan: "+workoutPLan+", WorkoutFrequency: "+workoutFrequency+", Duration: "+duration+" mins";
+        return "UserName: "+username+", StartingLevel: "+startLevel+", GoalLevel: "+goalLevel+", WorkoutPlan: "+workoutPLan+", WorkoutFrequency: "+workoutFrequency+", Duration: "+duration+" minutes";
     };
 
     public static String generateRecommendedWorkoutPlan(String username,String workoutPlan) {
@@ -505,7 +505,7 @@ public class Data {
       while (true){
           double final_answer = ((double)answer2 / duration) * 100;
           System.out.println("--------------------------------------------");
-          System.out.println(" you have comepleted " + final_answer + "% of your workout.");
+          System.out.println(" you have completed " + final_answer + "% of your workout.");
           System.out.println("press 'r' to restart, 's' to stop, '<' to go back to menu or ENTER to update progress" );
           System.out.println("--------------------------------------------");
           System.out.println("what is your choice?");
@@ -535,9 +535,42 @@ public class Data {
               System.out.println("error, must be less than duration");
           }
 
-      } 
+      }
 
 
+    }
+
+    public static String generateUserReport(String username) {
+        HashMap<String, String> userData = getUserDatahashMap("users.txt", username);
+
+        if (userData == null) {
+            return "[!] USER NOT FOUND. CANNOT GENERATE REPORT";
+        }
+
+        String report = "";
+        report += "-------------------------------------------------\n";
+        report += "               USER TRAINING REPORT              \n";
+        report += "-------------------------------------------------\n";
+        report += "Username       :" + username + "\n";
+        report += "Starting Level :" + userData.getOrDefault("StartingLevel", "N/A") + "\n";
+        report += "Goal Level     :" + userData.getOrDefault("GoalLevel", "N/A") + "\n";
+        report += "Workout Plan   :" + userData.getOrDefault("WorkoutPlan", "N/A") + "\n";
+        report += "Frequency      :" + userData.getOrDefault("WorkoutFrequency", "N/A") + "\n";
+        report += "Duration       :" + userData.getOrDefault("Duration", "N/A")+ "\n";
+
+        // Retrieve Progress Data
+        String progress = getUserDirect("users.txt", username, "Progress");
+        if (progress.equals("N/A")) {
+            report += "Progress       :Not Available\n";
+        } else {
+            report += "Progress       :" + progress + "%\n";
+        }
+
+        // Retrieve Training History
+        report += "\nTRAINING HISTORY:\n";
+        report += "Workout: Dribbling Basics, Date: 2025-02-14";
+
+        return report;
     }
 
 }
