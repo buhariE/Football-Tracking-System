@@ -26,10 +26,6 @@ public class Data {
         return workoutFrequency;
     }
 
-    public static String[] getCustomFrequency(){
-        return customFrequency;
-    }
-
 
     // store user goal information
     public static String formatTrainingData(String username, String startLevel, String goalLevel, String workoutPLan, String workoutFrequency, int duration) {
