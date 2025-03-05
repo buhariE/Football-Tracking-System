@@ -10,8 +10,7 @@ public class Data {
 
     private static final HashMap<String, String[]> skillAreas = new HashMap<>();
     private static final HashMap<String, String[]> workoutPlan = new HashMap<>();
-    private static final String[] workoutFrequency  = {"DAILY", "WEEKLY", "BI-WEEKLY", "CUSTOM"};
-    private static final String[] customFrequency  = {"WEEKLY", "BI-WEEKLY", "MONTHLY"};
+    private static final String[] workoutFrequency  = {"DAILY", "WEEKLY", "BI-WEEKLY", "MONTHLY"};
 
 
     // hash maps to store skills
