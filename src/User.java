@@ -117,4 +117,30 @@ public class User {
         return "UserName: " + username + ", Password: " + password +
                 ", StartingLevel: " + skillLevel + ", GoalLevel: " + goalSkill;
     }
+
+    /**
+     * Compares this User object with another object to determine equality.
+     *
+     * @param obj The object to be compared with this User.
+     * @return true if the provided object is a User with the same username, false otherwise.
+     */
+    @Override
+    public boolean equals(Object obj) {
+        // Check if the object references are the same
+        if (this == obj) {
+            return true;
+        }
+
+        // Check if obj is not an instance of User
+        if (!(obj instanceof User)) {
+            return false;
+        }
+
+        // Cast obj to a User object called otherUser
+        User otherUser = (User) obj;
+
+        // Compare usernames (case-insensitive)
+        return this.username.equalsIgnoreCase(otherUser.username);
+    }
+
 }

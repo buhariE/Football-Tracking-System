@@ -75,31 +75,24 @@ public class ValidateUser {
      */
     public static boolean checkDuplicateUsername(String filename, String inputUsername) throws Exception {
 
-        // Read the file specified
-        BufferedReader br = new BufferedReader(new FileReader(filename));
+        try (BufferedReader br = new BufferedReader(new FileReader(filename))) {
 
-        String line = br.readLine(); // Read the first line
+            String line; // Stores each line
 
-        // Iterate through each line in the file until the end
-        while (line != null) {
-            // Split the line by commas to separate different user attributes
-            String[] separation = line.split(",");
+            // Iterate through each line in the file until the end
+            while ((line = br.readLine()) != null) {
 
-            // Ensure the line contains at least two elements
-            if (separation.length >= 2) {
+                // Split the line by commas to separate different user attributes
+                String[] separation = line.split(",");
                 // Extract the stored username from the first element of the split array
                 String userName = separation[0].split(" ")[1];
 
-                // Compare extracted username with the given inputUsername
-                if (userName.equals(inputUsername.toLowerCase())) {
-                    br.close(); // Close the reader before returning
+                // Use the overridden equals() method for comparison
+                if (inputUsername.equalsIgnoreCase(userName)) {
                     return true; // Username already exists
                 }
             }
-            line = br.readLine(); // Read the next line
         }
-
-        br.close(); // Close the BufferedReader after reading all lines
         return false; // Username does not exist in the file
     }
 
