@@ -1,0 +1,120 @@
+/**
+ * The User class represents a user profile with authentication credentials and training-related attributes.
+ * This class provides getter methods to access user details and a method to format user data for file storage.
+ */
+public class User {
+
+    //TODO: Convert skillLevel and goalLevel from String to int
+
+    /** The username of the user (stored in lowercase for normalization). */
+    private final String username;
+
+    /** The password associated with the user account. */
+    private final String password;
+
+    /** The user's current skill level in training. */
+    private String skillLevel;
+
+    /** The user's goal skill level they aim to achieve. */
+    private String goalSkill;
+
+    /** The user's assigned position in training (e.g., Attacker, Defender). */
+    private String position;
+
+    /** The frequency of the user's workout sessions. */
+    private String workoutFrequency;
+
+    /** The duration of each workout session. */
+    private String duration;
+
+    /**
+     * Constructs a User object with the provided details.
+     *
+     * @param username The user's chosen username.
+     * @param password The user's password.
+     * @param skillLevel The user's current skill level.
+     * @param goalSkill The skill level the user aims to reach.
+     */
+    public User(String username, String password, String skillLevel, String goalSkill) {
+        this.username = username.toLowerCase(); // Normalize username to lowercase
+        this.password = password;
+        this.skillLevel = skillLevel;
+        this.goalSkill = goalSkill;
+        this.position = getPosition(); // Retrieve user's position
+        this.workoutFrequency = getWorkoutFrequency(); // Retrieve workout frequency
+        this.duration = getWorkoutDuration(); // Retrieve workout duration
+    }
+
+    /**
+     * Gets the username of the user.
+     *
+     * @return The username.
+     */
+    public String getUsername() {
+        return username;
+    }
+
+    /**
+     * Gets the password of the user.
+     *
+     * @return The password.
+     */
+    public String getPassword() {
+        return password;
+    }
+
+    /**
+     * Gets the user's current skill level.
+     *
+     * @return The skill level as a string.
+     */
+    public String getSkillLevel() {
+        return skillLevel;
+    }
+
+    /**
+     * Gets the user's goal skill level.
+     *
+     * @return The goal skill level as a string.
+     */
+    public String getGoalSkill() {
+        return goalSkill;
+    }
+
+    /**
+     * Gets the user's assigned training position.
+     *
+     * @return The position in training.
+     */
+    public String getPosition() {
+        return position;
+    }
+
+    /**
+     * Gets the frequency of the user's workout sessions.
+     *
+     * @return The workout frequency.
+     */
+    public String getWorkoutFrequency() {
+        return workoutFrequency;
+    }
+
+    /**
+     * Gets the duration of each workout session.
+     *
+     * @return The workout duration in minutes.
+     */
+    public String getWorkoutDuration() {
+        return duration;
+    }
+
+    /**
+     * Formats the user object into a string representation suitable for file storage.
+     *
+     * @return A formatted string containing user details.
+     */
+    public String toFileFormat() {
+        return "UserName: " + username + ", Password: " + password +
+                ", StartingLevel: " + skillLevel + ", GoalLevel: " + goalSkill;
+    }
+}

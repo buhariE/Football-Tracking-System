@@ -1,1 +1,1 @@
-UserName: userid1, StartingLevel: Advanced, GoalLevel: N/A, WorkoutPlan: Defending, WorkoutFrequency: WEEKLY( 5 days ), Duration: 30 minutes, Agility: 94.00% 2025-03-05
+UserName: username1, Password: Password.1, StartingLevel: Beginner, GoalLevel: Advanced, WorkoutPlan: Attacking, WorkoutFrequency: MONTHLY( 10 days ), Duration: 10 minutes

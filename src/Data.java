@@ -1,7 +1,4 @@
 import java.io.*;
-import java.nio.file.Files;
-import java.nio.file.Paths;
-import java.nio.file.StandardOpenOption;
 import java.util.*;
 
 public class Data {
@@ -25,7 +22,6 @@ public class Data {
     public static String[] getFrequency() {
         return workoutFrequency;
     }
-
 
     // store user goal information
     public static String formatTrainingData(String username, String startLevel, String goalLevel, String workoutPLan, String workoutFrequency, int duration) {
@@ -103,168 +99,6 @@ public class Data {
         return workoutPlan;
     };
 
-
-    /**
-     * Adds a new user to the file if the username does not already exist.
-     *
-     * @param filename The name of the file where user data is stored.
-     * @param userName The username to be added.
-     * @param skillLevel The skill level of the user.
-     * @param goalSkill The skill goal of the user.
-     * @return true if the user was successfully added, false if the username already exists.
-     * @throws Exception If an error occurs during file operations.
-     */
-    public static boolean addUser (String filename, String userName, String skillLevel,String goalSkill) throws Exception {
-        // Check if the username already exists in the file
-        if (checkDuplicateUsername(filename, userName)){
-            return false;
-        }
-
-        // Store the user data in the file if the username does not exist
-        storeDataToFile(filename,userName, skillLevel,goalSkill);
-        return true; // Return true indicating successful addition of the user
-    }
-
-
-    /**
-     * Reads the specified file and checks if a given username already exists.
-     *
-     * @param filename The name of the file containing user data.
-     * @param inputUsername The username to check for duplicates.
-     * @return true if the username already exists, false otherwise.
-     * @throws Exception
-     */
-    // Read the file user.txt and checks for any Duplicate username
-    public static boolean checkDuplicateUsername(String filename, String inputUsername) throws Exception {
-
-        FileReader file = new FileReader(filename);
-        BufferedReader br = new BufferedReader(file);
-
-        String line = br.readLine();
-
-        while(line != null) {
-            String [] separation = line.split(",");
-
-            if (separation.length >= 2) {
-                String userName = separation[0].split(" ")[1];
-
-                if (userName.equals(inputUsername.toLowerCase())){
-                    br.close();
-                    return true;
-                }
-
-            }
-            line = br.readLine();
-        }
-        br.close();
-        return false;
-    }
-
-    // Appends data to the file
-    public static void storeDataToFile(String filename, String userName, String skillLevel, String goalLevel) throws Exception {
-        try {
-            File file = new File(filename);
-            FileWriter userInfo = new FileWriter(file, true);
-            userInfo.write("UserName: "+userName.toLowerCase() + ", " +"StartingLevel: "+ skillLevel + ", " +"GoalLevel: "+ goalLevel +"\n");
-            userInfo.close();
-        }
-        catch (Exception e){
-            System.out.println("Error writing user data to file: "+ e);
-
-        }
-    }
-
-    /**
-     * @param username String username to locate user on file
-     * @param newInfo String formatted information to be added to user
-     * @param filePath String relative file path of file to be written to
-     * @throws Exception catches exception
-     */
-    //modify user data
-    public static void modifyUserInfo(String username, String newInfo, String filePath, boolean overWrite) throws Exception {
-        List<String> lines;
-        try {
-            // Read all lines from the file
-            lines = Files.readAllLines(Paths.get(filePath));
-
-            boolean userFound = false;
-            if(overWrite){
-                for (int i = 0; i < lines.size(); i++) {
-                    String[] parts = lines.get(i).split(": ", 2); // Split at first ': '
-                    if (parts[1].contains(username)) { // fixed user repetition storage bug
-                        lines.set(i, newInfo); // Overwrite line
-                        userFound = true;
-                        break;
-                    }
-                }
-            } else {
-                for (int i = 0; i < lines.size(); i++) {
-                    String[] parts = lines.get(i).split(": ", 2); // Split at first ': '
-                    if (parts[1].contains(username)) { // fixed user repetition storage bug
-                        lines.set(i, lines.get(i)+", "+newInfo);
-                        userFound = true;
-                        break;
-                    }
-                }
-            }
-
-
-            if (!userFound) {
-                System.out.println("User not found. Adding new entry.");
-                lines.add(newInfo);
-            }
-
-            // Write the modified lines back to the file
-            Files.write(Paths.get(filePath), lines, StandardOpenOption.TRUNCATE_EXISTING);
-            System.out.println("User information updated successfully!");
-
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-
-    }
-
-    /**
-     * @param filePath String relative path of file to be read
-     * @param username String username used to locate user
-     * @return String array of user information or null if user no-existent
-     * @throws Exception catches exception
-     */
-    public static String[] getUserData(String filePath, String username) throws Exception {
-        try {
-            BufferedReader br = new BufferedReader(new FileReader(filePath));
-            String line;
-            while ((line = br.readLine()) != null) {
-                if (line.startsWith("UserName: " + username + ",")) { // Check if line starts with given username
-                    return extractUserInfo(line);
-                }
-            }
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-        return null;
-    }
-
-
-    /**
-     * @param line String line read from a filer
-     * @return String array of read data from file
-     */
-    public static String[] extractUserInfo(String line) {
-        String[] keyValuePairs = splitStringBySeparator(line, ", ");
-        String[] values = new String[keyValuePairs.length];
-        for (int i = 0; i < keyValuePairs.length; i++) {
-            values[i] = splitStringBySeparator(keyValuePairs[i],": ")[1]; // Extract values after colon
-        }
-        return values;
-    }
-
-    public static String[] splitStringBySeparator(String line, String separator) {
-        return line.split(separator);
-    };
-
-
-
     /**
      * Retrieves user data from a file and stores it in a HashMap.
      *
@@ -301,7 +135,6 @@ public class Data {
     }
 
 
-
     /**
      * Retrieves a specific field value for a user from a data file.
      *
@@ -310,7 +143,6 @@ public class Data {
      * @param userKey The key for the specific field to retrieve.
      * @return The field value if found, "N/A" if missing, or "User not found" if the username does not exist.
      *  */
-
     public static String getUserDirect(String filePath, String username, String userKey) {
         HashMap<String, String> userData = getUserDatahashMap(filePath, username);
         if (userData != null) {
