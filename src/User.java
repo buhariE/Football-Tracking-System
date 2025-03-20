@@ -2,7 +2,7 @@
  * The User class represents a user profile with authentication credentials and training-related attributes.
  * This class provides getter methods to access user details and a method to format user data for file storage.
  */
-public class User {
+public class User implements Comparable<User> {
 
     //TODO: Convert skillLevel and goalLevel from String to int
 
@@ -143,4 +143,36 @@ public class User {
         return this.username.equalsIgnoreCase(otherUser.username);
     }
 
+    /**
+     * Compares this User object with another User based on their usernames.
+     *
+     * @param obj The User object to be compared with this User.
+     * @return A negative integer if this User's username comes before the other User's username,
+     *         a positive integer if it comes after, and zero if they are equal.
+     */
+    @Override
+    public int compareTo(User obj) {
+
+        // Compare based on username length
+        if (this.username.length() < obj.username.length()) {
+            return -1; // This username is shorter, so it comes first
+        }
+
+        else if (this.username.length() > obj.username.length()) {
+            return 1; // This username is longer, so it comes after
+        }
+
+        else {
+            // If lengths are equal, compare character by character
+            for (int i = 0; i < this.username.length(); i++) {
+                if (this.username.charAt(i) < obj.username.charAt(i)) {
+                    return -1; // This username comes first alphabetically
+                }
+                if (this.username.charAt(i) > obj.username.charAt(i)) {
+                    return 1; // Other username comes first alphabetically
+                }
+            }
+            return 0; // Usernames are identical
+        }
+    }
 }
