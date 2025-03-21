@@ -1,1 +1,3 @@
 UserName: username1, Password: Password.1, StartingLevel: Beginner, GoalLevel: Advanced, WorkoutPlan: Attacking, WorkoutFrequency: MONTHLY( 10 days ), Duration: 10 minutes
+UserName: gauydsgfas, Password: Buhiugu.1, StartingLevel: N/A, GoalLevel: N/A
+UserName: adamfirstman, Password: eveisaBitch.1, StartingLevel: Beginner, GoalLevel: Advanced, WorkoutPlan: Defending, WorkoutFrequency: DAILY, Duration: 10 minutes
