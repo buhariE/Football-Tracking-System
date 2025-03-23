@@ -40,9 +40,9 @@ public class User implements Comparable<User> {
         this.password = password;
         this.skillLevel = skillLevel;
         this.goalSkill = goalSkill;
-        this.position = getPosition(); // Retrieve user's position
-        this.workoutFrequency = getWorkoutFrequency(); // Retrieve workout frequency
-        this.duration = getWorkoutDuration(); // Retrieve workout duration
+//        this.position = getPosition(); // Retrieve user's position
+//        this.workoutFrequency = getWorkoutFrequency(); // Retrieve workout frequency
+//        this.duration = getWorkoutDuration(); // Retrieve workout duration
     }
 
     /**
@@ -87,26 +87,27 @@ public class User implements Comparable<User> {
      * @return The position in training.
      */
     public String getPosition() {
-        return position;
+        return this.position;
     }
-
+    public void setPosition(String position) {this.position = position;}
     /**
      * Gets the frequency of the user's workout sessions.
      *
      * @return The workout frequency.
      */
     public String getWorkoutFrequency() {
-        return workoutFrequency;
+        return this.workoutFrequency;
     }
-
+    public void setWorkoutFrequency(String workoutFrequency) {this.workoutFrequency = workoutFrequency;}
     /**
      * Gets the duration of each workout session.
      *
      * @return The workout duration in minutes.
      */
     public String getWorkoutDuration() {
-        return duration;
+        return this.duration;
     }
+    public void setDuration(String duration) {this.duration = duration;}
 
     /**
      * Formats the user object into a string representation suitable for file storage.

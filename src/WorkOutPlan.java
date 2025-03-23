@@ -1,8 +1,7 @@
 import java.util.HashMap;
 
-public class WorkOutPlan {
+public abstract class WorkOutPlan {
     private String position;
-
     private String skillLevel;
     private String goalLevel;
     private String duration;
@@ -19,15 +18,29 @@ public class WorkOutPlan {
         this.duration = duration;
         this.frequency = frequency;
         this.userPositionData = getPosition();
-        this.skillSet = getSkills();
+        this.skillSet = getPlayerSkills();
     }
 
+    /**
+     * @return String core-effect
+     */
+    // allocate a core effect as per player's position
+    public String getCoreEffect(){
+        if(userPositionData.name().equals("ATTACKING")){
+            return "Finesse";
+        } else if (userPositionData.name().equals("DEFENDING")){
+            return "Strength";
+        } else {
+            return "Dexterity";
+        }
+    }
 
     /**
      * Loops through the Player positions Enum class to find position for player
      * @return PlayerPositions object with appropriate Skills
      */
-    private PlayerPositions getPosition(){
+    public PlayerPositions getPosition(){
+        // loop through PlayerPositions enums for position enum equals to position string passed
         for(PlayerPositions p : PlayerPositions.values()){
             if(this.position.equals(p.getPositionName())){
                 return p;
@@ -37,16 +50,29 @@ public class WorkOutPlan {
     }
 
     /**
+     * getter for skill level
+     * @return String skill level
+     */
+    public String getSkillLevel(){return skillLevel;}
+
+
+    /**
+     * getter for goal level
+     * @return String goal level
+     */
+    public String getGoalLevel(){return goalLevel;}
+
+    /**
      * Uses the getSkills() method in PlayerPosition objects to return an Array of Skills
      * @return  Array of Skills
      */
-    private Skills[] getSkills(){
+    public Skills[] getPlayerSkills(){
         return this.userPositionData.getSkillSets();
     }
 
     /**
-     *
-     * @return
+     * gets the skills and position as a hashmap
+     * @return skillAreas as a hashmap of position and skills array
      */
     // get skill names from enum class
     public HashMap<String,String[]> getSkillAreas(){
@@ -62,17 +88,62 @@ public class WorkOutPlan {
     }
 
     /**
-     * @return
+     * @return hashmap of skills and corresponding array of exercises
      */
     public HashMap<String,String[]> getWorkoutPlan(){
         HashMap<String,String[]> expandedWorkouts = new HashMap<>();
-        String[] skills;
+        String[] exers;
         for(Skills s : skillSet){
-            skills = s.getExercises();
-            expandedWorkouts.put(s.getSkillName(), skills);
+            exers = s.getExercises();
+            expandedWorkouts.put(s.getSkillName(), exers);
         }
         return expandedWorkouts;
     }
+
+    /**
+     * converts frequency string to an enum type Frequency
+     * @return Frequency enum type
+     */
+    // will convert string frequency value to enum type frequency
+    public Frequency getFrequency(){
+        // initialize frequency enum to null
+        Frequency output = null;
+        // if string frequency ends with a ')', then the frequency is not than daily e.g WEEKLY( 5 days )
+        if(this.frequency.endsWith(")")){
+            // split string by spaces
+            String[] split = this.frequency.split(" ");
+            // get first element, this will be the name if Enum Frequency
+            output = Frequency.valueOf(split[0].replace("(", ""));
+            output.setDays(Integer.parseInt(split[1]));
+        } else {
+            output = Frequency.valueOf(this.frequency);
+        }
+        return output;
+    }
+
+    /**
+     * converts String duration to int
+     * @return int duration
+     */
+    // get an int duration from string passed, e.g. 25 minutes return 25 as int
+    public int getDuration(){
+        String[] split = this.duration.split(" ");
+        return Integer.parseInt(split[0]);
+    }
+
+    /**
+     * @param duration duration of exercises
+     * @param skill particular skill for workout
+     * @return Workout object
+     */
+    public Workout generateWorkOutRep(int duration, Skills skill){
+        return new Workout(duration,skill,getFrequency());
+    }
+
+    // abstract methods
+    public abstract void logWorkout();
+
+    public abstract void generateReport();
 
 
 

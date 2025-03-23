@@ -304,48 +304,54 @@ public class Menu {
         System.out.println("FREQUENCY FOR WORKOUTS");
         System.out.println("--------------------------------------------------------------------");
 
-        // Retrieve predefined workout frequency options from Data class which are stored in an array
-        String[] frequency = Data.getFrequency();
+        // implementing enum Frequency class to Retrieve predefined workout frequency options
+        String[] frequencyNames = Frequency.getFrequencyNames();
+        Frequency[] frequencies = Frequency.values();
         System.out.println();
 
 
-        displayList(frequency); // Display available workout frequency options in a formatted list
+        displayList(frequencyNames); // Display available workout frequency options in a formatted list
         System.out.println();
         int workoutFrequency = getValidIntegerInRange(sc, "CHOOSE A FREQUENCY FOR WORKOUTS ", 1, 4);
-
-        String selectedFrequency = frequency[workoutFrequency - 1];
+        // capture frequency here
+        String selectedFrequencyEnum = frequencies[workoutFrequency - 1].name();
 
         int workoutDays = 0;
-
+        // switch statement to check if frequency is anything other than DAILY
         switch (workoutFrequency){
             case 2:
+                // prompt
                 System.out.println("--------------------------------------------------------------------");
-                workoutDays = getValidIntegerInRange(sc, "ENTER THE NUMBER OF DAYS THAT YOU WANT TO WORKOUT "+selectedFrequency + "? ",1, 7);
-                selectedFrequency += "( "+ workoutDays + " days )";
+                // prompting user for custom days
+                workoutDays = getValidIntegerInRange(sc, "ENTER THE NUMBER OF DAYS THAT YOU WANT TO WORKOUT "+selectedFrequencyEnum + "? ",1, frequencies[workoutFrequency - 1].getDays());
+                selectedFrequencyEnum += "( "+ workoutDays + " days )";
                 break;
             case 3:
                 System.out.println("--------------------------------------------------------------------");
-                workoutDays = getValidIntegerInRange(sc, "ENTER THE NUMBER OF DAYS THAT YOU WANT TO WORKOUT " + selectedFrequency + "? ", 1, 14);
-                selectedFrequency += "( "+ workoutDays + " days )";
+                workoutDays = getValidIntegerInRange(sc, "ENTER THE NUMBER OF DAYS THAT YOU WANT TO WORKOUT " + selectedFrequencyEnum + "? ", 1, frequencies[workoutFrequency - 1].getDays());
+                selectedFrequencyEnum += "( "+ workoutDays + " days )";
                 break;
             case 4:
                 System.out.println("--------------------------------------------------------------------");
-                workoutDays = getValidIntegerInRange(sc, "ENTER THE NUMBER OF DAYS THAT YOU WANT TO WORKOUT " + selectedFrequency + "? ", 1, 30);
-                selectedFrequency += "( "+ workoutDays + " days )";
+                workoutDays = getValidIntegerInRange(sc, "ENTER THE NUMBER OF DAYS THAT YOU WANT TO WORKOUT " + selectedFrequencyEnum + "? ", 1, frequencies[workoutFrequency - 1].getDays());
+                selectedFrequencyEnum += "( "+ workoutDays + " days )";
                 break;
 
         }
 
         System.out.println("--------------------------------------------------------------------");
         int duration; // Initialize variable to store duration of each workout
-        duration = getValidIntegerInRange(sc, "ENTER THE NUMBER OF MINUTES PER FREQUENCY ", 10, 60);
+        duration = getValidIntegerInRange(sc, "ENTER THE NUMBER OF MINUTES PER EXERCISE ", 5, 30);
 
 
         // Milestone! The user has successfully set their workout goal!
+        String mileStoneMessage = """
+                 ------------------------------
+                 |    GOAL SET SUCCESSFULLY!  |
+                 ------------------------------
+                """;
         System.out.println();
-        System.out.println("                 ------------------------------");
-        System.out.println("                 |    GOAL SET SUCCESSFULLY!  |");
-        System.out.println("                 ------------------------------");
+        System.out.println(mileStoneMessage);
 
         // Update user info in users.txt to reflect the newly stored goal
         // Format the information in a text-friendly format
@@ -353,7 +359,7 @@ public class Menu {
                 username,levels[0], // The user's name
                 levels[1], // Current skill level
                 positions[position-1], // The selected position
-                selectedFrequency, // The chosen workout frequency
+                selectedFrequencyEnum, // The chosen workout frequency
                 duration); // The chosen duration in minutes
 
         // Write the formatted user data to the `users.txt` file to save their workout plan
@@ -416,16 +422,11 @@ public class Menu {
      */
     // checks starting level and determines what to display next
     public static String checkCurrentLevel(String level){
-        String outputMessage = "";
-        switch(level){
-            case "Beginner":
-                outputMessage = "ENTER YOUR GOAL SKILL LEVEL\n[Intermediate, Advanced] : ";
-                break;
-            case "Intermediate":
-                outputMessage = "ENTER YOUR GOAL SKILL LEVEL\n[Advanced] : ";
-                break;
-        }
-        return outputMessage;
+        return switch (level) {
+            case "Beginner" -> "ENTER YOUR GOAL SKILL LEVEL\n[Intermediate, Advanced] : ";
+            case "Intermediate" -> "ENTER YOUR GOAL SKILL LEVEL\n[Advanced] : ";
+            default -> "";
+        };
     }
 
 
@@ -557,70 +558,12 @@ public class Menu {
         String frequency = user.getWorkoutFrequency();
         String duration = user.getWorkoutDuration();
 
-
-        // Display workout plan header
-        System.out.println("--------------------------------------------------------------------");
-        System.out.println("GENERATE WORKOUT PLAN >>"+position);
-        System.out.println("--------------------------------------------------------------------");
-
-        // Show frequency of exercises
-        System.out.println(frequency+" Exercises");
-
-        // Retrieve workout plans based on the user's position
-        String[] workOutPlans = Data.getSkillAreas().get(userPosition);
-
-        // Display available skill areas along with the number of training sets
-        for (int i = 0; i < workOutPlans.length; i++) {
-            int trainingSetSize = Data.getWorkoutPlan().get(workOutPlans[i]).length;
-            System.out.println("    [" + (i+1) + "] " + workOutPlans[i] + "  ( " + (trainingSetSize) + " training sets )");
-        }
-
-        int trainingSet;
-
-        // Loop to handle user input for selecting a specific training set
-        while (true){
-
-            try{
-                System.out.print("TYPE ANY NUMBER BETWEEN 1 AND 7 TO EXPAND A PARTICULAR TRAINING SET OR -1 TO VIEW THE MENU: ");
-                sc.nextLine(); // consumes EOL
-                trainingSet = sc.nextInt();
-
-                // Check if the option entered is within a valid range
-                if(trainingSet <=7 && trainingSet >= 1){
-                    // Retrieve the selected skill area based on user input
-                    String skillToExpand = Data.getSkillAreas().get(userPosition)[trainingSet-1];
-
-                    System.out.println("--------------------------------------------------------------------");
-                    System.out.println("GENERATE WORKOUT PLAN >>"+position+" >>"+skillToExpand);
-                    System.out.println("--------------------------------------------------------------------");
-
-                    displayList(Data.getWorkoutPlan().get(skillToExpand),duration); // Show the training exercises and duration
-
-                    // Allow user to return to the previous menu
-                    System.out.print("Type '<' to go back: ");
-                    String back = sc.next();
-
-                    while (!(back.equals("<"))) {
-                        System.out.println("Type '<' to go back: ");
-                        back = sc.next();
-                    }
-
-                    // Recursively call the function to regenerate the workout plan menu
-                    generateWorkoutPlan(username,position,sc);
-                    break;
-                }
-                // If user chooses -1, return to the main menu
-                else if (trainingSet == -1){
-                    menuFunctionality(username,userPosition,sc);
-                    break;
-                } else {
-                    // Handle invalid input outside the expected range
-                    System.out.println("[!] INVALID INPUT. NUMBER MUST BE BETWEEN 1 AND 7.");
-                }
-            } catch (InputMismatchException e) {
-                System.out.println("[!] INVALID INPUT. MAYBE YOU ARE MISSING A NUMBER?");
-            }
-        }
+        // create an instance of DisplayWorkoutPlan
+        DisplayWorkoutPlan workoutPlan = new DisplayWorkoutPlan(userPosition.toUpperCase(),startLevel,goalLevel,duration,frequency);
+        // call the displayWorkout method
+        workoutPlan.displayWorkout();
+        // display the prompt to return back to menu
+        returnToMenu(sc,username,userPosition);
     }
 
 
@@ -668,7 +611,7 @@ public class Menu {
 
             // Ask for input again
             System.out.print("CHOOSE A MENU OPTION ABOVE : ");
-            menuOption = sc.next();
+            menuOption = sc.next().toLowerCase();
             System.out.println();  // Add a newline for better readability
         }
 

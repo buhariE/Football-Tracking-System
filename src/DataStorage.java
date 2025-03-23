@@ -112,6 +112,13 @@ public class DataStorage {
         Files.write(Paths.get(filePath), lines, StandardOpenOption.TRUNCATE_EXISTING);
     }
 
+    // overload modifyUserInfo method
+    // used by logger
+    public static void modifyUserInfo(String username) {
+        //  find user
+        // add data to end of string
+    }
+
 
 
     /**
@@ -146,14 +153,28 @@ public class DataStorage {
     private static User extractUserInfo(String line) {
         // Split the user data into key-value pairs based on ", " separator
         String[] details = line.split(", ");
+        // added if-else condition to retrieve data if more data has been added to user
+        if(details.length > 4) {
+            User user = new User(
+                    details[0].split(": ")[1],  // Username
+                    details[1].split(": ")[1],  // Password
+                    details[2].split(": ")[1],  // Skill Level
+                    details[3].split(": ")[1]   // Goal Skill
+            );
+            user.setPosition(details[4].split(": ")[1]);
+            user.setWorkoutFrequency(details[5].split(": ")[1]);
+            user.setDuration(details[6].split(": ")[1]);
+            return user;
+        } else {
+            // Extract individual attributes and construct a new User object
+            return new User(
+                    details[0].split(": ")[1],  // Username
+                    details[1].split(": ")[1],  // Password
+                    details[2].split(": ")[1],  // Skill Level
+                    details[3].split(": ")[1]   // Goal Skill
+            );
 
-        // Extract individual attributes and construct a new User object
-        return new User(
-                details[0].split(": ")[1],  // Username
-                details[1].split(": ")[1],  // Password
-                details[2].split(": ")[1],  // Skill Level
-                details[3].split(": ")[1]   // Goal Skill
-        );
+        }
     }
 
 }

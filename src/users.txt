@@ -1,3 +1,10 @@
 UserName: username1, Password: Password.1, StartingLevel: Beginner, GoalLevel: Advanced, WorkoutPlan: Attacking, WorkoutFrequency: MONTHLY( 10 days ), Duration: 10 minutes
 UserName: gauydsgfas, Password: Buhiugu.1, StartingLevel: N/A, GoalLevel: N/A
 UserName: adamfirstman, Password: eveisaBitch.1, StartingLevel: Beginner, GoalLevel: Advanced, WorkoutPlan: Defending, WorkoutFrequency: DAILY, Duration: 10 minutes
+UserName: emanu1, Password: javaisCool.1, StartingLevel: Beginner, GoalLevel: Intermediate, WorkoutPlan: Defending, WorkoutFrequency: DAILY, Duration: 25 minutes
+UserName: mickey, Password: Mickey.1, StartingLevel: Beginner, GoalLevel: Advanced, WorkoutPlan: Defending, WorkoutFrequency: WEEKLY, Duration: 25 minutes
+UserName: minnie, Password: Minnie.2, StartingLevel: Beginner, GoalLevel: Advanced, WorkoutPlan: Defending, WorkoutFrequency: WEEKLY( 5 days ), Duration: 15 minutes
+UserName: mockey, Password: mockeY.1, StartingLevel: Beginner, GoalLevel: Intermediate, WorkoutPlan: Defending, WorkoutFrequency: DAILY, Duration: 25 minutes
+UserName: nhat, Password: RoomTwo.1, StartingLevel: Advanced, GoalLevel: N/A, WorkoutPlan: Defending, WorkoutFrequency: WEEKLY( 5 days ), Duration: 15 minutes, SPEED[0.2.3]: 12.25%, STAMINA[0.1.4]: 10.65%
+UserName: emmanuel, Password: lilipadS.1, StartingLevel: Beginner, GoalLevel: Advanced, WorkoutPlan: Attacking, WorkoutFrequency: BIWEEKLY( 8 days ), Duration: 35 minutes
+UserName: john, Password: johnDoe.1, StartingLevel: Advanced, GoalLevel: N/A, WorkoutPlan: Attacking, WorkoutFrequency: WEEKLY( 5 days ), Duration: 15 minutes
