@@ -633,7 +633,7 @@ public class MenuFunctions  {
 
         }
     }
-
+    //TODO implement OOP here, use functions in LogWorkout Class here @geffery
     public static void logWorkoutProgress(String username, Scanner sc) throws Exception {
 
         // Create an instance of DataStorage
@@ -651,6 +651,7 @@ public class MenuFunctions  {
         System.out.println("--------------------------------------------------------------------");
 
         // Retrieve skills for the user's position
+        //TODO you can implement WorkOut class here
         String[] skills = Data.getSkillAreas().get(userPosition);
         displayList(skills);
 
@@ -675,7 +676,7 @@ public class MenuFunctions  {
                     double percentage = 0;
                     for(String exercise : exercises){
                         durationProgression = getValidIntegerInRange(sc,"Log progress for "+exercise+" :",0,duration);
-
+                        //TODO you can implement WorkOut class here
                         System.out.println("[*] Logged "+durationProgression+" / "+duration+" minutes for "+exercise);
 
                         percentage += ((double) durationProgression /duration)*100;
@@ -707,7 +708,7 @@ public class MenuFunctions  {
         returnToMenu(sc, username, userPosition);
 
     }
-
+    //TODO implement OOP here, use functions in GenerateReport Class here @geffery
     public static void generateUserReport(Scanner sc, String username, String position) throws Exception {
         HashMap<String, String> userData = Data.getUserDatahashMap("users.txt", username);
 
