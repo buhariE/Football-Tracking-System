@@ -1,7 +1,9 @@
 import java.io.*;
 import java.util.*;
 
+
 public class Data {
+
     private static final HashMap<String, String> formatedUserData = new HashMap<>();
     public static HashMap<String, HashMap<String, String>> userInformation = new HashMap<>();
 
