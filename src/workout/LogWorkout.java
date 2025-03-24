@@ -1,15 +1,18 @@
+package workout;
 
+import data.*;
+import menu.*;
+import user.*;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.Scanner;
-// logWorkout extends WorkOutPlan and is responsible for logging the user's workout progress
+// logWorkout extends workout.WorkOutPlan and is responsible for logging the user's workout progress
 public class LogWorkout extends WorkOutPlan {
     private final Scanner scanner = new Scanner(System.in);// scanner used for user input
     private final DataStorage dataStorage = new DataStorage("users.txt");// responsible for handling the file operations/storing data
     private final String username;// username of user that is logged in
     private String password;// password of user that is logged in
-// this constructor initializes LogWorkout method with all necessary data
+// this constructor initializes workout.LogWorkout method with all necessary data
     public LogWorkout(String username, String password, String position, String skillLevel, String goalLevel, String duration, String frequency) {
         super(position, skillLevel, goalLevel, duration, frequency);
         this.username = username;
@@ -21,7 +24,7 @@ public class LogWorkout extends WorkOutPlan {
     @Override
     public void logWorkout() throws Exception {
         Scanner sc = new Scanner(System.in);
-        // Create an instance of DataStorage
+        // Create an instance of data.DataStorage
         DataStorage dataStorage = new DataStorage("users.txt");
 
         // Retrieve user data as an object
@@ -32,7 +35,7 @@ public class LogWorkout extends WorkOutPlan {
         int duration = Integer.parseInt(user.getWorkoutDuration().replaceAll("[^0-9]", ""));
 
         System.out.println("--------------------------------------------------------------------");
-        System.out.println("Log Workout Progress >> " + userPosition);
+        System.out.println("Log workout.Workout Progress >> " + userPosition);
         System.out.println("--------------------------------------------------------------------");
 
         // Retrieve skills for the user's position
@@ -48,7 +51,7 @@ public class LogWorkout extends WorkOutPlan {
                 logProgressChoice = sc.nextInt();
                 if (logProgressChoice >=1 && logProgressChoice <=7) {
                     System.out.println("--------------------------------------------------------------------");
-                    System.out.println("Log Workout Progress >> "+userPosition+" >> "+skills[logProgressChoice-1]);
+                    System.out.println("Log workout.Workout Progress >> "+userPosition+" >> "+skills[logProgressChoice-1]);
                     System.out.println("--------------------------------------------------------------------");
                     String[] exercises = Skills.valueOf(skills[logProgressChoice-1]).getExercises();
                     MenuFunctions.displayList(exercises);
@@ -89,21 +92,21 @@ public class LogWorkout extends WorkOutPlan {
                 System.out.println("[!] Invalid input");
             }
         }
-//        Skills[] skills = getPlayerSkills(); // get the skills based on the position of the user (inherited from workoutPlan)
+//        data.Skills[] skills = getPlayerSkills(); // get the skills based on the position of the user (inherited from workoutPlan)
 //        int duration = getDuration();// get the duration of the exercise (inherited from workoutPlan)
-//        Frequency frequency = getFrequency();// needed to initialize parent class
+//        data.Frequency frequency = getFrequency();// needed to initialize parent class
 //        LocalDateTime date = LocalDateTime.now();// get the current date and time
 //
 //        // basic menu display
 //        System.out.println("--------------------------------------------------------------------");
-//        System.out.println("Log Workout Progress >> " + getPosition().getPositionName());
+//        System.out.println("Log workout.Workout Progress >> " + getPosition().getPositionName());
 //        System.out.println("--------------------------------------------------------------------");
 //        for (int i = 0; i < skills.length; i++) {
 //            System.out.println("[" + (i + 1) + "] " + skills[i].getSkillName());// list of workouts
 //        }
 //        // user either picks a skill or exits
 //        System.out.println(username + " Please select a skill to log (1-" + skills.length + ") or -1 to exit:");
-//        int answer = MenuFunctions.getValidIntegerInRange(scanner,"",-1, skills.length);// inputs can be integers from -1 to 3
+//        int answer = menu.MenuFunctions.getValidIntegerInRange(scanner,"",-1, skills.length);// inputs can be integers from -1 to 3
 //
 //
 //        if (answer == -1) {
@@ -113,12 +116,12 @@ public class LogWorkout extends WorkOutPlan {
 //
 //            return;
 //        }
-//        Skills answerskill = skills[answer-1];//
-//        Workout workout = generateWorkOutRep(duration, answerskill);
+//        data.Skills answerskill = skills[answer-1];//
+//        workout.Workout workout = generateWorkOutRep(duration, answerskill);
 //        String[] exercises = answerskill.getExercises();
 //
 //        for (String exercise : exercises) {
-//            int logtime = MenuFunctions.getValidIntegerInRange(scanner, "Log minutes for " + exercise +  " (0- "+duration+"): ", 0,duration);
+//            int logtime = menu.MenuFunctions.getValidIntegerInRange(scanner, "Log minutes for " + exercise +  " (0- "+duration+"): ", 0,duration);
 //            workout.setExerciseDuration(exercise, logtime);
 //            System.out.println("[*] Logged " + logtime + " / " + duration + " minutes");
 //            System.out.println();

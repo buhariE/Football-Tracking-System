@@ -1,3 +1,7 @@
+package workout;
+
+import data.*;
+
 import java.time.LocalDate;
 import java.util.HashMap;
 
@@ -32,10 +36,10 @@ public class GenerateReport extends WorkOutPlan {
             System.out.println("                      USER TRAINING REPORT                    ");
             System.out.println("=============================================================");
             System.out.printf("%-18s: %s%n", "Username", username);
-            System.out.printf("%-18s: %s%n", "Starting Level", getSkillLevel());
-            System.out.printf("%-18s: %s%n", "Goal Level", getGoalLevel());
-            System.out.printf("%-18s: %s%n", "Workout Plan", getPosition().getPositionName());
-            System.out.printf("%-18s: %s%n", "Frequency", getFrequency().name());
+            System.out.printf("%-18s: %s%n", "Starting user.Level", getSkillLevel());
+            System.out.printf("%-18s: %s%n", "Goal user.Level", getGoalLevel());
+            System.out.printf("%-18s: %s%n", "workout.Workout Plan", getPosition().getPositionName());
+            System.out.printf("%-18s: %s%n", "data.Frequency", getFrequency().name());
             System.out.printf("%-18s: %s%n", "Duration", getDuration());
 
             System.out.println("\n====================== TRAINING HISTORY ======================");

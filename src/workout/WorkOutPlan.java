@@ -1,3 +1,7 @@
+package workout;
+
+import data.*;
+
 import java.util.HashMap;
 
 public abstract class WorkOutPlan {
@@ -40,11 +44,11 @@ public abstract class WorkOutPlan {
 
     /**
      * Loops through the Player positions Enum class to find position for player
-     * @return PlayerPositions object with appropriate Skills
+     * @return data.PlayerPositions object with appropriate data.Skills
      */
     public PlayerPositions getPosition(){
-        // loop through PlayerPositions enums for position enum equals to position string passed
-       // for(PlayerPositions p : PlayerPositions.values()){
+        // loop through data.PlayerPositions enums for position enum equals to position string passed
+       // for(data.PlayerPositions p : data.PlayerPositions.values()){
         //    if(this.position.equals(p.getPositionName())){
         //        return p;
          //   }
@@ -67,8 +71,8 @@ public abstract class WorkOutPlan {
     public String getGoalLevel(){return goalLevel;}
 
     /**
-     * Uses the getSkills() method in PlayerPosition objects to return an Array of Skills
-     * @return  Array of Skills
+     * Uses the getSkills() method in PlayerPosition objects to return an Array of data.Skills
+     * @return  Array of data.Skills
      */
     public Skills[] getPlayerSkills(){
         return this.userPositionData.getSkillSets();
@@ -105,8 +109,8 @@ public abstract class WorkOutPlan {
     }
 
     /**
-     * converts frequency string to an enum type Frequency
-     * @return Frequency enum type
+     * converts frequency string to an enum type data.Frequency
+     * @return data.Frequency enum type
      */
     // will convert string frequency value to enum type frequency
     public Frequency getFrequency(){
@@ -116,7 +120,7 @@ public abstract class WorkOutPlan {
         if(this.frequency.endsWith(")")){
             // split string by spaces
             String[] split = this.frequency.split(" ");
-            // get first element, this will be the name if Enum Frequency
+            // get first element, this will be the name if Enum data.Frequency
             output = Frequency.valueOf(split[0].replace("(", ""));
             output.setDays(Integer.parseInt(split[1]));
         } else {
@@ -138,7 +142,7 @@ public abstract class WorkOutPlan {
     /**
      * @param duration duration of exercises
      * @param skill particular skill for workout
-     * @return Workout object
+     * @return workout.Workout object
      */
     public Workout generateWorkOutRep(int duration, Skills skill){
         return new Workout(duration,skill,getFrequency());

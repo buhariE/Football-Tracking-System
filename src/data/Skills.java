@@ -1,3 +1,5 @@
+package data;
+
 public enum Skills {
     // Enum class for Skill type and corresponding exercises
     STAMINA(new String[]{"Interval Running", "Shuttle Runs", "Endurance Drills", "Sprints with Ball", "Agility Ladder"},"Strength"),

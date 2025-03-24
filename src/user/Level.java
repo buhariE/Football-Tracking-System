@@ -1,10 +1,12 @@
+package user;
+
 public enum Level {
 
     BEGINNER(0,55),
     INTERMEDIATE(1,75),
     ADVANCED(2,95);
 
-    // this enum class Level will track user progress and level them up appropriately
+    // this enum class user.Level will track user progress and level them up appropriately
     private final int ID; // unique id for each level
     private final int milestone; // progress value before player level can change
     private int cumulativeProgress = 0;

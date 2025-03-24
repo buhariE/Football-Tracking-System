@@ -1,3 +1,5 @@
+package data;
+
 public enum PlayerPositions {
     //Enum class for Player position
     ATTACKING(new Skills[]{Skills.STAMINA,Skills.SPEED,Skills.SHOOTING,Skills.AERIAL,Skills.BALL_CONTROL,Skills.DRIBBLING,Skills.PASSING}),
@@ -5,7 +7,7 @@ public enum PlayerPositions {
     GOALKEEPING(new Skills[]{Skills.AGILITY,Skills.DISTRIBUTION,Skills.CROSSING,Skills.DIVING,Skills.BALL_CONTROL,Skills.REFLEX,Skills.PASSING});
 
     private final Skills[] skill;
-    // constructor takes an Array of Skills
+    // constructor takes an Array of data.Skills
     PlayerPositions(Skills[] skillsPassed){
         this.skill = skillsPassed;
 
@@ -21,7 +23,7 @@ public enum PlayerPositions {
     /**
      * Get array of type Skill
      *
-     * @return array of Skills in position
+     * @return array of data.Skills in position
      */
     public Skills[] getSkillSets(){return this.skill;}
 

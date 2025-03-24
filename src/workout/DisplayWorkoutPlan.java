@@ -1,7 +1,11 @@
+package workout;
+
+import data.*;
+
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
-public class DisplayWorkoutPlan extends WorkOutPlan{
+public class DisplayWorkoutPlan extends WorkOutPlan {
 
     public DisplayWorkoutPlan(String position, String skillLevel, String goalLevel, String duration, String frequency) {
         super(position, skillLevel, goalLevel, duration, frequency);

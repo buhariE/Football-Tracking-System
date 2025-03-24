@@ -1,7 +1,10 @@
-import java.time.LocalDate;
+package menu;
+
+import data.*;
+import workout.*;
+import user.*;
+
 import java.util.Arrays;
-import java.util.HashMap;
-import java.util.HashSet;
 import java.util.Scanner;
 
 public class MenuFunctions  {
@@ -192,10 +195,10 @@ public class MenuFunctions  {
         // At this point, we do not yet have their skill levels, so we store `"N/A"` as placeholders
         // These will be updated later after the user selects their skill levels
 
-        // Create a DataStorage object
+        // Create a data.DataStorage object
         DataStorage dataStorage = new DataStorage("users.txt");
 
-        // Create a User object
+        // Create a user.User object
         User newUser = new User(userName, password, "N/A", "N/A");
 
         // Attempt to add the user
@@ -300,7 +303,7 @@ public class MenuFunctions  {
         System.out.println("FREQUENCY FOR WORKOUTS");
         System.out.println("--------------------------------------------------------------------");
 
-        // implementing enum Frequency class to Retrieve predefined workout frequency options
+        // implementing enum data.Frequency class to Retrieve predefined workout frequency options
         String[] frequencyNames = Frequency.getFrequencyNames();
         Frequency[] frequencies = Frequency.values();
         System.out.println();
@@ -459,7 +462,7 @@ public class MenuFunctions  {
 
     /**
      * @param sc scanner for user input
-     * @return Level array
+     * @return user.Level array
      */
     public static Level[] levelChecker(Scanner sc){
         int choice1, choice2; // choice1 is to record user choice for starting level, while choice2 is for goal level
@@ -486,14 +489,14 @@ public class MenuFunctions  {
     }
 
 
-    // Display a centered Menu
+    // Display a centered menu.Menu
     public static void displayCenteredMenu(){
         System.out.println();
         System.out.println("------------------------------------------------");
         System.out.println("|                    MENU                      |");
         System.out.println("------------------------------------------------");
-        System.out.println("| [G]  Generate Workout Plan                   |");
-        System.out.println("| [L]  Log Workout Progress                    |");
+        System.out.println("| [G]  Generate workout.Workout Plan                   |");
+        System.out.println("| [L]  Log workout.Workout Progress                    |");
         System.out.println("| [R]  View Activity Report                    |");
         System.out.println("| [-1] Exit                                    |");
         System.out.println("------------------------------------------------");
@@ -503,7 +506,7 @@ public class MenuFunctions  {
 
 
     /**
-     * Menu item 'G' : displays workout details
+     * menu.Menu item 'G' : displays workout details
      * @param username String username
      * @param position String position
      * @param sc Scanner to read user inputs
@@ -512,7 +515,7 @@ public class MenuFunctions  {
     public static void generateWorkoutPlan(String username,String position,Scanner sc) throws Exception {
 
 
-        // Create an instance of DataStorage
+        // Create an instance of data.DataStorage
         DataStorage dataStorage = new DataStorage("users.txt");
 
         // Call the method using the instance
@@ -528,7 +531,7 @@ public class MenuFunctions  {
         String frequency = user.getWorkoutFrequency();
         String duration = user.getWorkoutDuration();
 
-        // create an instance of DisplayWorkoutPlan
+        // create an instance of workout.DisplayWorkoutPlan
         DisplayWorkoutPlan workoutPlan = new DisplayWorkoutPlan(userPosition.toUpperCase(),startLevel,goalLevel,duration,frequency);
         // call the displayWorkout method
         workoutPlan.displayWorkout();
@@ -591,7 +594,7 @@ public class MenuFunctions  {
 
     public static void logWorkoutProgress(String username, Scanner sc) throws Exception {
 
-        // Create an instance of DataStorage
+        // Create an instance of data.DataStorage
         DataStorage dataStorage = new DataStorage("users.txt");
 
         // Retrieve user data as an object

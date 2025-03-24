@@ -19,11 +19,11 @@
 //
 //    @Test
 //    void testValidateUsername() {
-//        assertEquals(1, GenerateReport.ValidateUser.validateUsername("")); // Empty username
-//        assertEquals(2, GenerateReport.ValidateUser.validateUsername("1EXAG")); // Starts with number
-//        assertEquals(3, GenerateReport.ValidateUser.validateUsername("Optimum@Tension")); // Contains invalid character
-//        assertEquals(4, GenerateReport.ValidateUser.validateUsername("Joe")); // Too short
-//        assertEquals(0, GenerateReport.ValidateUser.validateUsername("bulletin23")); // Valid username
+//        assertEquals(1, workout.GenerateReport.user.ValidateUser.validateUsername("")); // Empty username
+//        assertEquals(2, workout.GenerateReport.user.ValidateUser.validateUsername("1EXAG")); // Starts with number
+//        assertEquals(3, workout.GenerateReport.user.ValidateUser.validateUsername("Optimum@Tension")); // Contains invalid character
+//        assertEquals(4, workout.GenerateReport.user.ValidateUser.validateUsername("Joe")); // Too short
+//        assertEquals(0, workout.GenerateReport.user.ValidateUser.validateUsername("bulletin23")); // Valid username
 //    }
 //
 //    @Test
@@ -71,8 +71,8 @@
 //        String updatedUserInfo = "UserName: john, StartingLevel: Intermediate, GoalLevel: Advanced, WorkoutPlan: Attacking, WorkoutFrequency: Daily, Duration: 25";
 //        Data.modifyUserInfo("john", updatedUserInfo, "src/test_users.txt",true);
 //        String[] userData = Data.getUserData("src/test_users.txt", "john");
-//        assertNotNull(userData, "GenerateReport.User data should not be null.");
-//        assertArrayEquals(new String[]{"john", "Intermediate", "Advanced", "Attacking", "Daily", "25"}, userData, "GenerateReport.User data should match expected values.");
+//        assertNotNull(userData, "workout.GenerateReport.user.User data should not be null.");
+//        assertArrayEquals(new String[]{"john", "Intermediate", "Advanced", "Attacking", "Daily", "25"}, userData, "workout.GenerateReport.user.User data should match expected values.");
 //    }
 //
 //    @Test

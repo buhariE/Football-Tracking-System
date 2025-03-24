@@ -1,9 +1,15 @@
+package data;
+
+import user.User;
+import user.ValidateUser;
+
 import java.io.*;
 import java.nio.file.*;
 import java.util.*;
 
+
 /**
- * The DataStorage class handles user data storage and retrieval.
+ * The data.DataStorage class handles user data storage and retrieval.
  */
 public class DataStorage {
 
@@ -14,7 +20,7 @@ public class DataStorage {
     public static HashMap<String, HashMap<String, String>> userInformation = new HashMap<>();
 
     /**
-     * Constructs a DataStorage instance with a specified file path.
+     * Constructs a data.DataStorage instance with a specified file path.
      *
      * @param filePath The path to the file where user data will be stored.
      */
@@ -25,7 +31,7 @@ public class DataStorage {
     /**
      * Adds a new user to the storage file if the username does not already exist and the password meets validation criteria.
      *
-     * @param user The GenerateReport.User object containing user details.
+     * @param user The workout.GenerateReport.user.User object containing user details.
      * @return true if the user was successfully added, false if the username already exists or the password is invalid.
      * @throws Exception If an error occurs while validating or writing to the file.
      */
@@ -48,7 +54,7 @@ public class DataStorage {
     /**
      * Appends a new user entry to the storage file.
      *
-     * @param user The GenerateReport.User object containing user details to be saved.
+     * @param user The workout.GenerateReport.user.User object containing user details to be saved.
      */
     private void storeDataToFile(User user){
 
@@ -128,7 +134,7 @@ public class DataStorage {
      * Retrieves user data from the storage file based on the provided username.
      *
      * @param username The username of the user whose data is being retrieved.
-     * @return A GenerateReport.User object containing the retrieved user details, or null if not found.
+     * @return A workout.GenerateReport.user.User object containing the retrieved user details, or null if not found.
      * @throws Exception If an error occurs while reading the file.
      */
     public User getUserData(String username) throws Exception {
@@ -139,7 +145,7 @@ public class DataStorage {
             while ((line = br.readLine()) != null) {
                 // Check if the line contains the target username
                 if (line.startsWith("UserName: " + username + ",")) {
-                    return extractUserInfo(line); // Convert the line into a GenerateReport.User object
+                    return extractUserInfo(line); // Convert the line into a workout.GenerateReport.user.User object
                 }
             }
         }
@@ -151,7 +157,7 @@ public class DataStorage {
      * Parses a line from the storage file and extracts user information.
      *
      * @param line A single line of text from the file containing user details.
-     * @return A GenerateReport.User object populated with the extracted data.
+     * @return A workout.GenerateReport.user.User object populated with the extracted data.
      */
     private static User extractUserInfo(String line) {
         // Split the user data into key-value pairs based on ", " separator
@@ -161,7 +167,7 @@ public class DataStorage {
             User user = new User(
                     details[0].split(": ")[1],  // Username
                     details[1].split(": ")[1],  // Password
-                    details[2].split(": ")[1],  // Skill Level
+                    details[2].split(": ")[1],  // Skill user.Level
                     details[3].split(": ")[1]   // Goal Skill
             );
             user.setPosition(details[4].split(": ")[1]);
@@ -169,11 +175,11 @@ public class DataStorage {
             user.setDuration(details[6].split(": ")[1]);
             return user;
         } else {
-            // Extract individual attributes and construct a new GenerateReport.User object
+            // Extract individual attributes and construct a new workout.GenerateReport.user.User object
             return new User(
                     details[0].split(": ")[1],  // Username
                     details[1].split(": ")[1],  // Password
-                    details[2].split(": ")[1],  // Skill Level
+                    details[2].split(": ")[1],  // Skill user.Level
                     details[3].split(": ")[1]   // Goal Skill
             );
 

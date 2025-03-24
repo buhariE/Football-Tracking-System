@@ -1,3 +1,5 @@
+package data;
+
 public enum Frequency {
     // frequency enum for easily accessing data that are all related to frequency of work-outs
     DAILY(1),

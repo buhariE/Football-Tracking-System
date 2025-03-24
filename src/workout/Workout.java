@@ -1,17 +1,21 @@
+package workout;
+
+import data.*;
+
 import java.util.HashMap;
 
 public class Workout {
     // duration of exercises
     private final int duration;
-    // Skills skill enum
+    // data.Skills skill enum
     private final Skills skill;
-    // Frequency frequency enum
+    // data.Frequency frequency enum
     private final Frequency frequency;
     // hashmaps of exercises and their completion percentage
     private final HashMap<String,Integer> exercises = new HashMap<>();
     // cumulative progress for particular skill
     private double workoutProgress;
-    Workout(int duration, Skills skill,Frequency frequency) {
+    Workout(int duration, Skills skill, Frequency frequency) {
         this.duration = duration;
         this.skill = skill;
         this.frequency = frequency;

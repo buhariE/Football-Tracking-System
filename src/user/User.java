@@ -1,3 +1,5 @@
+package user;
+
 public  class User implements Comparable<User> {
 
     //TODO: Convert skillLevel and goalLevel from String to int
@@ -24,7 +26,7 @@ public  class User implements Comparable<User> {
     private String duration;
 
     /**
-     * Constructs a GenerateReport.User object with the provided details.
+     * Constructs a workout.GenerateReport.user.User object with the provided details.
      *
      * @param username The user's chosen username.
      * @param password The user's password.
@@ -116,10 +118,10 @@ public  class User implements Comparable<User> {
     }
 
     /**
-     * Compares this GenerateReport.User object with another object to determine equality.
+     * Compares this workout.GenerateReport.user.User object with another object to determine equality.
      *
-     * @param obj The object to be compared with this GenerateReport.User.
-     * @return true if the provided object is a GenerateReport.User with the same username, false otherwise.
+     * @param obj The object to be compared with this workout.GenerateReport.user.User.
+     * @return true if the provided object is a workout.GenerateReport.user.User with the same username, false otherwise.
      */
     @Override
     public boolean equals(Object obj) {
@@ -128,12 +130,12 @@ public  class User implements Comparable<User> {
             return true;
         }
 
-        // Check if obj is not an instance of GenerateReport.User
+        // Check if obj is not an instance of workout.GenerateReport.user.User
         if (!(obj instanceof User)) {
             return false;
         }
 
-        // Cast obj to a GenerateReport.User object called otherUser
+        // Cast obj to a workout.GenerateReport.user.User object called otherUser
         User otherUser = (User) obj;
 
         // Compare usernames (case-insensitive)
@@ -141,10 +143,10 @@ public  class User implements Comparable<User> {
     }
 
     /**
-     * Compares this GenerateReport.User object with another GenerateReport.User based on their usernames.
+     * Compares this workout.GenerateReport.user.User object with another workout.GenerateReport.user.User based on their usernames.
      *
-     * @param obj The GenerateReport.User object to be compared with this GenerateReport.User.
-     * @return A negative integer if this GenerateReport.User's username comes before the other GenerateReport.User's username,
+     * @param obj The workout.GenerateReport.user.User object to be compared with this workout.GenerateReport.user.User.
+     * @return A negative integer if this workout.GenerateReport.user.User's username comes before the other workout.GenerateReport.user.User's username,
      *         a positive integer if it comes after, and zero if they are equal.
      */
     @Override
