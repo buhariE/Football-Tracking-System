@@ -1,5 +1,0 @@
-UserName: user123, Password: Password.1, StartingLevel: ADVANCED[0], GoalLevel: ADVANCED, WorkoutPlan: Defending, WorkoutFrequency: DAILY, Duration: 25 minutes, Agility: 60.00% 2025-03-24
-UserName: johnname, Password: passwordS.1, StartingLevel: BEGINNER[0], GoalLevel: ADVANCED, WorkoutPlan: Goal keeping, WorkoutFrequency: DAILY, Duration: 25 minutes, Agility: 72.00% 2025-03-24
-UserName: john, Password: johnDoe.1, StartingLevel: N/A, GoalLevel: N/A
-UserName: addy, Password: Addy123., StartingLevel: BEGINNER[0], GoalLevel: ADVANCED, WorkoutPlan: ATTACKING, WorkoutFrequency: DAILY, Duration: 25 minutes
-UserName: sammy, Password: Sammmmmy.1, StartingLevel: BEGINNER, GoalLevel: ADVANCED, WorkoutPlan: ATTACKING, WorkoutFrequency: DAILY, Duration: 25 minutes, PASSING: 60.00% 2025-03-24

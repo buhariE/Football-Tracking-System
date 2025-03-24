@@ -195,7 +195,7 @@ public class MenuFunctions  {
         // Create a DataStorage object
         DataStorage dataStorage = new DataStorage("users.txt");
 
-        // Create a GenerateReport.User object
+        // Create a User object
         User newUser = new User(userName, password, "N/A", "N/A");
 
         // Attempt to add the user
