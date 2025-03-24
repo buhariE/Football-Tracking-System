@@ -1,6 +1,5 @@
 import java.time.LocalDate;
 import java.util.HashMap;
-import java.util.Scanner;
 
 public class GenerateReport extends WorkOutPlan {
     private final String username;
@@ -42,21 +41,23 @@ public class GenerateReport extends WorkOutPlan {
             System.out.println("\n====================== TRAINING HISTORY ======================");
             System.out.printf("%-23s | %-20s | %-15s%n", "DATE RANGE", "WORKOUT", "COMPLETION %");
             System.out.println("--------------------------------------------------------------");
-            String positionName = getPosition().getPositionName();
-            String properCasePositionName = positionName.charAt(0) + positionName.substring(1).toLowerCase();
-            String[] skillAreas = Data.getSkillAreas().get(properCasePositionName);
-            if (skillAreas == null) {
-                System.out.println("[!] no skills found for this position.");
-                return;
-            }
+            //String positionName = getPosition().getPositionName();
+            //String properCasePositionName = positionName.charAt(0) + positionName.substring(1).toLowerCase();
+           // String[] skillAreas = Data.getSkillAreas().get(properCasePositionName);
+            Skills[] skillset = getPlayerSkills();
 
-            for (String skill : skillAreas) {
-                String fetchedUserData = Data.getUserDirect("users.txt", username, skill);
-                if (!fetchedUserData.equals("N/A")) {
-                    String percentage = fetchedUserData.split(" ")[0];
-                    String date = fetchedUserData.split(" ")[1];
 
-                    System.out.printf("%-20s | %-20s | %-15s%n", date + " - " + LocalDate.now(), skill, percentage);
+            for (Skills skill : skillset) {
+                String skillname = skill.getSkillName();
+                String fetchedUserData = Data.getUserDirect("users.txt", username, skillname);
+                if ( fetchedUserData != null && !fetchedUserData.equals("N/A")) {
+                    String[] parts = fetchedUserData.split(" ");
+                    if (parts.length >= 2) {
+                        String percentage = parts[0];
+                        String date = parts[1];
+
+                        System.out.printf("%-20s | %-20s | %-15s%n", date + " - " + LocalDate.now(), skillname, percentage);
+                    }
                 }
             }
 

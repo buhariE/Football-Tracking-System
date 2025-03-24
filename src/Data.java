@@ -147,7 +147,9 @@ public class Data {
      *  */
     public static String getUserDirect(String filePath, String username, String userKey) {
         HashMap<String, String> userData = getUserDatahashMap(filePath, username);
+
         if (userData != null) {
+            System.out.println(userData.get(userKey));
             return userData.getOrDefault(userKey, "N/A"); // Return the field value or "N/A" if missing
         }
         return null; // If username is not found

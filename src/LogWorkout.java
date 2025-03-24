@@ -33,7 +33,7 @@ public class LogWorkout extends WorkOutPlan {
         }
         // user either picks a skill or exits
         System.out.println(username + " Please select a skill to log (1-" + skills.length + ") or -1 to exit:");
-        int answer = getValidIntegerInRange(scanner,"",-1, skills.length);// inputs can be integers from -1 to 3
+        int answer = MenuFunctions.getValidIntegerInRange(scanner,"",-1, skills.length);// inputs can be integers from -1 to 3
 
 
         if (answer == -1) {
@@ -48,7 +48,7 @@ public class LogWorkout extends WorkOutPlan {
         String[] exercises = answerskill.getExercises();
 
         for (String exercise : exercises) {
-            int logtime = getValidIntegerInRange(scanner, "Log minutes for " + exercise +  " (0- "+duration+"): ", 0,duration);
+            int logtime = MenuFunctions.getValidIntegerInRange(scanner, "Log minutes for " + exercise +  " (0- "+duration+"): ", 0,duration);
             workout.setExerciseDuration(exercise, logtime);
             System.out.println("[*] Logged " + logtime + " / " + duration + " minutes");
             System.out.println();
@@ -72,19 +72,7 @@ public class LogWorkout extends WorkOutPlan {
 
     }
     // private helper method to get a valid integer in range
-    private int getValidIntegerInRange(Scanner scanner, String message, int min, int max) {
-        int value;
-        while (true) {
-            System.out.println(message);
-            try {
-                value = Integer.parseInt(scanner.nextLine());
-                if (value >= min && value <= max) {
-                    return value;
-                }
-            }catch (NumberFormatException ignored) {}
-            System.out.println("invalid input must be between " + min + " and " + max);
-        }
-    }
+
     // leave this blank for now.
     @Override
     public void generateReport() {
