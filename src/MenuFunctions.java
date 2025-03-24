@@ -642,71 +642,11 @@ public class MenuFunctions  {
         // Retrieve user data as an object
         User user = dataStorage.getUserData(username);
 
-        // Extract user details using getter methods instead of array indexing
-        String userPosition = user.getPosition();
-        int duration = Integer.parseInt(user.getWorkoutDuration().replaceAll("[^0-9]", ""));
-
-        System.out.println("--------------------------------------------------------------------");
-        System.out.println("Log Workout Progress >> " + userPosition);
-        System.out.println("--------------------------------------------------------------------");
-
-        // Retrieve skills for the user's position
-        //TODO you can implement WorkOut class here
-        String[] skills = Data.getSkillAreas().get(userPosition);
-        displayList(skills);
-
-        int logProgressChoice;
-
-        while(true){
-            try{
-                System.out.print("CHOOSE THE SKILL AREA TO LOG PROGRESS OR '-1' TO GO MENU :");
-                logProgressChoice = sc.nextInt();
-                if (logProgressChoice >=1 && logProgressChoice <=7) {
-                    System.out.println("--------------------------------------------------------------------");
-                    System.out.println("Log Workout Progress >> "+userPosition+" >> "+skills[logProgressChoice-1]);
-                    System.out.println("--------------------------------------------------------------------");
-                    String[] exercises = Data.getWorkoutPlan().get(skills[logProgressChoice-1]);
-                    displayList(exercises);
-
-                    int durationProgression;
-
-                    // we want to loop here
-                    LocalDate localDate = LocalDate.now();
-                    sc.nextLine(); // consumes EOL
-                    double percentage = 0;
-                    for(String exercise : exercises){
-                        durationProgression = getValidIntegerInRange(sc,"Log progress for "+exercise+" :",0,duration);
-                        //TODO you can implement WorkOut class here
-                        System.out.println("[*] Logged "+durationProgression+" / "+duration+" minutes for "+exercise);
-
-                        percentage += ((double) durationProgression /duration)*100;
-
-                    }
-
-                    percentage = percentage / exercises.length;
-                    String formattedDurationProgression = skills[logProgressChoice-1]+": "+ String.format("%.2f",percentage) + "% "+localDate;
-
-                    // Use the retrieved password in the modifyUserInfo() call
-                    dataStorage.modifyUserInfo(username, user.getPassword(), formattedDurationProgression, "users.txt", false);
-
-
-                    System.out.println("--------------------------------------------------------------------");
-                    System.out.println("Logged successfully :: "+String.format("%.2f",percentage)+"% "+skills[logProgressChoice-1]+" | "+localDate+" | ");
-                    System.out.println("--------------------------------------------------------------------");
-
-                    break;
-                } else if (logProgressChoice == -1) {
-                    menuFunctionality(userPosition,userPosition,sc);
-                } else {
-                    System.out.println("[!] Invalid input");
-                }
-            } catch (Exception e) {
-                System.out.println("[!] Invalid input");
-            }
-        }
-
-        returnToMenu(sc, username, userPosition);
-
+       LogWorkout log = new LogWorkout(user.getUsername(),// get the username, password, position, skill level, goal level, workout duration and frequency of current user
+               user.getPassword(),user.getPosition(),user.getSkillLevel(),
+               user.getGoalSkill(),user.getWorkoutDuration(),user.getWorkoutFrequency());
+       log.logWorkout();//implement OOP logworkout
+       returnToMenu(sc,username,user.getPosition());// after logging is done, return user to main menu
     }
     //TODO implement OOP here, use functions in GenerateReport Class here @geffery
     public static void generateUserReport(Scanner sc, String username, String position) throws Exception {

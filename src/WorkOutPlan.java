@@ -17,7 +17,10 @@ public abstract class WorkOutPlan {
         this.goalLevel = goalLevel;
         this.duration = duration;
         this.frequency = frequency;
-        this.userPositionData = getPosition();
+        this.userPositionData = tester(position);
+        if (this.userPositionData == null) {
+            throw new IllegalArgumentException("invalid position" + position);
+        }
         this.skillSet = getPlayerSkills();
     }
 
@@ -41,12 +44,13 @@ public abstract class WorkOutPlan {
      */
     public PlayerPositions getPosition(){
         // loop through PlayerPositions enums for position enum equals to position string passed
-        for(PlayerPositions p : PlayerPositions.values()){
-            if(this.position.equals(p.getPositionName())){
-                return p;
-            }
-        }
-        return null;
+       // for(PlayerPositions p : PlayerPositions.values()){
+        //    if(this.position.equals(p.getPositionName())){
+        //        return p;
+         //   }
+      //  }
+      //  return null;
+        return this.userPositionData;
     }
 
     /**
@@ -144,7 +148,20 @@ public abstract class WorkOutPlan {
     public abstract void logWorkout();
 
     public abstract void generateReport();
+    // tester to debug my code - geffery
+    // used to remove all spaces from positions so it fits the criteria of the ENUM
+    private PlayerPositions tester(String exactposition){
+        String newposition = exactposition.replaceAll("\\s", " ").toLowerCase();
 
+        for(PlayerPositions p : PlayerPositions.values()){
+            String newenumname = p.getPositionName().replaceAll("\\s", " ").toLowerCase();
+
+            if(newposition.equals(newenumname)){
+                return p;
+            }
+        }
+        return null;
+    }
 
 
 
