@@ -10,6 +10,9 @@ public class DataStorage {
     /** The file path where user data is stored. */
     private String filePath;
 
+    private static final HashMap<String, String> formatedUserData = new HashMap<>();
+    public static HashMap<String, HashMap<String, String>> userInformation = new HashMap<>();
+
     /**
      * Constructs a DataStorage instance with a specified file path.
      *
@@ -22,7 +25,7 @@ public class DataStorage {
     /**
      * Adds a new user to the storage file if the username does not already exist and the password meets validation criteria.
      *
-     * @param user The User object containing user details.
+     * @param user The GenerateReport.User object containing user details.
      * @return true if the user was successfully added, false if the username already exists or the password is invalid.
      * @throws Exception If an error occurs while validating or writing to the file.
      */
@@ -45,7 +48,7 @@ public class DataStorage {
     /**
      * Appends a new user entry to the storage file.
      *
-     * @param user The User object containing user details to be saved.
+     * @param user The GenerateReport.User object containing user details to be saved.
      */
     private void storeDataToFile(User user){
 
@@ -125,7 +128,7 @@ public class DataStorage {
      * Retrieves user data from the storage file based on the provided username.
      *
      * @param username The username of the user whose data is being retrieved.
-     * @return A User object containing the retrieved user details, or null if not found.
+     * @return A GenerateReport.User object containing the retrieved user details, or null if not found.
      * @throws Exception If an error occurs while reading the file.
      */
     public User getUserData(String username) throws Exception {
@@ -136,7 +139,7 @@ public class DataStorage {
             while ((line = br.readLine()) != null) {
                 // Check if the line contains the target username
                 if (line.startsWith("UserName: " + username + ",")) {
-                    return extractUserInfo(line); // Convert the line into a User object
+                    return extractUserInfo(line); // Convert the line into a GenerateReport.User object
                 }
             }
         }
@@ -148,7 +151,7 @@ public class DataStorage {
      * Parses a line from the storage file and extracts user information.
      *
      * @param line A single line of text from the file containing user details.
-     * @return A User object populated with the extracted data.
+     * @return A GenerateReport.User object populated with the extracted data.
      */
     private static User extractUserInfo(String line) {
         // Split the user data into key-value pairs based on ", " separator
@@ -166,7 +169,7 @@ public class DataStorage {
             user.setDuration(details[6].split(": ")[1]);
             return user;
         } else {
-            // Extract individual attributes and construct a new User object
+            // Extract individual attributes and construct a new GenerateReport.User object
             return new User(
                     details[0].split(": ")[1],  // Username
                     details[1].split(": ")[1],  // Password
@@ -176,5 +179,50 @@ public class DataStorage {
 
         }
     }
+
+    public static HashMap<String, String> getUserDatahashMap(String filePath, String username) {
+        HashMap<String, String> userDataMap = new HashMap<>();
+
+        try(BufferedReader br = new BufferedReader(new FileReader(filePath))){
+            String line;
+            while ((line = br.readLine()) != null) {
+                if (line.startsWith("UserName: " + username.toLowerCase() + ",")) {
+                    // Convert the line into a HashMap
+                    String[] keyValuePairs = line.split(", ");
+                    for (String pair : keyValuePairs) {
+                        String[] entry = pair.split(": ", 2); // Split only at the first ": "
+                        if (entry.length == 2) {
+                            userDataMap.put(entry[0].trim(), entry[1].trim()); // Store key-value pair
+                        }
+                    }
+                    // Return user data as HashMap
+                    return userDataMap;
+                }
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        // Return an empty hashmap if no user found
+        return userDataMap;
+    }
+
+    public static String getUserDirect(String filePath, String username, String userKey) {
+        HashMap<String, String> userData = getUserDatahashMap(filePath, username);
+        if (userData != null) {
+            return userData.getOrDefault(userKey, "N/A"); // Return the field value or "N/A" if missing
+        }
+        return null; // If username is not found
+    }
+
+    public static String formatTrainingData(String username, String startLevel, String goalLevel, String workoutPLan, String workoutFrequency, int duration) {
+        String[] skills =  PlayerPositions.skillNames(workoutPLan.replace(" ","").toUpperCase());
+
+        formatedUserData.put("StartingLevel", startLevel);
+        formatedUserData.put("GoalLevel", goalLevel);
+        formatedUserData.put("WorkoutPlan[ "+workoutPLan+" ]","("+" "+Arrays.toString(skills)+ ", " + workoutFrequency + ", " + duration + ")");
+        userInformation.put(username, formatedUserData);
+        return "UserName: "+username+", StartingLevel: "+startLevel+", GoalLevel: "+goalLevel+", WorkoutPlan: "+workoutPLan+", WorkoutFrequency: "+workoutFrequency+", Duration: "+duration+" minutes";
+    };
 
 }

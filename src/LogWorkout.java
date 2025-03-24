@@ -17,7 +17,5 @@ public class LogWorkout extends WorkOutPlan {
     }
     // leave this blank for now.
     @Override
-    public void generateReport() {
-
-    }
+    public void generateReport() {}
 }

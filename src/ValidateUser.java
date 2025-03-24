@@ -1,6 +1,7 @@
-import java.io.*;
+import java.io.BufferedReader;
+import java.io.FileReader;
 
-public class ValidateUser {
+public  class ValidateUser {
 
     /**
      * Validates the given username based on specific rules.
@@ -108,7 +109,7 @@ public class ValidateUser {
     public static boolean checkPassword(String filename, String username, String inputPassword) {
 
         // Retrieve the stored password for the given username from the file
-        String storedPassword = Data.getUserDirect(filename, username, "Password");
+        String storedPassword = DataStorage.getUserDirect(filename, username, "Password");
 
         // Check if the password is not found (null)
         if (storedPassword == null) {

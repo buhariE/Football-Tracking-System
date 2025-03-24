@@ -1,10 +1,5 @@
-UserName: username1, Password: Password.1, StartingLevel: Beginner, GoalLevel: Advanced, WorkoutPlan: Attacking, WorkoutFrequency: MONTHLY( 10 days ), Duration: 10 minutes
-UserName: gauydsgfas, Password: Buhiugu.1, StartingLevel: N/A, GoalLevel: N/A
-UserName: adamfirstman, Password: eveisaBitch.1, StartingLevel: Beginner, GoalLevel: Advanced, WorkoutPlan: Defending, WorkoutFrequency: DAILY, Duration: 10 minutes
-UserName: emanu1, Password: javaisCool.1, StartingLevel: Beginner, GoalLevel: Intermediate, WorkoutPlan: Defending, WorkoutFrequency: DAILY, Duration: 25 minutes
-UserName: mickey, Password: Mickey.1, StartingLevel: Beginner, GoalLevel: Advanced, WorkoutPlan: Defending, WorkoutFrequency: WEEKLY, Duration: 25 minutes
-UserName: minnie, Password: Minnie.2, StartingLevel: Beginner, GoalLevel: Advanced, WorkoutPlan: Defending, WorkoutFrequency: WEEKLY( 5 days ), Duration: 15 minutes
-UserName: mockey, Password: mockeY.1, StartingLevel: Beginner, GoalLevel: Intermediate, WorkoutPlan: Defending, WorkoutFrequency: DAILY, Duration: 25 minutes
-UserName: nhat, Password: RoomTwo.1, StartingLevel: Advanced, GoalLevel: N/A, WorkoutPlan: Defending, WorkoutFrequency: WEEKLY( 5 days ), Duration: 15 minutes, SPEED[0.2.3]: 12.25%, STAMINA[0.1.4]: 10.65%
-UserName: emmanuel, Password: lilipadS.1, StartingLevel: Beginner, GoalLevel: Advanced, WorkoutPlan: Attacking, WorkoutFrequency: BIWEEKLY( 8 days ), Duration: 35 minutes, Stamina: 56.00% 2025-03-23
-UserName: john, Password: johnDoe.1, StartingLevel: Advanced, GoalLevel: N/A, WorkoutPlan: Attacking, WorkoutFrequency: WEEKLY( 5 days ), Duration: 15 minutes
+UserName: user123, Password: Password.1, StartingLevel: ADVANCED[0], GoalLevel: ADVANCED, WorkoutPlan: Defending, WorkoutFrequency: DAILY, Duration: 25 minutes, Agility: 60.00% 2025-03-24
+UserName: johnname, Password: passwordS.1, StartingLevel: BEGINNER[0], GoalLevel: ADVANCED, WorkoutPlan: Goal keeping, WorkoutFrequency: DAILY, Duration: 25 minutes, Agility: 72.00% 2025-03-24
+UserName: john, Password: johnDoe.1, StartingLevel: N/A, GoalLevel: N/A
+UserName: addy, Password: Addy123., StartingLevel: BEGINNER[0], GoalLevel: ADVANCED, WorkoutPlan: ATTACKING, WorkoutFrequency: DAILY, Duration: 25 minutes
+UserName: sammy, Password: Sammmmmy.1, StartingLevel: BEGINNER, GoalLevel: ADVANCED, WorkoutPlan: ATTACKING, WorkoutFrequency: DAILY, Duration: 25 minutes, PASSING: 60.00% 2025-03-24

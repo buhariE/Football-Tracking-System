@@ -1,6 +1,6 @@
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
-import java.util.*;
+
 public class DisplayWorkoutPlan extends WorkOutPlan{
 
     public DisplayWorkoutPlan(String position, String skillLevel, String goalLevel, String duration, String frequency) {
@@ -27,13 +27,13 @@ public class DisplayWorkoutPlan extends WorkOutPlan{
     private void displayWorkoutRatio(String skillLevel,int duration, Frequency frequency) {
         //do something
         switch (skillLevel) {
-            case "Beginner":
+            case "BEGINNER":
                 beginnerWorkout(duration,frequency);
                 break;
-            case "Intermediate":
+            case "INTERMEDIATE":
                 intermediateWorkout(duration,frequency);
                 break;
-            case "Advanced":
+            case "ADVANCED":
                 advancedWorkout(duration,frequency);
                 break;
             default:

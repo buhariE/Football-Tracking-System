@@ -1,8 +1,4 @@
-/**
- * The User class represents a user profile with authentication credentials and training-related attributes.
- * This class provides getter methods to access user details and a method to format user data for file storage.
- */
-public class User implements Comparable<User> {
+public  class User implements Comparable<User> {
 
     //TODO: Convert skillLevel and goalLevel from String to int
 
@@ -28,7 +24,7 @@ public class User implements Comparable<User> {
     private String duration;
 
     /**
-     * Constructs a User object with the provided details.
+     * Constructs a GenerateReport.User object with the provided details.
      *
      * @param username The user's chosen username.
      * @param password The user's password.
@@ -40,9 +36,9 @@ public class User implements Comparable<User> {
         this.password = password;
         this.skillLevel = skillLevel;
         this.goalSkill = goalSkill;
-//        this.position = getPosition(); // Retrieve user's position
-//        this.workoutFrequency = getWorkoutFrequency(); // Retrieve workout frequency
-//        this.duration = getWorkoutDuration(); // Retrieve workout duration
+        //        this.position = getPosition(); // Retrieve user's position
+        //        this.workoutFrequency = getWorkoutFrequency(); // Retrieve workout frequency
+        //        this.duration = getWorkoutDuration(); // Retrieve workout duration
     }
 
     /**
@@ -120,10 +116,10 @@ public class User implements Comparable<User> {
     }
 
     /**
-     * Compares this User object with another object to determine equality.
+     * Compares this GenerateReport.User object with another object to determine equality.
      *
-     * @param obj The object to be compared with this User.
-     * @return true if the provided object is a User with the same username, false otherwise.
+     * @param obj The object to be compared with this GenerateReport.User.
+     * @return true if the provided object is a GenerateReport.User with the same username, false otherwise.
      */
     @Override
     public boolean equals(Object obj) {
@@ -132,12 +128,12 @@ public class User implements Comparable<User> {
             return true;
         }
 
-        // Check if obj is not an instance of User
+        // Check if obj is not an instance of GenerateReport.User
         if (!(obj instanceof User)) {
             return false;
         }
 
-        // Cast obj to a User object called otherUser
+        // Cast obj to a GenerateReport.User object called otherUser
         User otherUser = (User) obj;
 
         // Compare usernames (case-insensitive)
@@ -145,10 +141,10 @@ public class User implements Comparable<User> {
     }
 
     /**
-     * Compares this User object with another User based on their usernames.
+     * Compares this GenerateReport.User object with another GenerateReport.User based on their usernames.
      *
-     * @param obj The User object to be compared with this User.
-     * @return A negative integer if this User's username comes before the other User's username,
+     * @param obj The GenerateReport.User object to be compared with this GenerateReport.User.
+     * @return A negative integer if this GenerateReport.User's username comes before the other GenerateReport.User's username,
      *         a positive integer if it comes after, and zero if they are equal.
      */
     @Override

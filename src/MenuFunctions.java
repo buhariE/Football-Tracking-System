@@ -80,7 +80,7 @@ public class MenuFunctions  {
         System.out.println("--------------------------------------------------------------------");
 
         // Retrieve the user's position from the data file
-        String userPosition = Data.getUserDirect("users.txt", userName, "WorkoutPlan");
+        String userPosition = DataStorage.getUserDirect("users.txt", userName, "WorkoutPlan");
 
         // Direct the user to the main menu
         menuFunctionality(userName, userPosition, sc);
@@ -195,7 +195,7 @@ public class MenuFunctions  {
         // Create a DataStorage object
         DataStorage dataStorage = new DataStorage("users.txt");
 
-        // Create a User object
+        // Create a GenerateReport.User object
         User newUser = new User(userName, password, "N/A", "N/A");
 
         // Attempt to add the user
@@ -208,11 +208,8 @@ public class MenuFunctions  {
 
 
             // Now that the user is successfully registered, we prompt them to select their skill levels
-            // The valid skill levels are predefined: "Beginner", "Intermediate", and "Advanced"
-            HashSet<String> validSkillSet = new HashSet<>(Arrays.asList("Beginner", "Intermediate", "Advanced"));
-
             // Call `levelChecker()` to ensure the user picks a valid skill level.
-            String[] levels = levelChecker(validSkillSet, sc);
+            Level[] levels = levelChecker(sc);
 
             // Once the user has set their skill levels, we collect their workout goals and store this data in `users.txt`.
             captureWorkoutData(sc, userName, levels);
@@ -235,9 +232,9 @@ public class MenuFunctions  {
      * @param levels   A string array containing the user's starting and goal skill levels.
      * @throws Exception Handles any unexpected input errors.
      */
-    public static void captureWorkoutData(Scanner sc,String username, String[] levels) throws Exception {
+    public static void captureWorkoutData(Scanner sc,String username, Level[] levels) throws Exception {
 
-        String password = Data.getUserDirect("users.txt", username, "Password");
+        String password = DataStorage.getUserDirect("users.txt", username, "Password");
 
         // Start by asking the user to choose a position
         System.out.println("--------------------------------------------------------------------");
@@ -248,7 +245,7 @@ public class MenuFunctions  {
         // Get the list of available positions from the Data class.
         // These positions are stored as keys in a hash map, where each position has a set of skill areas.
         // We extract only the position names and display them as options for the user.
-        String[] positions = Data.getSkillAreas().keySet().toArray(new String[0]);
+        String[] positions = PlayerPositions.positionNames();
         displayList(positions);
 
         // Ensure the user selects a valid position (1, 2, or 3)
@@ -258,7 +255,7 @@ public class MenuFunctions  {
 
         // Store the selected position and display available workout sets
         String levelName = positions[position - 1]; // Get the position name based on user input
-        String[] workSets = Data.getSkillAreas().get(levelName); // Call getSkillAreas() and pass the stored value of levelName
+        String[] workSets = PlayerPositions.skillNames(levelName);
         System.out.println("--------------------------------------------------------------------");
         System.out.println("                           "+levelName.toUpperCase());
         System.out.println("--------------------------------------------------------------------");
@@ -354,9 +351,10 @@ public class MenuFunctions  {
 
         // Update user info in users.txt to reflect the newly stored goal
         // Format the information in a text-friendly format
-        String newInfo = Data.formatTrainingData(
-                username,levels[0], // The user's name
-                levels[1], // Current skill level
+        String newInfo = DataStorage.formatTrainingData(
+                username,// The user's name
+                levels[0].name()+"["+levels[0].getCumulativeProgress()+"]", // Current skill level
+                levels[1].name(), // Goal skill level
                 positions[position-1], // The selected position
                 selectedFrequencyEnum, // The chosen workout frequency
                 duration); // The chosen duration in minutes
@@ -410,7 +408,7 @@ public class MenuFunctions  {
     public static void displayExpandedList(String[] list){
         for (int i = 0; i < list.length; i++) {
             System.out.println("[" + (i+1) + "] " + list[i]);
-            displayInlineList(Data.getWorkoutPlan().get(list[i]));
+            displayInlineList(Skills.valueOf(list[i]).getExercises());
         }
     }
 
@@ -460,58 +458,31 @@ public class MenuFunctions  {
 
 
     /**
-     * Validates the user's input for their current and goal skill levels
-     * If the user fails 3 times, they are given a reminder
-     *
-     * @param validSkillSet A HashSet containing valid skill levels
-     * @param sc Scanner object to read user input
-     * @return A String array where:
-     *         - index [0] contains the validated current skill level.
-     *         - index [1] contains the validated goal skill level or "N/A" if not applicable.
+     * @param sc scanner for user input
+     * @return Level array
      */
-    public static String[] levelChecker(HashSet<String> validSkillSet,Scanner sc){
-        int count = 0; // Counter to track the number of incorrect attempts
+    public static Level[] levelChecker(Scanner sc){
+        int choice1, choice2; // choice1 is to record user choice for starting level, while choice2 is for goal level
+        String[] levels = Level.getNames(); // get the names of enums Levels to display as options
 
-        String skillLevel;
-        String goalLevel;
-
-        // Loop until the user enters a valid skill level
-        while(true){
-            System.out.print("ENTER YOUR CURRENT SKILL LEVEL\n[Beginner, Intermediate, Advanced] : ");
-            skillLevel = sc.nextLine().trim(); // Read skill level and remove extra spaces
-
-            if (validSkillSet.contains(skillLevel)){
-                break; // Exit the loop if valid skill level is entered
-            }
-            else{
-                // Display a message for invalid skill level
-                System.out.println("\nINVALID SKILL LEVEL.");
-            }
-
-            count++; // Increment the counter everytime the user enters an invalid skill level
-
-            // Check if the user fails to correctly input the Skill Level three consecutive times and display a message
-            if (count % 3 == 0){
-                System.out.println("--------------------------------------------------------------------");
-                System.out.println("You have already attempted "+ count +" times.\n" +
-                        "\nPLEASE MAKE SURE:" +
-                        "\nThe Skill Level starts with a Capital Letter, " +
-                        "\nThe spelling is correct, and " +
-                        "\nIt is one of the three Skill Sets mentioned.");
-                System.out.println("--------------------------------------------------------------------");
-            }
-        }
-
-        // Determine the goal skill level based on the user's current level
-        if (!checkCurrentLevel(skillLevel).isEmpty()) {
-            System.out.print(checkCurrentLevel(skillLevel));
-            goalLevel = sc.nextLine().trim(); // Read the goal level and remove extra spaces
-
+        displayList(levels); // display as list of options
+        System.out.println();
+        choice1 = getValidIntegerInRange(sc, "SELECT YOUR CURRENT SKILL LEVEL", 1, 3);
+        if (choice1 == 1) {
+            displayList(Arrays.copyOfRange(levels,choice1,levels.length));
+            System.out.println();
+            choice2 = getValidIntegerInRange(sc, "SELECT YOUR CURRENT GOAL LEVEL", 1, 2)+1;
+        } else if (choice1 == 2) {
+            displayList(Arrays.copyOfRange(levels,choice1,levels.length));
+            System.out.println();
+            choice2 = getValidIntegerInRange(sc, "SELECT YOUR CURRENT GOAL LEVEL [1]: ", 1, 1)+2;
         } else {
-            goalLevel = "N/A";  // If no goal level is applicable, assign "N/A"
+            choice2 = choice1;
         }
-        // Return the user's skill levels as a String array
-        return new String[]{skillLevel,goalLevel};
+
+        Level skillLevel = Level.valueOf(levels[choice1-1]);
+        Level goalLevel = Level.valueOf(levels[choice2-1]);
+        return new Level[] { skillLevel, goalLevel };
     }
 
 
@@ -565,22 +536,6 @@ public class MenuFunctions  {
         returnToMenu(sc,username,userPosition);
     }
 
-
-    /**
-     * Displays the training history for a user based on their position
-     * @param username String representing the user's username
-     * @param position String representing the user's position
-     */
-    public static void trackUserTrainingHistory(String username,String position) throws Exception {
-
-        String password = Data.getUserDirect("users.txt", username, "Password");
-
-        System.out.println("--------------------------------------------------------------------");
-        System.out.println("View Training History >> "+position);
-        System.out.println("--------------------------------------------------------------------");
-        displayList(Data.getSkillAreas().get(position)); // Retrieve the list of skill areas for the given position
-        DataStorage.modifyUserInfo(username, password, "Test123","users.txt",false);
-    }
 
     /**
      * Displays the main menu and allows the user to select options, go back, or exit
@@ -652,7 +607,7 @@ public class MenuFunctions  {
 
         // Retrieve skills for the user's position
         //TODO you can implement WorkOut class here
-        String[] skills = Data.getSkillAreas().get(userPosition);
+        String[] skills = PlayerPositions.skillNames(userPosition);
         displayList(skills);
 
         int logProgressChoice;
@@ -665,7 +620,7 @@ public class MenuFunctions  {
                     System.out.println("--------------------------------------------------------------------");
                     System.out.println("Log Workout Progress >> "+userPosition+" >> "+skills[logProgressChoice-1]);
                     System.out.println("--------------------------------------------------------------------");
-                    String[] exercises = Data.getWorkoutPlan().get(skills[logProgressChoice-1]);
+                    String[] exercises = Skills.valueOf(skills[logProgressChoice-1]).getExercises();
                     displayList(exercises);
 
                     int durationProgression;
@@ -710,7 +665,7 @@ public class MenuFunctions  {
     }
     //TODO implement OOP here, use functions in GenerateReport Class here @geffery
     public static void generateUserReport(Scanner sc, String username, String position) throws Exception {
-        HashMap<String, String> userData = Data.getUserDatahashMap("users.txt", username);
+        HashMap<String, String> userData = DataStorage.getUserDatahashMap("users.txt", username);
 
         if (userData == null) {
             System.out.println("[!] USER NOT FOUND. CANNOT GENERATE REPORT.");
@@ -721,20 +676,20 @@ public class MenuFunctions  {
         System.out.println("                      USER TRAINING REPORT                    ");
         System.out.println("=============================================================");
         System.out.printf("%-18s: %s%n", "Username", username);
-        System.out.printf("%-18s: %s%n", "Starting Level", Data.getUserDirect("users.txt", username, "StartingLevel"));
-        System.out.printf("%-18s: %s%n", "Goal Level", Data.getUserDirect("users.txt", username, "GoalLevel"));
-        System.out.printf("%-18s: %s%n", "Workout Plan", Data.getUserDirect("users.txt", username, "WorkoutPlan"));
-        System.out.printf("%-18s: %s%n", "Frequency", Data.getUserDirect("users.txt", username, "WorkoutFrequency"));
-        System.out.printf("%-18s: %s%n", "Duration", Data.getUserDirect("users.txt", username, "Duration"));
+        System.out.printf("%-18s: %s%n", "Starting Level", DataStorage.getUserDirect("users.txt", username, "StartingLevel"));
+        System.out.printf("%-18s: %s%n", "Goal Level", DataStorage.getUserDirect("users.txt", username, "GoalLevel"));
+        System.out.printf("%-18s: %s%n", "Workout Plan", DataStorage.getUserDirect("users.txt", username, "WorkoutPlan"));
+        System.out.printf("%-18s: %s%n", "Frequency", DataStorage.getUserDirect("users.txt", username, "WorkoutFrequency"));
+        System.out.printf("%-18s: %s%n", "Duration", DataStorage.getUserDirect("users.txt", username, "Duration"));
 
         System.out.println("\n====================== TRAINING HISTORY ======================");
         System.out.printf("%-23s | %-20s | %-15s%n", "DATE RANGE", "WORKOUT", "COMPLETION %");
         System.out.println("--------------------------------------------------------------");
 
-        String[] skillAreas = Data.getSkillAreas().get(position);
+        String[] skillAreas = PlayerPositions.skillNames(position);
 
         for (String skill : skillAreas) {
-            String fetchedUserData = Data.getUserDirect("users.txt", username, skill);
+            String fetchedUserData = DataStorage.getUserDirect("users.txt", username, skill);
             if (!fetchedUserData.equals("N/A")) {
                 String percentage = fetchedUserData.split(" ")[0];
                 String date = fetchedUserData.split(" ")[1];

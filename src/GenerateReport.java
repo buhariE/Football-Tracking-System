@@ -1,3 +1,6 @@
+import java.io.BufferedReader;
+import java.io.FileReader;
+
 public class GenerateReport extends WorkOutPlan {
     // Notes for Geffery, delete when done
     // this class extends WorkoutPlan so it can call any public method from WorkOutPlan here(getters and setters)

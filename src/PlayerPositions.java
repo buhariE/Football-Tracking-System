@@ -24,4 +24,20 @@ public enum PlayerPositions {
      * @return array of Skills in position
      */
     public Skills[] getSkillSets(){return this.skill;}
+
+    public static String[] skillNames(String position){
+        String[] skills = new String[PlayerPositions.valueOf(position).getSkillSets().length];
+        for(int i = 0; i < PlayerPositions.valueOf(position).getSkillSets().length; i++){
+           skills[i] = PlayerPositions.valueOf(position).getSkillSets()[i].name();
+        }
+        return skills;
+    }
+
+    public static String[] positionNames(){
+        String[] positions = new String[PlayerPositions.values().length];
+        for(int i = 0; i < PlayerPositions.values().length; i++){
+            positions[i] = PlayerPositions.values()[i].name();
+        }
+        return positions;
+    }
 }
