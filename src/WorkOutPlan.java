@@ -145,9 +145,10 @@ public abstract class WorkOutPlan {
     }
 
     // abstract methods
-    public abstract void logWorkout();
+    public abstract void logWorkout() throws Exception;
 
     public abstract void generateReport();
+
     // tester to debug my code - geffery
     // used to remove all spaces from positions so it fits the criteria of the ENUM
     private PlayerPositions tester(String exactposition){

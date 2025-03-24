@@ -353,7 +353,7 @@ public class MenuFunctions  {
         // Format the information in a text-friendly format
         String newInfo = DataStorage.formatTrainingData(
                 username,// The user's name
-                levels[0].name()+"["+levels[0].getCumulativeProgress()+"]", // Current skill level
+                levels[0].name(), // Current skill level
                 levels[1].name(), // Goal skill level
                 positions[position-1], // The selected position
                 selectedFrequencyEnum, // The chosen workout frequency
@@ -588,7 +588,7 @@ public class MenuFunctions  {
 
         }
     }
-    //TODO implement OOP here, use functions in LogWorkout Class here @geffery
+
     public static void logWorkoutProgress(String username, Scanner sc) throws Exception {
 
         // Create an instance of DataStorage
@@ -599,108 +599,22 @@ public class MenuFunctions  {
 
         // Extract user details using getter methods instead of array indexing
         String userPosition = user.getPosition();
-        int duration = Integer.parseInt(user.getWorkoutDuration().replaceAll("[^0-9]", ""));
 
-        System.out.println("--------------------------------------------------------------------");
-        System.out.println("Log Workout Progress >> " + userPosition);
-        System.out.println("--------------------------------------------------------------------");
-
-        // Retrieve skills for the user's position
-        //TODO you can implement WorkOut class here
-        String[] skills = PlayerPositions.skillNames(userPosition);
-        displayList(skills);
-
-        int logProgressChoice;
-
-        while(true){
-            try{
-                System.out.print("CHOOSE THE SKILL AREA TO LOG PROGRESS OR '-1' TO GO MENU :");
-                logProgressChoice = sc.nextInt();
-                if (logProgressChoice >=1 && logProgressChoice <=7) {
-                    System.out.println("--------------------------------------------------------------------");
-                    System.out.println("Log Workout Progress >> "+userPosition+" >> "+skills[logProgressChoice-1]);
-                    System.out.println("--------------------------------------------------------------------");
-                    String[] exercises = Skills.valueOf(skills[logProgressChoice-1]).getExercises();
-                    displayList(exercises);
-
-                    int durationProgression;
-
-                    // we want to loop here
-                    LocalDate localDate = LocalDate.now();
-                    sc.nextLine(); // consumes EOL
-                    double percentage = 0;
-                    for(String exercise : exercises){
-                        durationProgression = getValidIntegerInRange(sc,"Log progress for "+exercise+" :",0,duration);
-                        //TODO you can implement WorkOut class here
-                        System.out.println("[*] Logged "+durationProgression+" / "+duration+" minutes for "+exercise);
-
-                        percentage += ((double) durationProgression /duration)*100;
-
-                    }
-
-                    percentage = percentage / exercises.length;
-                    String formattedDurationProgression = skills[logProgressChoice-1]+": "+ String.format("%.2f",percentage) + "% "+localDate;
-
-                    // Use the retrieved password in the modifyUserInfo() call
-                    dataStorage.modifyUserInfo(username, user.getPassword(), formattedDurationProgression, "users.txt", false);
-
-
-                    System.out.println("--------------------------------------------------------------------");
-                    System.out.println("Logged successfully :: "+String.format("%.2f",percentage)+"% "+skills[logProgressChoice-1]+" | "+localDate+" | ");
-                    System.out.println("--------------------------------------------------------------------");
-
-                    break;
-                } else if (logProgressChoice == -1) {
-                    menuFunctionality(userPosition,userPosition,sc);
-                } else {
-                    System.out.println("[!] Invalid input");
-                }
-            } catch (Exception e) {
-                System.out.println("[!] Invalid input");
-            }
-        }
-
-        returnToMenu(sc, username, userPosition);
-
+        LogWorkout log = new LogWorkout(user.getUsername(),// get the username, password, position, skill level, goal level, workout duration and frequency of current user
+                user.getPassword(),user.getPosition(),user.getSkillLevel(),
+                user.getGoalSkill(),user.getWorkoutDuration(),user.getWorkoutFrequency());
+        log.logWorkout();
+        returnToMenu(sc,username,user.getPosition());// after logging is done, return user to main menu
     }
-    //TODO implement OOP here, use functions in GenerateReport Class here @geffery
+
     public static void generateUserReport(Scanner sc, String username, String position) throws Exception {
-        HashMap<String, String> userData = DataStorage.getUserDatahashMap("users.txt", username);
-
-        if (userData == null) {
-            System.out.println("[!] USER NOT FOUND. CANNOT GENERATE REPORT.");
-            return;
-        }
-
-        System.out.println("\n=============================================================");
-        System.out.println("                      USER TRAINING REPORT                    ");
-        System.out.println("=============================================================");
-        System.out.printf("%-18s: %s%n", "Username", username);
-        System.out.printf("%-18s: %s%n", "Starting Level", DataStorage.getUserDirect("users.txt", username, "StartingLevel"));
-        System.out.printf("%-18s: %s%n", "Goal Level", DataStorage.getUserDirect("users.txt", username, "GoalLevel"));
-        System.out.printf("%-18s: %s%n", "Workout Plan", DataStorage.getUserDirect("users.txt", username, "WorkoutPlan"));
-        System.out.printf("%-18s: %s%n", "Frequency", DataStorage.getUserDirect("users.txt", username, "WorkoutFrequency"));
-        System.out.printf("%-18s: %s%n", "Duration", DataStorage.getUserDirect("users.txt", username, "Duration"));
-
-        System.out.println("\n====================== TRAINING HISTORY ======================");
-        System.out.printf("%-23s | %-20s | %-15s%n", "DATE RANGE", "WORKOUT", "COMPLETION %");
-        System.out.println("--------------------------------------------------------------");
-
-        String[] skillAreas = PlayerPositions.skillNames(position);
-
-        for (String skill : skillAreas) {
-            String fetchedUserData = DataStorage.getUserDirect("users.txt", username, skill);
-            if (!fetchedUserData.equals("N/A")) {
-                String percentage = fetchedUserData.split(" ")[0];
-                String date = fetchedUserData.split(" ")[1];
-
-                System.out.printf("%-20s | %-20s | %-15s%n", date + " - " + LocalDate.now(), skill, percentage);
-            }
-        }
-
-        System.out.println("\n=============================================================");
-
-        returnToMenu(sc, username, position);
+        DataStorage dataStorage = new DataStorage("users.txt");
+        User user = dataStorage.getUserData(username);
+        GenerateReport report = new GenerateReport(user.getUsername(),
+                user.getPosition(),user.getSkillLevel(),
+                user.getGoalSkill(),user.getWorkoutDuration(),user.getWorkoutFrequency());
+        report.generateReport();
+        returnToMenu(sc,username,user.getPosition());
     }
 
     public static void returnToMenu(Scanner sc, String username, String position) throws Exception {

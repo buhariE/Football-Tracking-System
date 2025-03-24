@@ -1,0 +1,1 @@
+UserName: emmanuel, Password: Buhari.1997, StartingLevel: BEGINNER, GoalLevel: ADVANCED, WorkoutPlan: ATTACKING, WorkoutFrequency: DAILY, Duration: 25 minutes, STAMINA: 100.00% 2025-03-24, DaysLogged: 10,

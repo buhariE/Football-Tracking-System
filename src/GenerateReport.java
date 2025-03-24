@@ -21,7 +21,7 @@ public class GenerateReport extends WorkOutPlan {
     @Override
     public void generateReport() {
         try {
-            HashMap<String, String> userData = Data.getUserDatahashMap("users.txt", username);
+            HashMap<String, String> userData = DataStorage.getUserDatahashMap("users.txt", username);
 
             if (userData == null) {
                 System.out.println("[!] USER NOT FOUND. CANNOT GENERATE REPORT.");
@@ -44,19 +44,18 @@ public class GenerateReport extends WorkOutPlan {
             //String positionName = getPosition().getPositionName();
             //String properCasePositionName = positionName.charAt(0) + positionName.substring(1).toLowerCase();
            // String[] skillAreas = Data.getSkillAreas().get(properCasePositionName);
-            Skills[] skillset = getPlayerSkills();
+            String[] skillAreas = PlayerPositions.skillNames(getPosition().getPositionName());
 
 
-            for (Skills skill : skillset) {
-                String skillname = skill.getSkillName();
-                String fetchedUserData = Data.getUserDirect("users.txt", username, skillname);
+            for (String skill : skillAreas) {
+                String fetchedUserData = DataStorage.getUserDirect("users.txt", username, skill);
                 if ( fetchedUserData != null && !fetchedUserData.equals("N/A")) {
                     String[] parts = fetchedUserData.split(" ");
                     if (parts.length >= 2) {
                         String percentage = parts[0];
                         String date = parts[1];
 
-                        System.out.printf("%-20s | %-20s | %-15s%n", date + " - " + LocalDate.now(), skillname, percentage);
+                        System.out.printf("%-20s | %-20s | %-15s%n", date + " - " + LocalDate.now(), skill, percentage);
                     }
                 }
             }
