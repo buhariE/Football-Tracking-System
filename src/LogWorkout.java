@@ -46,7 +46,7 @@ public class LogWorkout extends WorkOutPlan {
         Skills answerskill = skills[answer-1];//
         Workout workout = generateWorkOutRep(duration, answerskill);
         String[] exercises = answerskill.getExercises();
-        double logtotal = 0;
+
         for (String exercise : exercises) {
             int logtime = getValidIntegerInRange(scanner, "Log minutes for " + exercise +  " (0- "+duration+"): ", 0,duration);
             workout.setExerciseDuration(exercise, logtime);
@@ -54,14 +54,13 @@ public class LogWorkout extends WorkOutPlan {
             System.out.println();
         }
         workout.updateWorkoutProgress();
-        logtotal = workout.getWorkoutProgress() * 100;// percent of completion
+        double logtotal = workout.getWorkoutProgress() * 100;// percent of completion
         String logentry = String.format("%s: %.2f%% %s", answerskill.getSkillName(), logtotal, date);// formatting of entry
-        String fomatteddate = date.toLocalDate().toString();// seperated date from date
-        String formattedtime = date.toLocalTime().toString();// seperated time from date
+
         try {
             dataStorage.modifyUserInfo(username, password, logentry, "users.txt", false);// store user data
             System.out.println("----------------------------------------------------------------------------------------------------------------------");
-            System.out.println(" logged successfully: " + answerskill.getSkillName() + ": " + String.format("%.2f", logtotal) + "% " +"current date: "+ fomatteddate + " current time: " + formattedtime);
+            System.out.println(" logged successfully: " + answerskill.getSkillName() + ": " + String.format("%.2f", logtotal) + "% " + date);
             // print skill name, log total, current date and current time
             System.out.println("----------------------------------------------------------------------------------------------------------------------");
 

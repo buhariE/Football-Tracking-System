@@ -42,8 +42,9 @@ public class GenerateReport extends WorkOutPlan {
             System.out.println("\n====================== TRAINING HISTORY ======================");
             System.out.printf("%-23s | %-20s | %-15s%n", "DATE RANGE", "WORKOUT", "COMPLETION %");
             System.out.println("--------------------------------------------------------------");
-
-            String[] skillAreas = Data.getSkillAreas().get(getPosition().getPositionName());
+            String positionName = getPosition().getPositionName();
+            String properCasePositionName = positionName.charAt(0) + positionName.substring(1).toLowerCase();
+            String[] skillAreas = Data.getSkillAreas().get(properCasePositionName);
             if (skillAreas == null) {
                 System.out.println("[!] no skills found for this position.");
                 return;
