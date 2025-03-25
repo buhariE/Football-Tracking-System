@@ -1,21 +1,30 @@
-//import static org.junit.jupiter.api.Assertions.*;
-//import org.junit.jupiter.api.*;
-//import java.io.*;
-//import java.nio.file.*;
-//import java.nio.file.Paths;
-//import java.util.*;
-//import org.junit.jupiter.api.Test;
-//
-//public class DataTest {
-//
-//    File testFile;
-//
-//    @BeforeEach
-//    void setUp() throws IOException {
-//        testFile = new File("src/test_users.txt");
-//        testFile.delete(); // Deletes the file if it already exists
-//        testFile.createNewFile(); // Creates a new empty file for the Test
-//    }
+package test;
+
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import data.Frequency;
+import data.Skills;
+import org.junit.jupiter.api.*;
+
+
+import java.io.*;
+import java.nio.file.*;
+import java.nio.file.Paths;
+import java.util.*;
+import org.junit.jupiter.api.Test;
+import workout.Workout;
+
+public class DataTest {
+
+    File testFile;
+
+   @BeforeEach
+   void setUp() throws IOException {
+       testFile = new File("src/test_users.txt");
+       testFile.delete(); // Deletes the file if it already exists
+        testFile.createNewFile(); // Creates a new empty file for the Test
+    }
 //
 //    @Test
 //    void testValidateUsername() {
@@ -185,12 +194,26 @@
 //        String expecteddataoutput = "UserName: username1, StartingLevel: Beginner, GoalLevel: Advanced, WorkoutPlan: Attacking, WorkoutFrequency: weekly, Duration: 30 minutes";
 //        assertEquals(expecteddataoutput, data, "Formatted data should match expected values.");
 //    }
-//
-//
-//
-//
-//
-//
-//
-//
-//}
+    // tests for workout.java
+      @Test
+     void testSetExcerciseDuration()  {
+          int totalDuration = 20;// initial duration the user chooses when signing up
+          int Duration = 10; // duration the user has completed the exercise for
+          Frequency frequency = Frequency.DAILY;// frequency = daily
+          Skills skills = Skills.DRIBBLING; // skill = dribbling
+          Workout workout = new Workout(totalDuration, skills, frequency);// Constructs a new Workout instance based on skill, duration, and frequency.
+          String exerciseName = skills.getExercises()[0];// pick first exercise
+          workout.setExerciseDuration(exerciseName, Duration);
+          double actual = workout.calculateExerciseDuration(exerciseName);// calculate exercise duration for workout
+          double expected = (double)Duration / totalDuration; // calculating expected
+          assertEquals(expected, actual); // assert
+
+      }
+
+
+
+
+
+
+
+}
