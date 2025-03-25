@@ -36,7 +36,7 @@ public class Workout {
      * @param skill      the skill this workout targets
      * @param frequency  the selected workout frequency
      */
-    Workout(int duration, Skills skill, Frequency frequency) {
+    public Workout(int duration, Skills skill, Frequency frequency) {
         this.duration = duration;
         this.skill = skill;
         this.frequency = frequency;
