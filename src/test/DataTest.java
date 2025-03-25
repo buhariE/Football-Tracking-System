@@ -4,6 +4,7 @@ package test;
 import static org.junit.jupiter.api.Assertions.*;
 
 import data.Frequency;
+import data.PlayerPositions;
 import data.Skills;
 import org.junit.jupiter.api.*;
 
@@ -288,6 +289,25 @@ public class DataTest {
     void testGetFrequencydefault(){
         WorkOutPlan plan = new Testplan("Goalkeeping","Beginner","Advanced","30 minutes", "WEEKLY");
          assertEquals(7, plan.getFrequency().getDays());
+    }
+    @Test
+    // indirect test for ResolvePosition(Attacking), getposition returns userPositionData which == resolvePosition(position)
+    void testResolvePosition_Attacking(){
+        WorkOutPlan plan = new Testplan("Attacking","Beginner","Advanced","30 minutes", "DAILY");
+        assertEquals(PlayerPositions.ATTACKING,plan.getPosition());
+
+    }
+    @Test
+        // indirect test for ResolvePosition(Defending), getposition returns userPositionData which == resolvePosition(position)
+    void testResolvePosition_Defending(){
+        WorkOutPlan plan = new Testplan("Defending","Beginner","Advanced","30 minutes", "DAILY");
+        assertEquals(PlayerPositions.DEFENDING,plan.getPosition());
+    }
+    @Test
+    // // indirect test for ResolvePosition(Goalkeeping), getposition returns userPositionData which == resolvePosition(position)
+    void testResolvePosition_Goalkeeping(){
+        WorkOutPlan plan = new Testplan("Goalkeeping","Beginner","Advanced","30 minutes", "DAILY");
+        assertEquals(PlayerPositions.GOALKEEPING,plan.getPosition());
     }
 
 
