@@ -1,32 +1,42 @@
 package user;
 
+/**
+ * The User class represents a user in the system.
+ * This class supports comparison based on username.
+ */
+
 public  class User implements Comparable<User> {
 
-    //TODO: Convert skillLevel and goalLevel from String to int
-
-    /** The username of the user (stored in lowercase for normalization). */
+    /**
+     * The username of the user (stored in lowercase for normalization). */
     private final String username;
 
-    /** The password associated with the user account. */
+    /**
+     * The password associated with the user account. */
     private final String password;
 
-    /** The user's current skill level in training. */
+    /**
+     * The user's current skill level in training. */
     private String skillLevel;
 
-    /** The user's goal skill level they aim to achieve. */
+    /**
+     * The user's goal skill level they aim to achieve. */
     private String goalSkill;
 
-    /** The user's assigned position in training (e.g., Attacker, Defender). */
+    /**
+     * The user's assigned position in training (e.g., Attacker, Defender). */
     private String position;
 
-    /** The frequency of the user's workout sessions. */
+    /**
+     * The frequency of the user's workout sessions. */
     private String workoutFrequency;
 
-    /** The duration of each workout session. */
+    /**
+     * The duration of each workout session. */
     private String duration;
 
     /**
-     * Constructs a workout.GenerateReport.user.User object with the provided details.
+     * Constructs a User object with the provided details.
      *
      * @param username The user's chosen username.
      * @param password The user's password.
@@ -38,9 +48,6 @@ public  class User implements Comparable<User> {
         this.password = password;
         this.skillLevel = skillLevel;
         this.goalSkill = goalSkill;
-        //        this.position = getPosition(); // Retrieve user's position
-        //        this.workoutFrequency = getWorkoutFrequency(); // Retrieve workout frequency
-        //        this.duration = getWorkoutDuration(); // Retrieve workout duration
     }
 
     /**
@@ -87,7 +94,17 @@ public  class User implements Comparable<User> {
     public String getPosition() {
         return this.position;
     }
-    public void setPosition(String position) {this.position = position;}
+
+
+    /**
+     * Sets the user's selected position.
+     *
+     * @param position the new position to assign
+     */
+    public void setPosition(String position) {
+        this.position = position;
+    }
+
     /**
      * Gets the frequency of the user's workout sessions.
      *
@@ -96,7 +113,16 @@ public  class User implements Comparable<User> {
     public String getWorkoutFrequency() {
         return this.workoutFrequency;
     }
-    public void setWorkoutFrequency(String workoutFrequency) {this.workoutFrequency = workoutFrequency;}
+
+    /**
+     * Sets the user's selected frequency
+     *
+     * @param workoutFrequency the new frequency to assign
+     */
+    public void setWorkoutFrequency(String workoutFrequency) {
+        this.workoutFrequency = workoutFrequency;
+    }
+
     /**
      * Gets the duration of each workout session.
      *
@@ -105,7 +131,15 @@ public  class User implements Comparable<User> {
     public String getWorkoutDuration() {
         return this.duration;
     }
-    public void setDuration(String duration) {this.duration = duration;}
+
+    /**
+     * Sets the user's selected duration
+     *
+     * @param duration the new duration to assign
+     */
+    public void setDuration(String duration) {
+        this.duration = duration;
+    }
 
     /**
      * Formats the user object into a string representation suitable for file storage.

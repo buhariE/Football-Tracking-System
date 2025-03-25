@@ -1,150 +1,130 @@
 package workout;
-
 import data.*;
 import menu.*;
 import user.*;
-
 import java.time.LocalDate;
 import java.util.Scanner;
-// logWorkout extends workout.WorkOutPlan and is responsible for logging the user's workout progress
+
+/**
+ * The LogWorkout class extends WorkOutPlan and is responsible for managing and logging a user's workout progress for a selected skill area.
+ */
 public class LogWorkout extends WorkOutPlan {
-    private final Scanner scanner = new Scanner(System.in);// scanner used for user input
-    private final DataStorage dataStorage = new DataStorage("users.txt");// responsible for handling the file operations/storing data
-    private final String username;// username of user that is logged in
-    private String password;// password of user that is logged in
-// this constructor initializes workout.LogWorkout method with all necessary data
-    public LogWorkout(String username, String password, String position, String skillLevel, String goalLevel, String duration, String frequency) {
+
+    private final String username; // Username of user that is currently logged-in
+
+    /**
+     * Constructs a LogWorkout object by passing the necessary user workout data to the parent WorkOutPlan constructor.
+     *
+     * @param username   the username of the user
+     * @param position   the selected position
+     * @param skillLevel the user's current skill level
+     * @param goalLevel  the user's goal skill level
+     * @param duration   the workout duration in minutes (as a string)
+     * @param frequency  the workout frequency string
+     */
+    public LogWorkout(String username, String position, String skillLevel, String goalLevel, String duration, String frequency) {
         super(position, skillLevel, goalLevel, duration, frequency);
         this.username = username;
-        this.password = password;
-
     }
 
-    //TODO: implement this method @geffery
+    /**
+     * Prompts the user to select a skill area, log workout progress for each exercise, and update their completion percentage for that skill.
+     *
+     * @throws Exception if there is a failure in reading/writing user data
+     */
     @Override
     public void logWorkout() throws Exception {
         Scanner sc = new Scanner(System.in);
-        // Create an instance of data.DataStorage
-        DataStorage dataStorage = new DataStorage("users.txt");
+
+        DataStorage dataStorage = new DataStorage("data/users.txt");
 
         // Retrieve user data as an object
         User user = dataStorage.getUserData(username);
 
-        // Extract user details using getter methods instead of array indexing
         String userPosition = user.getPosition();
         int duration = Integer.parseInt(user.getWorkoutDuration().replaceAll("[^0-9]", ""));
 
         System.out.println("--------------------------------------------------------------------");
-        System.out.println("Log workout.Workout Progress >> " + userPosition);
+        System.out.println("LOG WORKOUT PROGRESS >> " + userPosition);
         System.out.println("--------------------------------------------------------------------");
 
-        // Retrieve skills for the user's position
-        //TODO you can implement WorkOut class here
+        // Retrieve the list of skill areas for the user's position
         String[] skills = PlayerPositions.skillNames(userPosition);
-        MenuFunctions.displayList(skills);
-
-        int logProgressChoice;
+        MenuFunctions.displayList(skills); // Display all skill options to the user
 
         while(true){
             try{
-                System.out.print("CHOOSE THE SKILL AREA TO LOG PROGRESS OR '-1' TO GO MENU :");
-                logProgressChoice = sc.nextInt();
-                if (logProgressChoice >=1 && logProgressChoice <=7) {
-                    System.out.println("--------------------------------------------------------------------");
-                    System.out.println("Log workout.Workout Progress >> "+userPosition+" >> "+skills[logProgressChoice-1]);
-                    System.out.println("--------------------------------------------------------------------");
-                    String[] exercises = Skills.valueOf(skills[logProgressChoice-1]).getExercises();
-                    MenuFunctions.displayList(exercises);
+                System.out.println();
+                System.out.print("CHOOSE THE SKILL AREA TO LOG PROGRESS OR '-1' TO GO MENU: ");
 
-                    int durationProgression;
+                String logProgressChoice = sc.nextLine();
 
-                    // we want to loop here
-                    LocalDate localDate = LocalDate.now();
-                    sc.nextLine(); // consumes EOL
-                    double percentage = 0;
-                    for(String exercise : exercises){
-                        durationProgression = MenuFunctions.getValidIntegerInRange(sc,"Log progress for "+exercise+" :",0,duration);
-                        //TODO you can implement WorkOut class here
-                        System.out.println("[*] Logged "+durationProgression+" / "+duration+" minutes for "+exercise);
+                // Input validation loop that accepts only -1 or 1 through 7
+                while(logProgressChoice.isEmpty() ||
+                        !logProgressChoice.matches("^-1|[1-7]$"))
+                {
+                    System.out.println("INVALID INPUT!");
+                    System.out.print("CHOOSE THE SKILL AREA TO LOG PROGRESS OR '-1' TO GO MENU: ");
 
-                        percentage += ((double) durationProgression /duration)*100;
-
-                    }
-
-                    percentage = percentage / exercises.length;
-                    String formattedDurationProgression = skills[logProgressChoice-1]+": "+ String.format("%.2f",percentage) + "% "+localDate;
-
-                    // Use the retrieved password in the modifyUserInfo() call
-                    dataStorage.modifyUserInfo(username, user.getPassword(), formattedDurationProgression, "users.txt", false);
-
-
-                    System.out.println("--------------------------------------------------------------------");
-                    System.out.println("Logged successfully :: "+String.format("%.2f",percentage)+"% "+skills[logProgressChoice-1]+" | "+localDate+" | ");
-                    System.out.println("--------------------------------------------------------------------");
-
-                    break;
-                } else if (logProgressChoice == -1) {
-                    MenuFunctions.menuFunctionality(userPosition,userPosition,sc);
-                } else {
-                    System.out.println("[!] Invalid input");
+                    logProgressChoice = sc.nextLine();
                 }
+
+                // Check if user chooses to go back to menu
+                if (logProgressChoice.equals("-1")){
+                    menu.MenuFunctions.menuFunctionality(username, userPosition, sc);
+                }
+
+                // Get the selected skill based on user input
+                String selectedSkill = skills[Integer.parseInt(logProgressChoice) - 1];
+                String[] exercises = Skills.valueOf(selectedSkill).getExercises();
+
+                LocalDate localDate = LocalDate.now();
+
+                System.out.println("--------------------------------------------------------------------");
+                System.out.println("LOG WORKOUT PROGRESS >> " + userPosition + " >> " + selectedSkill);
+                System.out.println("--------------------------------------------------------------------");
+
+                MenuFunctions.displayList(exercises);  // Show exercises under the selected skill
+
+                int durationProgression;
+                double percentage = 0;
+
+                // Loop through each exercise and log duration
+                for(String exercise : exercises){
+                    System.out.println();
+                    durationProgression = MenuFunctions.getValidIntegerInRange(sc,
+                            "LOG PROGRESS FOR "+ exercise.toUpperCase()+" ",
+                            0,duration
+                    );
+
+                    System.out.println("[*] LOGGED "+durationProgression+"/"+duration+" MINUTES FOR "+exercise.toUpperCase());
+
+                    // Convert to percentage for the specific exercise
+                    percentage += ((double) durationProgression /duration) * 100;
+                }
+
+                // Calculate average percentage across all exercises in the skill
+                percentage = percentage / exercises.length;
+
+                // Format and store the skill log with its completion percentage and date
+                String formattedDurationProgression = selectedSkill+ ": "+ String.format("%.2f",percentage) + "% "+localDate;
+
+                // Write the updated progress to the data file
+                DataStorage.modifyUserInfo(username, user.getPassword(), formattedDurationProgression, "data/users.txt", false);
+
+                System.out.println("--------------------------------------------------------------------");
+                System.out.println("LOGGED SUCCESSFULLY: "+String.format("%.2f",percentage)+"% "+selectedSkill+" | "+localDate+" | ");
+                System.out.println("--------------------------------------------------------------------");
+
+                break; // Exit loop after logging one skill
+
             } catch (Exception e) {
-                System.out.println("[!] Invalid input");
+                // Handle any unexpected input or logic error
+                System.out.println("[!] SOMETHING WENT WRONG.");
+                sc.nextLine();
             }
         }
-//        data.Skills[] skills = getPlayerSkills(); // get the skills based on the position of the user (inherited from workoutPlan)
-//        int duration = getDuration();// get the duration of the exercise (inherited from workoutPlan)
-//        data.Frequency frequency = getFrequency();// needed to initialize parent class
-//        LocalDateTime date = LocalDateTime.now();// get the current date and time
-//
-//        // basic menu display
-//        System.out.println("--------------------------------------------------------------------");
-//        System.out.println("Log workout.Workout Progress >> " + getPosition().getPositionName());
-//        System.out.println("--------------------------------------------------------------------");
-//        for (int i = 0; i < skills.length; i++) {
-//            System.out.println("[" + (i + 1) + "] " + skills[i].getSkillName());// list of workouts
-//        }
-//        // user either picks a skill or exits
-//        System.out.println(username + " Please select a skill to log (1-" + skills.length + ") or -1 to exit:");
-//        int answer = menu.MenuFunctions.getValidIntegerInRange(scanner,"",-1, skills.length);// inputs can be integers from -1 to 3
-//
-//
-//        if (answer == -1) {
-//            return;// exit if the user chooses to cancel
-//        }
-//        if (answer < 1 || answer > skills.length) {
-//
-//            return;
-//        }
-//        data.Skills answerskill = skills[answer-1];//
-//        workout.Workout workout = generateWorkOutRep(duration, answerskill);
-//        String[] exercises = answerskill.getExercises();
-//
-//        for (String exercise : exercises) {
-//            int logtime = menu.MenuFunctions.getValidIntegerInRange(scanner, "Log minutes for " + exercise +  " (0- "+duration+"): ", 0,duration);
-//            workout.setExerciseDuration(exercise, logtime);
-//            System.out.println("[*] Logged " + logtime + " / " + duration + " minutes");
-//            System.out.println();
-//        }
-//        workout.updateWorkoutProgress();
-//        double logtotal = workout.getWorkoutProgress() * 100;// percent of completion
-//        String logentry = String.format("%s: %.2f%% %s", answerskill.getSkillName(), logtotal, date);// formatting of entry
-//
-//        try {
-//            dataStorage.modifyUserInfo(username, password, logentry, "users.txt", false);// store user data
-//            System.out.println("----------------------------------------------------------------------------------------------------------------------");
-//            System.out.println(" logged successfully: " + answerskill.getSkillName() + ": " + String.format("%.2f", logtotal) + "% " + date);
-//            // print skill name, log total, current date and current time
-//            System.out.println("----------------------------------------------------------------------------------------------------------------------");
-//
-//
-//        }catch (Exception e) {
-//            System.out.println("failed to log: " + logentry);
-//        }
-
-
     }
-    // private helper method to get a valid integer in range
 
     // leave this blank for now.
     @Override

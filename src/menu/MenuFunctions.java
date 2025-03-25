@@ -3,15 +3,20 @@ package menu;
 import data.*;
 import workout.*;
 import user.*;
-
 import java.util.Arrays;
 import java.util.Scanner;
+
+/**
+ * The MenuFunctions handles all core menu functionalities.
+ * This class acts as the control hub that connects user inputs to data storage and workout logic.
+ */
 
 public class MenuFunctions  {
     public static void loadUpSequence()throws Exception{
         // Scanner object for reading user input from the console
         Scanner sc = new Scanner(System.in);
 
+        System.out.println();
         // Welcome message prompting the user to press ENTER to continue
         System.out.print("WELCOME TO SOCCER TRAINING SYSTEM! (PRESS ENTER)");
         String initial = sc.nextLine();
@@ -56,14 +61,27 @@ public class MenuFunctions  {
     public static void handleLogin(Scanner sc) throws Exception {
 
         // Prompt the user for their username
-        System.out.print("USERNAME: ");
+        System.out.println();
+        System.out.print("ENTER YOUR USERNAME (-1 TO GO BACK): ");
         String userName = sc.nextLine().trim().toLowerCase();
 
+        if (userName.equals("-1")){
+
+            loadUpSequence();
+
+        }
+
         // Ensure the username exists in the system
-        while (!(ValidateUser.checkDuplicateUsername("users.txt", userName))) {
+        while (!(ValidateUser.checkDuplicateUsername("data/users.txt", userName))) {
             System.out.println("USERNAME DOES NOT EXIST");
-            System.out.print("USERNAME: ");
+            System.out.print("ENTER YOUR USERNAME (-1 TO GO BACK): ");
             userName = sc.nextLine().trim().toLowerCase();
+
+            if (userName.equals("-1")){
+
+                loadUpSequence();
+
+            }
         }
 
         // Prompt the user for their password
@@ -71,7 +89,7 @@ public class MenuFunctions  {
         String password = sc.nextLine().trim();
 
         // Validate the password against stored credentials
-        while (!(ValidateUser.checkPassword("users.txt", userName, password))) {
+        while (!(ValidateUser.checkPassword("data/users.txt", userName, password))) {
             System.out.println("INCORRECT PASSWORD");
             System.out.print("PASSWORD: ");
             password = sc.nextLine().trim();
@@ -83,7 +101,7 @@ public class MenuFunctions  {
         System.out.println("--------------------------------------------------------------------");
 
         // Retrieve the user's position from the data file
-        String userPosition = DataStorage.getUserDirect("users.txt", userName, "WorkoutPlan");
+        String userPosition = DataStorage.getUserDirect("data/users.txt", userName, "WorkoutPlan");
 
         // Direct the user to the main menu
         menuFunctionality(userName, userPosition, sc);
@@ -109,9 +127,17 @@ public class MenuFunctions  {
         System.out.println("4. Must be at least 4 characters long.");
         System.out.println("--------------------------------------------------------------------");
 
+        System.out.println();
+
         // Prompt the user to create a username
-        System.out.print("CREATE A USERNAME: ");
+        System.out.print("CREATE A USERNAME (-1 TO GO BACK): ");
         String userName = sc.nextLine().trim().toLowerCase(); // Trims spaces and converts to lowercase
+
+        if (userName.equals("-1")){
+
+            loadUpSequence();
+
+        }
 
         // Validate the username format
         while (!(ValidateUser.validateUsername(userName) == 0)) {
@@ -133,15 +159,15 @@ public class MenuFunctions  {
                     System.out.println("Username has to be at least 4 characters long.");
                     break;
             }
-            System.out.print("CREATE A USERNAME: ");
+            System.out.print("CREATE A USERNAME (-1 TO GO BACK): ");
             userName = sc.nextLine().trim().toLowerCase();
         }
 
         // Check for duplicate username to make sure that each username is unique
-        while (ValidateUser.checkDuplicateUsername("users.txt", userName)) {
+        while (ValidateUser.checkDuplicateUsername("data/users.txt", userName)) {
             System.out.println("--------------------------------------------------------------------");
-            System.out.println("Username already exists.");
-            System.out.print("CREATE A USERNAME: "); // Prompt user for a new username if the username entered already exists
+            System.out.println("USERNAME ALREADY EXISTS.");
+            System.out.print("CREATE A USERNAME (-1 TO GO BACK): "); // Prompt user for a new username if the username entered already exists
             userName = sc.nextLine().trim();
         }
 
@@ -196,7 +222,7 @@ public class MenuFunctions  {
         // These will be updated later after the user selects their skill levels
 
         // Create a data.DataStorage object
-        DataStorage dataStorage = new DataStorage("users.txt");
+        DataStorage dataStorage = new DataStorage("data/users.txt");
 
         // Create a user.User object
         User newUser = new User(userName, password, "N/A", "N/A");
@@ -237,17 +263,13 @@ public class MenuFunctions  {
      */
     public static void captureWorkoutData(Scanner sc,String username, Level[] levels) throws Exception {
 
-        String password = DataStorage.getUserDirect("users.txt", username, "Password");
+        String password = DataStorage.getUserDirect("data/users.txt", username, "Password");
 
         // Start by asking the user to choose a position
         System.out.println("--------------------------------------------------------------------");
         System.out.println("CHOOSE YOUR POSITION");
         System.out.println("--------------------------------------------------------------------");
 
-
-        // Get the list of available positions from the Data class.
-        // These positions are stored as keys in a hash map, where each position has a set of skill areas.
-        // We extract only the position names and display them as options for the user.
         String[] positions = PlayerPositions.positionNames();
         displayList(positions);
 
@@ -268,7 +290,6 @@ public class MenuFunctions  {
 
         // Option to expand workout areas to see detailed skill sets
         String expandWorkSet;
-
         while (true) {
 
             // Prompt the user two options:
@@ -286,11 +307,11 @@ public class MenuFunctions  {
 
                 // Call helper function to display expanded workout details for each skill area
                 displayExpandedList(workSets);
-                break; // Exit the loop after displaying details
+                break;
 
             } else if (expandWorkSet.equals("c")){
                 // If the user chose to continue without expanding skill areas
-                break; // Exit the loop and proceed to picking workout frequency and duration
+                break;
 
             } else {
                 // If input is invalid, display an error message and prompt again
@@ -298,12 +319,12 @@ public class MenuFunctions  {
             }
         }
 
-        // Prompt the user to select the frequency of their workouts
+        // Prompt the user to select workout frequency
         System.out.println("--------------------------------------------------------------------");
         System.out.println("FREQUENCY FOR WORKOUTS");
         System.out.println("--------------------------------------------------------------------");
 
-        // implementing enum data.Frequency class to Retrieve predefined workout frequency options
+        // Retrieve predefined frequency options using the Frequency enum
         String[] frequencyNames = Frequency.getFrequencyNames();
         Frequency[] frequencies = Frequency.values();
         System.out.println();
@@ -316,34 +337,24 @@ public class MenuFunctions  {
         String selectedFrequencyEnum = frequencies[workoutFrequency - 1].name();
 
         int workoutDays = 0;
-        // switch statement to check if frequency is anything other than DAILY
-        switch (workoutFrequency){
-            case 2:
-                // prompt
-                System.out.println("--------------------------------------------------------------------");
-                // prompting user for custom days
-                workoutDays = getValidIntegerInRange(sc, "ENTER THE NUMBER OF DAYS THAT YOU WANT TO WORKOUT "+selectedFrequencyEnum + "? ",1, frequencies[workoutFrequency - 1].getDays());
-                selectedFrequencyEnum += "( "+ workoutDays + " days )";
-                break;
-            case 3:
-                System.out.println("--------------------------------------------------------------------");
-                workoutDays = getValidIntegerInRange(sc, "ENTER THE NUMBER OF DAYS THAT YOU WANT TO WORKOUT " + selectedFrequencyEnum + "? ", 1, frequencies[workoutFrequency - 1].getDays());
-                selectedFrequencyEnum += "( "+ workoutDays + " days )";
-                break;
-            case 4:
-                System.out.println("--------------------------------------------------------------------");
-                workoutDays = getValidIntegerInRange(sc, "ENTER THE NUMBER OF DAYS THAT YOU WANT TO WORKOUT " + selectedFrequencyEnum + "? ", 1, frequencies[workoutFrequency - 1].getDays());
-                selectedFrequencyEnum += "( "+ workoutDays + " days )";
-                break;
-
+        // If frequency is not DAILY, allow user to customize workout days
+        if (workoutFrequency >= 2 && workoutFrequency <= 4) {
+            System.out.println("--------------------------------------------------------------------");
+            workoutDays = getValidIntegerInRange(
+                    sc,
+                    "ENTER THE NUMBER OF DAYS THAT YOU WANT TO WORKOUT " + selectedFrequencyEnum + ": ",
+                    1,
+                    frequencies[workoutFrequency - 1].getDays()
+            );
+            selectedFrequencyEnum += "( " + workoutDays + " days )";
         }
 
         System.out.println("--------------------------------------------------------------------");
-        int duration; // Initialize variable to store duration of each workout
+        int duration;
         duration = getValidIntegerInRange(sc, "ENTER THE NUMBER OF MINUTES PER EXERCISE ", 5, 30);
 
 
-        // Milestone! The user has successfully set their workout goal!
+        // Show goal milestone message
         String mileStoneMessage = """
                  ------------------------------
                  |    GOAL SET SUCCESSFULLY!  |
@@ -352,18 +363,18 @@ public class MenuFunctions  {
         System.out.println();
         System.out.println(mileStoneMessage);
 
-        // Update user info in users.txt to reflect the newly stored goal
         // Format the information in a text-friendly format
         String newInfo = DataStorage.formatTrainingData(
-                username,// The user's name
-                levels[0].name(), // Current skill level
-                levels[1].name(), // Goal skill level
-                positions[position-1], // The selected position
-                selectedFrequencyEnum, // The chosen workout frequency
-                duration); // The chosen duration in minutes
+                username,
+                levels[0].name(),
+                levels[1].name(),
+                positions[position-1],
+                selectedFrequencyEnum,
+                duration
+        );
 
         // Write the formatted user data to the `users.txt` file to save their workout plan
-        DataStorage.modifyUserInfo(username, password, newInfo,"users.txt",true);
+        DataStorage.modifyUserInfo(username, password, newInfo, "data/users.txt",true);
 
         // Redirect the user to the main menu where they can choose further actions
         menuFunctionality(username,positions[position-1],sc);
@@ -377,19 +388,7 @@ public class MenuFunctions  {
      */
     public static void displayList(String[] list){
         for (int i = 0; i < list.length; i++) {
-            System.out.println("[" + (i+1) + "] " + list[i]);
-        }
-    }
-
-    /**
-     * Overloaded method that displays a list of items along with a duration
-     *
-     * @param list A 1D String array containing the items to display
-     * @param duration A string representing the duration associated with each item
-     */
-    public static void displayList(String[] list, String duration){
-        for (String i : list) {
-            System.out.println(" - " + i + "(" + duration + ")");
+            System.out.println("[" + (i+1) + "] " + list[i].replace("_", " "));
         }
     }
 
@@ -413,20 +412,6 @@ public class MenuFunctions  {
             System.out.println("[" + (i+1) + "] " + list[i]);
             displayInlineList(Skills.valueOf(list[i]).getExercises());
         }
-    }
-
-    /**
-     * checks starting level and determines what to display next
-     * @param level String start level
-     * @return outputMessage a string that shows options to select
-     */
-    // checks starting level and determines what to display next
-    public static String checkCurrentLevel(String level){
-        return switch (level) {
-            case "Beginner" -> "ENTER YOUR GOAL SKILL LEVEL\n[Intermediate, Advanced] : ";
-            case "Intermediate" -> "ENTER YOUR GOAL SKILL LEVEL\n[Advanced] : ";
-            default -> "";
-        };
     }
 
 
@@ -461,16 +446,21 @@ public class MenuFunctions  {
 
 
     /**
-     * @param sc scanner for user input
-     * @return user.Level array
+     * Prompts the user to select their current and goal skill levels.
+     *
+     * @param sc Scanner object for reading user input
+     * @return an array of two Level enums: [currentLevel, goalLevel]
      */
     public static Level[] levelChecker(Scanner sc){
-        int choice1, choice2; // choice1 is to record user choice for starting level, while choice2 is for goal level
-        String[] levels = Level.getNames(); // get the names of enums Levels to display as options
 
-        displayList(levels); // display as list of options
+        int choice1, choice2;
+        String[] levels = Level.getNames(); // Get enum names for display
+
+        displayList(levels); // Display options for current skill level
         System.out.println();
         choice1 = getValidIntegerInRange(sc, "SELECT YOUR CURRENT SKILL LEVEL", 1, 3);
+
+        // Based on current level, restrict goal level options
         if (choice1 == 1) {
             displayList(Arrays.copyOfRange(levels,choice1,levels.length));
             System.out.println();
@@ -480,23 +470,26 @@ public class MenuFunctions  {
             System.out.println();
             choice2 = getValidIntegerInRange(sc, "SELECT YOUR CURRENT GOAL LEVEL [1]: ", 1, 1)+2;
         } else {
-            choice2 = choice1;
+            choice2 = choice1; // Advanced level cannot progress further
         }
 
-        Level skillLevel = Level.valueOf(levels[choice1-1]);
-        Level goalLevel = Level.valueOf(levels[choice2-1]);
-        return new Level[] { skillLevel, goalLevel };
+        Level skillLevel = Level.valueOf(levels[choice1 - 1]);
+        Level goalLevel = Level.valueOf(levels[choice2 - 1]);
+        return new Level[]{skillLevel, goalLevel};
     }
 
 
-    // Display a centered menu.Menu
+
+    /**
+     * Displays the centered main menu layout with available options.
+     */
     public static void displayCenteredMenu(){
         System.out.println();
         System.out.println("------------------------------------------------");
         System.out.println("|                    MENU                      |");
         System.out.println("------------------------------------------------");
-        System.out.println("| [G]  Generate workout.Workout Plan                   |");
-        System.out.println("| [L]  Log workout.Workout Progress                    |");
+        System.out.println("| [G]  Generate Workout Plan                   |");
+        System.out.println("| [L]  Log Workout Progress                    |");
         System.out.println("| [R]  View Activity Report                    |");
         System.out.println("| [-1] Exit                                    |");
         System.out.println("------------------------------------------------");
@@ -506,17 +499,17 @@ public class MenuFunctions  {
 
 
     /**
-     * menu.Menu item 'G' : displays workout details
-     * @param username String username
-     * @param position String position
-     * @param sc Scanner to read user inputs
-     * @throws Exception catch exceptions
+     * Generates and displays the user's full workout plan based on saved preferences.
+     *
+     * @param username current user
+     * @param position user’s selected position
+     * @param sc       Scanner object for input
+     * @throws Exception if user data can't be retrieved or displayed
      */
     public static void generateWorkoutPlan(String username,String position,Scanner sc) throws Exception {
 
-
         // Create an instance of data.DataStorage
-        DataStorage dataStorage = new DataStorage("users.txt");
+        DataStorage dataStorage = new DataStorage("data/users.txt");
 
         // Call the method using the instance
         User user = dataStorage.getUserData(username);
@@ -531,11 +524,8 @@ public class MenuFunctions  {
         String frequency = user.getWorkoutFrequency();
         String duration = user.getWorkoutDuration();
 
-        // create an instance of workout.DisplayWorkoutPlan
         DisplayWorkoutPlan workoutPlan = new DisplayWorkoutPlan(userPosition.toUpperCase(),startLevel,goalLevel,duration,frequency);
-        // call the displayWorkout method
         workoutPlan.displayWorkout();
-        // display the prompt to return back to menu
         returnToMenu(sc,username,userPosition);
     }
 
@@ -555,35 +545,30 @@ public class MenuFunctions  {
         // Define an array of valid menu options
         String[] acceptableMenuOption = {"g", "l","r","-1"};
 
-        // Prompt the user to choose a menu option
         System.out.print("CHOOSE A MENU OPTION ABOVE : ");
-        String menuOption = sc.next().toLowerCase();
+        String menuOption = sc.nextLine().toLowerCase();
 
         // Loop to handle invalid menu selections
         while (!(Arrays.asList(acceptableMenuOption).contains(menuOption))) {
-            System.out.println("[!] Invalid input");
-
             // Re-display the menu for clarity
             displayCenteredMenu();
 
-            // Ask for input again
             System.out.print("CHOOSE A MENU OPTION ABOVE : ");
             menuOption = sc.next().toLowerCase();
-            System.out.println();  // Add a newline for better readability
+            System.out.println();
         }
 
-        // switch handles menu selection, menu options are case in-sensitive
         switch (menuOption){
             case "g":
-                generateWorkoutPlan(username,position,sc); // Generate workout plan
+                generateWorkoutPlan(username,position,sc);
                 break;
             case "l":
-                logWorkoutProgress(username, sc);// calls track workout progress when L or l is entered
+                logWorkoutProgress(username, sc);
                 break;
             case "r":
                 generateUserReport(sc, username, position);
                 break;
-            case "-1": // Exit case: closes the entire program and prints an exit message
+            case "-1":
                 System.out.println("                 --------------------------------------------");
                 System.out.println("                 |             EXITED SUCCESSFULLY!         |");
                 System.out.println("                 --------------------------------------------");
@@ -592,45 +577,73 @@ public class MenuFunctions  {
         }
     }
 
+    /**
+     * Handles workflow for logging a user’s workout and returning to the menu.
+     *
+     * @param username current user
+     * @param sc       Scanner object for input
+     * @throws Exception if workout log or return flow fails
+     */
     public static void logWorkoutProgress(String username, Scanner sc) throws Exception {
 
-        // Create an instance of data.DataStorage
-        DataStorage dataStorage = new DataStorage("users.txt");
+        // Create an instance of DataStorage
+        DataStorage dataStorage = new DataStorage("data/users.txt");
 
         // Retrieve user data as an object
         User user = dataStorage.getUserData(username);
 
-        // Extract user details using getter methods instead of array indexing
-        String userPosition = user.getPosition();
+        LogWorkout log = new LogWorkout(user.getUsername(),
+                user.getPosition(),
+                user.getSkillLevel(),
+                user.getGoalSkill(),
+                user.getWorkoutDuration(),
+                user.getWorkoutFrequency()
+        );
 
-        LogWorkout log = new LogWorkout(user.getUsername(),// get the username, password, position, skill level, goal level, workout duration and frequency of current user
-                user.getPassword(),user.getPosition(),user.getSkillLevel(),
-                user.getGoalSkill(),user.getWorkoutDuration(),user.getWorkoutFrequency());
         log.logWorkout();
-        returnToMenu(sc,username,user.getPosition());// after logging is done, return user to main menu
+        returnToMenu(sc,username,user.getPosition());
     }
 
+    /**
+     * Generates a report of the user’s progress and returns to the menu.
+     *
+     * @param sc       Scanner object
+     * @param username current user
+     * @param position user's position
+     * @throws Exception if report generation fails
+     */
     public static void generateUserReport(Scanner sc, String username, String position) throws Exception {
-        DataStorage dataStorage = new DataStorage("users.txt");
+        DataStorage dataStorage = new DataStorage("data/users.txt");
         User user = dataStorage.getUserData(username);
+
         GenerateReport report = new GenerateReport(user.getUsername(),
-                user.getPosition(),user.getSkillLevel(),
-                user.getGoalSkill(),user.getWorkoutDuration(),user.getWorkoutFrequency());
+                user.getPosition(),
+                user.getSkillLevel(),
+                user.getGoalSkill(),
+                user.getWorkoutDuration(),
+                user.getWorkoutFrequency()
+        );
+
         report.generateReport();
         returnToMenu(sc,username,user.getPosition());
     }
 
+    /**
+     * Prompts the user to press '-1' to return to the menu. Waits until a valid input is received.
+     *
+     * @param sc       Scanner for user input
+     * @param username current user
+     * @param position user’s current position
+     * @throws Exception if navigation back to menu fails
+     */
     public static void returnToMenu(Scanner sc, String username, String position) throws Exception {
-        while (true) {
-            System.out.print("\n[?] ENTER '-1' TO RETURN TO MENU: ");
-            int choice = sc.nextInt();
+        String choice = sc.nextLine();
 
-            if (choice == -1) {
-                menuFunctionality(username, position, sc);
-                return;
-            } else {
-                System.out.println("[!] INVALID INPUT. PLEASE ENTER '-1' TO RETURN TO MENU.");
-            }
+        while (!choice.equals("-1")){
+
+            System.out.print("\n[?] ENTER '-1' TO RETURN TO MENU: ");
+            choice = sc.nextLine();
         }
+        menuFunctionality(username, position, sc);
     }
 }

@@ -1,11 +1,12 @@
 package user;
 
-
 import data.*;
-
 import java.io.BufferedReader;
 import java.io.FileReader;
 
+/**
+ * The ValidateUser class provides validation utilities for user credentials.
+ */
 public  class ValidateUser {
 
     /**

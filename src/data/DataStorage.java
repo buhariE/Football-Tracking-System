@@ -2,7 +2,6 @@ package data;
 
 import user.User;
 import user.ValidateUser;
-
 import java.io.*;
 import java.nio.file.*;
 import java.util.*;
@@ -129,7 +128,6 @@ public class DataStorage {
     }
 
 
-
     /**
      * Retrieves user data from the storage file based on the provided username.
      *
@@ -185,50 +183,81 @@ public class DataStorage {
 
         }
     }
-
+    /**
+     * Retrieves all user data fields for a specific user from the given file and stores them in a key-value map.
+     *
+     * @param filePath the path to the file containing user data
+     * @param username the username to search for (case-insensitive)
+     * @return a HashMap where keys are field names and values are their corresponding data
+     */
     public static HashMap<String, String> getUserDatahashMap(String filePath, String username) {
         HashMap<String, String> userDataMap = new HashMap<>();
 
-        try(BufferedReader br = new BufferedReader(new FileReader(filePath))){
+        try (BufferedReader br = new BufferedReader(new FileReader(filePath))) {
             String line;
             while ((line = br.readLine()) != null) {
                 if (line.startsWith("UserName: " + username.toLowerCase() + ",")) {
-                    // Convert the line into a HashMap
+                    // Split the line into key-value pairs using comma
                     String[] keyValuePairs = line.split(", ");
                     for (String pair : keyValuePairs) {
                         String[] entry = pair.split(": ", 2); // Split only at the first ": "
                         if (entry.length == 2) {
-                            userDataMap.put(entry[0].trim(), entry[1].trim()); // Store key-value pair
+                            userDataMap.put(entry[0].trim(), entry[1].trim());
                         }
                     }
-                    // Return user data as HashMap
-                    return userDataMap;
+                    return userDataMap; // Return as soon as match is found
                 }
             }
         } catch (IOException e) {
             e.printStackTrace();
         }
 
-        // Return an empty hashmap if no user found
+        // Return empty map if user not found
         return userDataMap;
     }
 
+    /**
+     * Retrieves a specific value from a user's data by key.
+     *
+     * @param filePath the path to the file containing user data
+     * @param username the username whose data is being retrieved
+     * @param userKey  the specific field to retrieve
+     * @return the value associated with the provided key, or "N/A" if the key is missing
+     */
     public static String getUserDirect(String filePath, String username, String userKey) {
         HashMap<String, String> userData = getUserDatahashMap(filePath, username);
         if (userData != null) {
-            return userData.getOrDefault(userKey, "N/A"); // Return the field value or "N/A" if missing
+            return userData.getOrDefault(userKey, "N/A");
         }
-        return null; // If username is not found
+        return null;
     }
 
-    public static String formatTrainingData(String username, String startLevel, String goalLevel, String workoutPLan, String workoutFrequency, int duration) {
-        String[] skills =  PlayerPositions.skillNames(workoutPLan.replace(" ","").toUpperCase());
+    /**
+     * Formats and stores a user's workout training data in memory.
+     *
+     * @param username         the user's name
+     * @param startLevel       the user's current skill level
+     * @param goalLevel        the user's target skill level
+     * @param workoutPlan      the selected player position
+     * @param workoutFrequency the chosen frequency
+     * @param duration         the duration of each workout in minutes
+     * @return a formatted string ready to be written to file, representing the user's workout configuration
+     */
+    public static String formatTrainingData(String username, String startLevel, String goalLevel, String workoutPlan, String workoutFrequency, int duration) {
+        String[] skills = PlayerPositions.skillNames(workoutPlan.replace(" ", "").toUpperCase());
 
         formatedUserData.put("StartingLevel", startLevel);
         formatedUserData.put("GoalLevel", goalLevel);
-        formatedUserData.put("WorkoutPlan[ "+workoutPLan+" ]","("+" "+Arrays.toString(skills)+ ", " + workoutFrequency + ", " + duration + ")");
+        formatedUserData.put("WorkoutPlan[ " + workoutPlan + " ]", "(" + " " + Arrays.toString(skills) + ", " + workoutFrequency + ", " + duration + ")");
         userInformation.put(username, formatedUserData);
-        return "UserName: "+username+", StartingLevel: "+startLevel+", GoalLevel: "+goalLevel+", WorkoutPlan: "+workoutPLan+", WorkoutFrequency: "+workoutFrequency+", Duration: "+duration+" minutes";
-    };
+
+        return "UserName: " + username +
+                ", StartingLevel: " + startLevel +
+                ", GoalLevel: " + goalLevel +
+                ", WorkoutPlan: " + workoutPlan +
+                ", WorkoutFrequency: " + workoutFrequency +
+                ", Duration: " + duration + " minutes";
+    }
+
 
 }

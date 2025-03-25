@@ -1,0 +1,4 @@
+UserName: bottle, Password: Cocaine.123, StartingLevel: INTERMEDIATE, GoalLevel: ADVANCED, WorkoutPlan: DEFENDING, WorkoutFrequency: WEEKLY( 4 days ), Duration: 10 minutes, BALL_CONTROL: 100.00% 2025-03-24, BALL_CONTROL: 80.00% 2025-03-24, CROSSING: 84.00% 2025-03-24
+UserName: random, Password: Random.1, StartingLevel: INTERMEDIATE, GoalLevel: ADVANCED, WorkoutPlan: DEFENDING, WorkoutFrequency: WEEKLY( 4 days ), Duration: 10 minutes, BALL_CONTROL: 100.00% 2025-03-24, BALL_CONTROL: 80.00% 2025-03-24, CROSSING: 84.00% 2025-03-24, AGILITY: 100.00% 2025-03-24, CROSSING: 44.00% 2025-03-24, TACKLING: 100.00% 2025-03-24, TACKLING: 100.00% 2025-03-24, TACKLING: 100.00% 2025-03-24, PASSING: 100.00% 2025-03-25
+UserName: random1, Password: Random.2, StartingLevel: N/A, GoalLevel: N/A
+UserName: ohasfibaf, Password: oiabsfoaibfA.1, StartingLevel: BEGINNER, GoalLevel: ADVANCED, WorkoutPlan: ATTACKING, WorkoutFrequency: WEEKLY( 5 days ), Duration: 10 minutes
