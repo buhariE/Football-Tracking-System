@@ -326,6 +326,37 @@ public class DataTest {
         }
 
     }
+    // tests for PlayerPositions>java
+
+    @Test
+    // test to ensure skillNames() returns correct skill names for ATTACKING
+    void testSkillNames_Attacking() {
+        String[] actual = PlayerPositions.skillNames("ATTACKING");
+        String[] expected = {
+                "STAMINA", "SPEED", "SHOOTING", "AERIAL",
+                "BALL_CONTROL", "DRIBBLING", "PASSING"};
+        assertArrayEquals(expected, actual);
+    }
+    @Test
+    // // test to ensure skillNames() returns correct skill names for DEFENDING
+    void testSkillNames_Defending() {
+        String[] actual = PlayerPositions.skillNames("DEFENDING");
+        String[] expected = {
+                "AGILITY", "SPEED", "CROSSING", "AERIAL",
+                "BALL_CONTROL", "TACKLING", "PASSING"};
+       assertArrayEquals(expected, actual);
+    }
+    @Test
+        // test to ensure skillNames() returns correct skill names for GOALKEEPING
+    void testSkillNames_Goalkeeping() {
+        String[] actual = PlayerPositions.skillNames("GOALKEEPING");
+
+        String[] expected = {
+                "AGILITY", "DISTRIBUTION", "CROSSING", "DIVING",
+                "BALL_CONTROL", "REFLEX", "PASSING"};
+        assertArrayEquals(expected, actual);
+    }
+
 
 
 
