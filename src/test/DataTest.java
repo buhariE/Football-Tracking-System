@@ -209,6 +209,22 @@ public class DataTest {
           assertEquals(expected, actual); // assert
 
       }
+      @Test
+      void testCalculateExerciseProgress(){
+       int duration = 20;// initial duration the user chooses when signing up
+       Frequency frequency = Frequency.WEEKLY; // frequency = weekly
+       Skills skills = Skills.SHOOTING; // exercise = shooting
+       Workout workout = new Workout(duration, skills, frequency); // Constructs a new Workout instance based on skill, duration, and frequency.
+       String[] exercises = skills.getExercises();//  get exercises for shooting
+       workout.setExerciseDuration(exercises[0], 10);// first exercise, duration = 10
+       workout.setExerciseDuration(exercises[1], 15);// second exercise, duration = 15
+       workout.setExerciseDuration(exercises[2], 5);// third exercise, duration = 5
+       workout.updateWorkoutProgress();// update the workout progress for shooting workout
+         // (// indirectly test calculateExerciseProgress() by using updateWorkoutProgress because UWP calls calculateExerciseProgress)
+       double actual = workout.getWorkoutProgress();
+       double expected = ((10.0/duration)+(15.0/duration)+(5.0/duration))/exercises.length/ frequency.getDays();// calculate expected
+       assertEquals(expected, actual);// assert
+      }
 
 
 
