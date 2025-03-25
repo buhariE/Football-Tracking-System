@@ -225,6 +225,11 @@ public class DataTest {
        double expected = ((10.0/duration)+(15.0/duration)+(5.0/duration))/exercises.length/ frequency.getDays();// calculate expected
        assertEquals(expected, actual);// assert
       }
+      // test for WorkOutPlan.java
+    @Test
+    void testGetCoreEffect(){
+
+    }
 
 
 
