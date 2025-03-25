@@ -110,7 +110,7 @@ public class LogWorkout extends WorkOutPlan {
                 String formattedDurationProgression = selectedSkill+ ": "+ String.format("%.2f",percentage) + "% "+localDate;
 
                 // Write the updated progress to the data file
-                DataStorage.modifyUserInfo(username, user.getPassword(), formattedDurationProgression, "data/users.txt", false);
+                DataStorage.modifyUserInfo(username, formattedDurationProgression, "data/users.txt", false);
 
                 System.out.println("--------------------------------------------------------------------");
                 System.out.println("LOGGED SUCCESSFULLY: "+String.format("%.2f",percentage)+"% "+selectedSkill+" | "+localDate+" | ");

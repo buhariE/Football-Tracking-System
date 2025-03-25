@@ -143,17 +143,29 @@ public class DisplayWorkoutPlan extends WorkOutPlan {
      * @param freqName name of the frequency
      * @param duration duration of each exercise
      */
-    private void printHeader(int days,String freqName,int duration) {
+    private void printHeader(int days, String freqName, int duration) {
+        String frequencyLine;
+
+        // Check if the frequency is DAILY
+        if (freqName.equalsIgnoreCase("DAILY")) {
+            frequencyLine = "FREQUENCY: DAILY";
+        } else {
+            frequencyLine = String.format("FREQUENCY: EVERY %d DAY(S) %s", days, freqName);
+        }
+
+        // Final title block with conditional frequency line
         String title = String.format("""
-                --------------------------------------------------------------
-                                 POSITION : %s
-                --------------------------------------------------------------
-               
-                FREQUENCY: Every %d day(s) %s\s
-                DURATION: %d minutes per exercise\s
-               """,getPosition(),days,freqName,duration);
+            --------------------------------------------------------------
+                             POSITION : %s
+            --------------------------------------------------------------
+
+            %s
+            DURATION: %d MINUTES PER EXERCISE
+            """, getPosition(), frequencyLine, duration);
+
         System.out.println(title);
     }
+
 
     @Override
     public void logWorkout() {}

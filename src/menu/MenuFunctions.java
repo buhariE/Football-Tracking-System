@@ -10,7 +10,6 @@ import java.util.Scanner;
  * The MenuFunctions handles all core menu functionalities.
  * This class acts as the control hub that connects user inputs to data storage and workout logic.
  */
-
 public class MenuFunctions  {
     public static void loadUpSequence()throws Exception{
         // Scanner object for reading user input from the console
@@ -76,12 +75,6 @@ public class MenuFunctions  {
             System.out.println("USERNAME DOES NOT EXIST");
             System.out.print("ENTER YOUR USERNAME (-1 TO GO BACK): ");
             userName = sc.nextLine().trim().toLowerCase();
-
-            if (userName.equals("-1")){
-
-                loadUpSequence();
-
-            }
         }
 
         // Prompt the user for their password
@@ -89,7 +82,7 @@ public class MenuFunctions  {
         String password = sc.nextLine().trim();
 
         // Validate the password against stored credentials
-        while (!(ValidateUser.checkPassword("data/users.txt", userName, password))) {
+        while (!ValidateUser.validateCredentials(userName, password, "data/credentials.txt")) {
             System.out.println("INCORRECT PASSWORD");
             System.out.print("PASSWORD: ");
             password = sc.nextLine().trim();
@@ -105,6 +98,7 @@ public class MenuFunctions  {
 
         // Direct the user to the main menu
         menuFunctionality(userName, userPosition, sc);
+
     }
 
     /**
@@ -225,10 +219,12 @@ public class MenuFunctions  {
         DataStorage dataStorage = new DataStorage("data/users.txt");
 
         // Create a user.User object
-        User newUser = new User(userName, password, "N/A", "N/A");
+        User newUser = new User(userName, "N/A", "N/A");
 
         // Attempt to add the user
         boolean success = dataStorage.addUser(newUser);
+
+        user.ValidateUser.storeCredentials(userName, password, "data/credentials.txt");
 
         if (success) {
             System.out.println("                 ------------------------------");
@@ -263,8 +259,6 @@ public class MenuFunctions  {
      */
     public static void captureWorkoutData(Scanner sc,String username, Level[] levels) throws Exception {
 
-        String password = DataStorage.getUserDirect("data/users.txt", username, "Password");
-
         // Start by asking the user to choose a position
         System.out.println("--------------------------------------------------------------------");
         System.out.println("CHOOSE YOUR POSITION");
@@ -275,7 +269,7 @@ public class MenuFunctions  {
 
         // Ensure the user selects a valid position (1, 2, or 3)
         int position; // Initialize position variable that stores the user input
-        position = getValidIntegerInRange(sc, "CHOOSE A VALID POSITION ", 1, 3);
+        position = getValidIntegerInRange(sc, "\nCHOOSE A VALID POSITION ", 1, 3);
 
 
         // Store the selected position and display available workout sets
@@ -284,8 +278,7 @@ public class MenuFunctions  {
         System.out.println("--------------------------------------------------------------------");
         System.out.println("                           "+levelName.toUpperCase());
         System.out.println("--------------------------------------------------------------------");
-        System.out.println("[ ] YOUR POSITION HAS THE FOLLOWING WORKOUT SET");
-        System.out.println();
+        System.out.println("[ ] YOUR POSITION HAS THE FOLLOWING WORKOUT SET\n");
         displayList(workSets); // Display the list of workout sets for the selected position
 
         // Option to expand workout areas to see detailed skill sets
@@ -295,8 +288,7 @@ public class MenuFunctions  {
             // Prompt the user two options:
             // 'e' - expand skill areas to see the specific exercises
             // 'c' - continue without expanding
-            System.out.println();
-            System.out.print("[ ] TYPE 'e' TO EXPAND SKILL AREAS OR 'c' TO CONTINUE, THEN PRESS ENTER: ");
+            System.out.print("\n[ ] TYPE 'e' TO EXPAND SKILL AREAS OR 'c' TO CONTINUE, THEN PRESS ENTER: ");
             expandWorkSet = sc.nextLine().toLowerCase(); // Read user input
 
             if (expandWorkSet.equals("e")){
@@ -374,7 +366,7 @@ public class MenuFunctions  {
         );
 
         // Write the formatted user data to the `users.txt` file to save their workout plan
-        DataStorage.modifyUserInfo(username, password, newInfo, "data/users.txt",true);
+        DataStorage.modifyUserInfo(username, newInfo, "data/users.txt",true);
 
         // Redirect the user to the main menu where they can choose further actions
         menuFunctionality(username,positions[position-1],sc);
@@ -436,10 +428,10 @@ public class MenuFunctions  {
                 if (value >= min && value <= max) {
                     return value;
                 } else {
-                    System.out.println("[!] INVALID INPUT. PLEASE ENTER A NUMBER BETWEEN " + min + " AND " + max + ".");
+                    System.out.println("[!] INVALID INPUT. PLEASE ENTER A NUMBER BETWEEN " + min + " AND " + max + ".\n");
                 }
             } catch (NumberFormatException e) {
-                System.out.println("[!] INVALID INPUT. MAYBE YOU ARE MISSING A NUMBER?");
+                System.out.println("[!] INVALID INPUT. MAYBE YOU ARE MISSING A NUMBER?\n");
             }
         }
     }
@@ -459,16 +451,19 @@ public class MenuFunctions  {
         displayList(levels); // Display options for current skill level
         System.out.println();
         choice1 = getValidIntegerInRange(sc, "SELECT YOUR CURRENT SKILL LEVEL", 1, 3);
+        System.out.println("--------------------------------------------------------------------\n");
 
         // Based on current level, restrict goal level options
         if (choice1 == 1) {
             displayList(Arrays.copyOfRange(levels,choice1,levels.length));
             System.out.println();
-            choice2 = getValidIntegerInRange(sc, "SELECT YOUR CURRENT GOAL LEVEL", 1, 2)+1;
+            choice2 = getValidIntegerInRange(sc, "SELECT YOUR GOAL LEVEL", 1, 2)+1;
+            System.out.println();
         } else if (choice1 == 2) {
             displayList(Arrays.copyOfRange(levels,choice1,levels.length));
             System.out.println();
-            choice2 = getValidIntegerInRange(sc, "SELECT YOUR CURRENT GOAL LEVEL [1]: ", 1, 1)+2;
+            choice2 = getValidIntegerInRange(sc, "SELECT YOUR GOAL LEVEL [1]: ", 1, 1)+2;
+            System.out.println();
         } else {
             choice2 = choice1; // Advanced level cannot progress further
         }
@@ -526,6 +521,7 @@ public class MenuFunctions  {
 
         DisplayWorkoutPlan workoutPlan = new DisplayWorkoutPlan(userPosition.toUpperCase(),startLevel,goalLevel,duration,frequency);
         workoutPlan.displayWorkout();
+        System.out.println("--------------------------------------------------------------");
         returnToMenu(sc,username,userPosition);
     }
 
@@ -555,25 +551,23 @@ public class MenuFunctions  {
 
             System.out.print("CHOOSE A MENU OPTION ABOVE : ");
             menuOption = sc.next().toLowerCase();
-            System.out.println();
         }
 
         switch (menuOption){
             case "g":
                 generateWorkoutPlan(username,position,sc);
-                break;
+                return;
             case "l":
                 logWorkoutProgress(username, sc);
-                break;
+                return;
             case "r":
                 generateUserReport(sc, username, position);
-                break;
+                return;
             case "-1":
                 System.out.println("                 --------------------------------------------");
                 System.out.println("                 |             EXITED SUCCESSFULLY!         |");
                 System.out.println("                 --------------------------------------------");
-                break;
-
+                return;
         }
     }
 
@@ -637,13 +631,14 @@ public class MenuFunctions  {
      * @throws Exception if navigation back to menu fails
      */
     public static void returnToMenu(Scanner sc, String username, String position) throws Exception {
-        String choice = sc.nextLine();
+        String choice;
 
-        while (!choice.equals("-1")){
-
+        do {
             System.out.print("\n[?] ENTER '-1' TO RETURN TO MENU: ");
             choice = sc.nextLine();
-        }
+        } while (!choice.equals("-1"));
+
         menuFunctionality(username, position, sc);
     }
+
 }

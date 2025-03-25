@@ -56,7 +56,7 @@ public class GenerateReport extends WorkOutPlan {
             System.out.printf("%-18s: %s%n", "GOAL LEVEL", getGoalLevel());
             System.out.printf("%-18s: %s%n", "WORKOUT PLAN", getPosition().getPositionName());
             System.out.printf("%-18s: %s%n", "FREQUENCY", getFrequency().name());
-            System.out.printf("%-18s: %s%n", "DURATION", getDuration());
+            System.out.printf("%-18s: %s%n", "DURATION(MINUTES)", getDuration());
 
             // Section: Historical Progress Logs
             System.out.println("\n====================== TRAINING HISTORY ======================");

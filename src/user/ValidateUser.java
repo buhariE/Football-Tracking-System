@@ -1,8 +1,8 @@
 package user;
 
-import data.*;
-import java.io.BufferedReader;
-import java.io.FileReader;
+import java.io.*;
+import java.security.MessageDigest;
+import java.util.Base64;
 
 /**
  * The ValidateUser class provides validation utilities for user credentials.
@@ -105,24 +105,75 @@ public  class ValidateUser {
 
 
     /**
-     * Verifies whether the given password matches the stored password for a specific user.
+     * Hashes the given password using SHA-256 and encodes it in Base64.
      *
-     * @param filename The name of the file containing user credentials.
-     * @param username The username whose password needs to be verified.
-     * @param inputPassword The password provided by the user for authentication.
-     * @return true if the provided password matches the stored password, false otherwise.
+     * @param password The plain text password to hash.
+     * @return A Base64-encoded SHA-256 hash of the password.
+     * @throws Exception If SHA-256 algorithm is not available.
      */
-    public static boolean checkPassword(String filename, String username, String inputPassword) {
+    public static String hashPassword(String password) throws Exception {
+        // Create SHA-256 digest object
+        MessageDigest md = MessageDigest.getInstance("SHA-256");
 
-        // Retrieve the stored password for the given username from the file
-        String storedPassword = DataStorage.getUserDirect(filename, username, "Password");
+        // Hash the password string as bytes
+        byte[] hashedBytes = md.digest(password.getBytes());
 
-        // Check if the password is not found (null)
-        if (storedPassword == null) {
-            return false; // Password not found
+        // Encode the hash in Base64 so it can be stored as text
+        return Base64.getEncoder().encodeToString(hashedBytes);
+    }
+
+    /**
+     * Stores a user's credentials (username and hashed password) into a file.
+     *
+     * @param username       The username to store.
+     * @param password       The raw password to be hashed and stored.
+     * @param filePath       The path to the credentials file.
+     */
+    public static void storeCredentials(String username, String password, String filePath){
+
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath, true))) {
+            // Hash before storing to ensure secure storage
+            writer.write(username + ": "+ hashPassword(password) + "\n");
+        }
+        catch (Exception e) {
+            System.out.println("ERROR WRITING USER CREDENTIALS TO THE FILE: " + e);
+        }
+    }
+
+    /**
+     * Validates user credentials by comparing input against stored data.
+     *
+     * @param username The username to validate.
+     * @param password The password provided by the user (in plain text).
+     * @param filePath The path to the file where credentials are stored.
+     * @return true if the username and password match the stored credentials; false otherwise.
+     */
+    public static boolean validateCredentials(String username, String password, String filePath) {
+        try {
+            BufferedReader br = new BufferedReader(new FileReader(filePath));
+            String line;
+
+            // Hash the input password for secure comparison
+            String enteredHashedPassword = hashPassword(password);
+
+            while ((line = br.readLine()) != null) {
+                // Split each line into username and hashed password
+                String[] parts = line.split(": ");
+                if (parts.length == 2) {
+                    String storedUsername = parts[0].trim();
+                    String storedHashedPassword = parts[1].trim();
+
+                    // Check if both username and hashed password match
+                    if (storedUsername.equals(username) && storedHashedPassword.equals(enteredHashedPassword)) {
+                        return true; // Match found
+                    }
+                }
+            }
+            br.close();
+        } catch (Exception e) {
+            System.out.println("ERROR READING THE FILE: " + e.getMessage());
         }
 
-        // Compare stored and input passwords after trimming any leading/trailing spaces
-        return storedPassword.trim().equals(inputPassword.trim());
+        return false; // No match
     }
 }

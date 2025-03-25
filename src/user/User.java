@@ -12,10 +12,6 @@ public  class User implements Comparable<User> {
     private final String username;
 
     /**
-     * The password associated with the user account. */
-    private final String password;
-
-    /**
      * The user's current skill level in training. */
     private String skillLevel;
 
@@ -39,13 +35,11 @@ public  class User implements Comparable<User> {
      * Constructs a User object with the provided details.
      *
      * @param username The user's chosen username.
-     * @param password The user's password.
      * @param skillLevel The user's current skill level.
      * @param goalSkill The skill level the user aims to reach.
      */
-    public User(String username, String password, String skillLevel, String goalSkill) {
+    public User(String username, String skillLevel, String goalSkill) {
         this.username = username.toLowerCase(); // Normalize username to lowercase
-        this.password = password;
         this.skillLevel = skillLevel;
         this.goalSkill = goalSkill;
     }
@@ -57,15 +51,6 @@ public  class User implements Comparable<User> {
      */
     public String getUsername() {
         return username;
-    }
-
-    /**
-     * Gets the password of the user.
-     *
-     * @return The password.
-     */
-    public String getPassword() {
-        return password;
     }
 
     /**
@@ -147,7 +132,7 @@ public  class User implements Comparable<User> {
      * @return A formatted string containing user details.
      */
     public String toFileFormat() {
-        return "UserName: " + username + ", Password: " + password +
+        return "UserName: " + username +
                 ", StartingLevel: " + skillLevel + ", GoalLevel: " + goalSkill;
     }
 

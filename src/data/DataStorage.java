@@ -28,21 +28,16 @@ public class DataStorage {
     }
 
     /**
-     * Adds a new user to the storage file if the username does not already exist and the password meets validation criteria.
+     * Adds a new user to the storage file if the username does not already exist.
      *
      * @param user The workout.GenerateReport.user.User object containing user details.
-     * @return true if the user was successfully added, false if the username already exists or the password is invalid.
+     * @return true if the user was successfully added, false if the username already exists.
      * @throws Exception If an error occurs while validating or writing to the file.
      */
     public boolean addUser(User user) throws Exception {
         // Check if the username is already taken
         if (ValidateUser.checkDuplicateUsername(filePath, user.getUsername())) {
             return false; // Username already exists
-        }
-
-        // Validate password before storing the user
-        if (ValidateUser.validatePassword(user.getPassword()) != 0) {
-            return false; // Password validation failed
         }
 
         // Store the user data in the file
@@ -67,18 +62,17 @@ public class DataStorage {
     }
 
     /**
-     * Modifies or updates a user's information in the specified file while preserving the password.
-     * - If the user exists, updates their details without modifying the username or password.
-     * - If the user is not found, a new entry is created with the provided password and info.
+     * Modifies or updates a user's information in the specified file.
+     * - If the user exists, updates their details without modifying the username.
+     * - If the user is not found, a new entry is created with the provided info.
      *
      * @param username  The username to locate in the file.
-     * @param password  The password of the user (used when adding a new user if not found).
-     * @param newInfo   The new formatted user data (should NOT contain `UserName` or `Password`).
+     * @param newInfo   The new formatted user data (should NOT contain `UserName`)
      * @param filePath  The relative path to the file where user data is stored.
      * @param overWrite A boolean flag to determine whether to overwrite (`true`) or append (`false`) the user's data.
      * @throws Exception If an error occurs while reading or writing the file.
      */
-    public static void modifyUserInfo(String username, String password, String newInfo, String filePath, boolean overWrite) throws Exception {
+    public static void modifyUserInfo(String username, String newInfo, String filePath, boolean overWrite) throws Exception {
         // Read all lines from the file into a list
         List<String> lines = Files.readAllLines(Paths.get(filePath));
         boolean userFound = false;
@@ -87,20 +81,17 @@ public class DataStorage {
         for (int i = 0; i < lines.size(); i++) {
 
             if (lines.get(i).startsWith("UserName: " + username + ",")) {  // Locate the user entry in the file
-                String[] userDetails = lines.get(i).split(", "); // Split user data into separate fields
+//                String[] userDetails = lines.get(i).split(", "); // Split user data into separate fields
 
-                // Extract and preserve the existing password to ensure it is not overwritten
-                String storedPassword = userDetails[1].split(": ")[1]; // Extract password from user data
-
-                // Ensure `newInfo` does not contain `UserName` or `Password` to prevent redundancy
-                if (newInfo.startsWith("UserName") || newInfo.startsWith("Password")) {
+                // Ensure `newInfo` does not contain `UserName` to prevent redundancy
+                if (newInfo.startsWith("UserName")) {
                     newInfo = newInfo.substring(newInfo.indexOf(",") + 2); // Remove redundant fields
                 }
 
                 // Update user data based on the overWrite flag
                 if (overWrite) {
-                    // Replace the entire entry, keeping username and password unchanged
-                    lines.set(i, "UserName: " + username + ", Password: " + storedPassword + ", " + newInfo);
+                    // Replace the entire entry, keeping username unchanged
+                    lines.set(i, "UserName: " + username + ", " + newInfo);
                 } else {
                     // Append new data to the existing entry
                     lines.set(i, lines.get(i) + ", " + newInfo);
@@ -113,7 +104,7 @@ public class DataStorage {
 
         // If the user is not found, create a new entry with the given details
         if (!userFound) {
-            lines.add("UserName: " + username + ", Password: " + password + ", " + newInfo);
+            lines.add("UserName: " + username + ", " + newInfo);
         }
 
         // Write the updated list of user data back to the file, replacing the existing content
@@ -164,21 +155,19 @@ public class DataStorage {
         if(details.length > 4) {
             User user = new User(
                     details[0].split(": ")[1],  // Username
-                    details[1].split(": ")[1],  // Password
-                    details[2].split(": ")[1],  // Skill user.Level
-                    details[3].split(": ")[1]   // Goal Skill
+                    details[1].split(": ")[1],  // Skill Level
+                    details[2].split(": ")[1]   // Goal Skill
             );
-            user.setPosition(details[4].split(": ")[1]);
-            user.setWorkoutFrequency(details[5].split(": ")[1]);
-            user.setDuration(details[6].split(": ")[1]);
+            user.setPosition(details[3].split(": ")[1]);
+            user.setWorkoutFrequency(details[4].split(": ")[1]);
+            user.setDuration(details[5].split(": ")[1]);
             return user;
         } else {
             // Extract individual attributes and construct a new workout.GenerateReport.user.User object
             return new User(
                     details[0].split(": ")[1],  // Username
-                    details[1].split(": ")[1],  // Password
-                    details[2].split(": ")[1],  // Skill user.Level
-                    details[3].split(": ")[1]   // Goal Skill
+                    details[1].split(": ")[1],  // Skill user.Level
+                    details[2].split(": ")[1]   // Goal Skill
             );
 
         }
@@ -258,6 +247,4 @@ public class DataStorage {
                 ", WorkoutFrequency: " + workoutFrequency +
                 ", Duration: " + duration + " minutes";
     }
-
-
 }
