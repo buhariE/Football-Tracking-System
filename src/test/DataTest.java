@@ -309,6 +309,24 @@ public class DataTest {
         WorkOutPlan plan = new Testplan("Goalkeeping","Beginner","Advanced","30 minutes", "DAILY");
         assertEquals(PlayerPositions.GOALKEEPING,plan.getPosition());
     }
+    // tests for Frequency.java
+
+        @Test
+        // test to make sure total amount of frequencies match
+        void testGetFrequencyNames(){
+            String[] actualNames = Frequency.getFrequencyNames();
+            assertEquals(Frequency.values().length, actualNames.length);
+        }
+    @Test
+        // test to make sure getFrequencyNames() returns an arrau with all enum names defined in frequency
+    void testGetFrequencyNames2(){
+        String[] actualNames = Frequency.getFrequencyNames();
+        for (int i = 0; i < actualNames.length; i++) {
+            assertEquals(Frequency.values()[i].name(), actualNames[i]);
+        }
+
+    }
+
 
 
 
