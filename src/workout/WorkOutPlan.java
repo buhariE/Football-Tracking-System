@@ -161,9 +161,9 @@ public abstract class WorkOutPlan {
     }
 
     // Abstract methods to be implemented by subclasses
-    public abstract void logWorkout() throws Exception;
+    public abstract void logWorkout(String userFile) throws Exception;
 
-    public abstract void generateReport();
+    public abstract void generateReport(String userFile);
 
     /**
      * Resolves a string-based position into a valid PlayerPositions enum.

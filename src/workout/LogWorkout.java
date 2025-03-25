@@ -33,10 +33,10 @@ public class LogWorkout extends WorkOutPlan {
      * @throws Exception if there is a failure in reading/writing user data
      */
     @Override
-    public void logWorkout() throws Exception {
+    public void logWorkout(String userFile) throws Exception {
         Scanner sc = new Scanner(System.in);
 
-        DataStorage dataStorage = new DataStorage("data/users.txt");
+        DataStorage dataStorage = new DataStorage(userFile);
 
         // Retrieve user data as an object
         User user = dataStorage.getUserData(username);
@@ -71,7 +71,7 @@ public class LogWorkout extends WorkOutPlan {
 
                 // Check if user chooses to go back to menu
                 if (logProgressChoice.equals("-1")){
-                    menu.MenuFunctions.menuFunctionality(username, userPosition, sc);
+                    menu.MenuFunctions.menuFunctionality(username, userPosition, userFile, sc);
                 }
 
                 // Get the selected skill based on user input
@@ -110,7 +110,7 @@ public class LogWorkout extends WorkOutPlan {
                 String formattedDurationProgression = selectedSkill+ ": "+ String.format("%.2f",percentage) + "% "+localDate;
 
                 // Write the updated progress to the data file
-                DataStorage.modifyUserInfo(username, formattedDurationProgression, "data/users.txt", false);
+                DataStorage.modifyUserInfo(username, formattedDurationProgression, userFile, false);
 
                 System.out.println("--------------------------------------------------------------------");
                 System.out.println("LOGGED SUCCESSFULLY: "+String.format("%.2f",percentage)+"% "+selectedSkill+" | "+localDate+" | ");
@@ -128,5 +128,5 @@ public class LogWorkout extends WorkOutPlan {
 
     // leave this blank for now.
     @Override
-    public void generateReport() {}
+    public void generateReport(String userFile) {}
 }

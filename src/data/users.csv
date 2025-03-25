@@ -1,0 +1,4 @@
+UserName: username, StartingLevel: BEGINNER, GoalLevel: INTERMEDIATE, WorkoutPlan: ATTACKING, WorkoutFrequency: WEEKLY( 3 days ), Duration: 10 minutes, BALL_CONTROL: 100.00% 2025-03-25
+UserName: hellokitty, StartingLevel: BEGINNER, GoalLevel: INTERMEDIATE, WorkoutPlan: ATTACKING, WorkoutFrequency: BIWEEKLY( 7 days ), Duration: 10 minutes, SPEED: 84.00% 2025-03-25, AERIAL: 100.00% 2025-03-25, DRIBBLING: 88.00% 2025-03-25, STAMINA: 100.00% 2025-03-25, SPEED: 100.00% 2025-03-25, PASSING: 74.00% 2025-03-25
+UserName: hailstorm, StartingLevel: BEGINNER, GoalLevel: ADVANCED, WorkoutPlan: ATTACKING, WorkoutFrequency: MONTHLY( 10 days ), Duration: 10 minutes
+UserName: randominteger, StartingLevel: BEGINNER, GoalLevel: INTERMEDIATE, WorkoutPlan: ATTACKING, WorkoutFrequency: DAILY, Duration: 20 minutes

@@ -168,8 +168,8 @@ public class DisplayWorkoutPlan extends WorkOutPlan {
 
 
     @Override
-    public void logWorkout() {}
+    public void logWorkout(String userFile) {}
 
     @Override
-    public void generateReport() {}
+    public void generateReport(String userFile) {}
 }

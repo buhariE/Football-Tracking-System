@@ -1,2 +1,0 @@
-UserName: username, StartingLevel: BEGINNER, GoalLevel: INTERMEDIATE, WorkoutPlan: ATTACKING, WorkoutFrequency: WEEKLY( 3 days ), Duration: 10 minutes
-UserName: hellokitty, StartingLevel: BEGINNER, GoalLevel: INTERMEDIATE, WorkoutPlan: ATTACKING, WorkoutFrequency: BIWEEKLY( 7 days ), Duration: 10 minutes, SPEED: 84.00% 2025-03-25, AERIAL: 100.00% 2025-03-25, DRIBBLING: 88.00% 2025-03-25

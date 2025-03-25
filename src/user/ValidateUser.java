@@ -75,14 +75,14 @@ public  class ValidateUser {
     /**
      * Reads the specified file and checks if a given username already exists.
      *
-     * @param filename The name of the file containing user data.
+     * @param userFile The name of the file containing user data.
      * @param inputUsername The username to check for duplicates.
      * @return true if the username already exists, false otherwise.
      * @throws Exception If any exception occurs.
      */
-    public static boolean checkDuplicateUsername(String filename, String inputUsername) throws Exception {
+    public static boolean checkDuplicateUsername(String userFile, String inputUsername) throws Exception {
 
-        try (BufferedReader br = new BufferedReader(new FileReader(filename))) {
+        try (BufferedReader br = new BufferedReader(new FileReader(userFile))) {
 
             String line; // Stores each line
 
@@ -127,11 +127,11 @@ public  class ValidateUser {
      *
      * @param username       The username to store.
      * @param password       The raw password to be hashed and stored.
-     * @param filePath       The path to the credentials file.
+     * @param userFile       The path to the credentials file.
      */
-    public static void storeCredentials(String username, String password, String filePath){
+    public static void storeCredentials(String username, String password, String userFile){
 
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath, true))) {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(userFile, true))) {
             // Hash before storing to ensure secure storage
             writer.write(username + ": "+ hashPassword(password) + "\n");
         }
@@ -145,12 +145,12 @@ public  class ValidateUser {
      *
      * @param username The username to validate.
      * @param password The password provided by the user (in plain text).
-     * @param filePath The path to the file where credentials are stored.
+     * @param userFile The path to the file where credentials are stored.
      * @return true if the username and password match the stored credentials; false otherwise.
      */
-    public static boolean validateCredentials(String username, String password, String filePath) {
+    public static boolean validateCredentials(String username, String password, String userFile) {
         try {
-            BufferedReader br = new BufferedReader(new FileReader(filePath));
+            BufferedReader br = new BufferedReader(new FileReader(userFile));
             String line;
 
             // Hash the input password for secure comparison

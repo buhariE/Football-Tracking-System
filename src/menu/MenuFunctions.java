@@ -11,7 +11,7 @@ import java.util.Scanner;
  * This class acts as the control hub that connects user inputs to data storage and workout logic.
  */
 public class MenuFunctions  {
-    public static void loadUpSequence()throws Exception{
+    public static void loadUpSequence(String userFile, String credentialFile)throws Exception{
         // Scanner object for reading user input from the console
         Scanner sc = new Scanner(System.in);
 
@@ -39,14 +39,14 @@ public class MenuFunctions  {
         if (login.equalsIgnoreCase("L")){
 
             // Call handleLogin() that takes care of the login process
-            handleLogin(sc);
+            handleLogin(userFile, credentialFile, sc);
 
         }
 
         else if (login.equalsIgnoreCase("S")){
 
             // Call handleSignup() that takes care of the signup process
-            handleSignup(sc);
+            handleSignup(userFile, credentialFile, sc);
         }
     }
 
@@ -57,7 +57,7 @@ public class MenuFunctions  {
      * @param sc The Scanner object used for user input.
      * @throws Exception If an error occurs during file reading or user validation.
      */
-    public static void handleLogin(Scanner sc) throws Exception {
+    public static void handleLogin(String userFile, String credentialFile, Scanner sc) throws Exception {
 
         // Prompt the user for their username
         System.out.println();
@@ -66,12 +66,12 @@ public class MenuFunctions  {
 
         if (userName.equals("-1")){
 
-            loadUpSequence();
+            loadUpSequence(userFile, credentialFile);
 
         }
 
         // Ensure the username exists in the system
-        while (!(ValidateUser.checkDuplicateUsername("data/users.txt", userName))) {
+        while (!(ValidateUser.checkDuplicateUsername(userFile, userName))) {
             System.out.println("USERNAME DOES NOT EXIST");
             System.out.print("ENTER YOUR USERNAME (-1 TO GO BACK): ");
             userName = sc.nextLine().trim().toLowerCase();
@@ -82,7 +82,7 @@ public class MenuFunctions  {
         String password = sc.nextLine().trim();
 
         // Validate the password against stored credentials
-        while (!ValidateUser.validateCredentials(userName, password, "data/credentials.txt")) {
+        while (!ValidateUser.validateCredentials(userName, password, credentialFile)) {
             System.out.println("INCORRECT PASSWORD");
             System.out.print("PASSWORD: ");
             password = sc.nextLine().trim();
@@ -94,21 +94,21 @@ public class MenuFunctions  {
         System.out.println("--------------------------------------------------------------------");
 
         // Retrieve the user's position from the data file
-        String userPosition = DataStorage.getUserDirect("data/users.txt", userName, "WorkoutPlan");
+        String userPosition = DataStorage.getUserDirect(userFile, userName, "WorkoutPlan");
 
         // Direct the user to the main menu
-        menuFunctionality(userName, userPosition, sc);
+        menuFunctionality(userName, userPosition, userFile, sc);
 
     }
 
     /**
-     * Handles user signup by prompting for a username and password, validating the input, and storing the user data in `users.txt`.
+     * Handles user signup by prompting for a username and password, validating the input, and storing the user data in `users.csv`.
      * After registration, the user is directed to set up their skill levels.
      *
      * @param sc The Scanner object used for user input.
      * @throws Exception If an error occurs while storing user data.
      */
-    public static void handleSignup(Scanner sc) throws Exception{
+    public static void handleSignup(String userFile, String credentialFile, Scanner sc) throws Exception{
 
         // Display information about username requirements
         System.out.println("--------------------------------------------------------------------");
@@ -129,7 +129,7 @@ public class MenuFunctions  {
 
         if (userName.equals("-1")){
 
-            loadUpSequence();
+            loadUpSequence(userFile, credentialFile);
 
         }
 
@@ -158,7 +158,7 @@ public class MenuFunctions  {
         }
 
         // Check for duplicate username to make sure that each username is unique
-        while (ValidateUser.checkDuplicateUsername("data/users.txt", userName)) {
+        while (ValidateUser.checkDuplicateUsername(userFile, userName)) {
             System.out.println("--------------------------------------------------------------------");
             System.out.println("USERNAME ALREADY EXISTS.");
             System.out.print("CREATE A USERNAME (-1 TO GO BACK): "); // Prompt user for a new username if the username entered already exists
@@ -211,12 +211,12 @@ public class MenuFunctions  {
             password = sc.nextLine().trim();
         }
 
-        // Register the user by storing their username in `users.txt`
+        // Register the user by storing their username in `users.csv`
         // At this point, we do not yet have their skill levels, so we store `"N/A"` as placeholders
         // These will be updated later after the user selects their skill levels
 
         // Create a data.DataStorage object
-        DataStorage dataStorage = new DataStorage("data/users.txt");
+        DataStorage dataStorage = new DataStorage(userFile);
 
         // Create a user.User object
         User newUser = new User(userName, "N/A", "N/A");
@@ -224,7 +224,7 @@ public class MenuFunctions  {
         // Attempt to add the user
         boolean success = dataStorage.addUser(newUser);
 
-        user.ValidateUser.storeCredentials(userName, password, "data/credentials.txt");
+        user.ValidateUser.storeCredentials(userName, password, credentialFile);
 
         if (success) {
             System.out.println("                 ------------------------------");
@@ -236,8 +236,8 @@ public class MenuFunctions  {
             // Call `levelChecker()` to ensure the user picks a valid skill level.
             Level[] levels = levelChecker(sc);
 
-            // Once the user has set their skill levels, we collect their workout goals and store this data in `users.txt`.
-            captureWorkoutData(sc, userName, levels);
+            // Once the user has set their skill levels, we collect their workout goals and store this data in `users.csv`.
+            captureWorkoutData(sc, userName, userFile, levels);
         }
         else {
             // Display an appropriate message if the registration fails due to an error
@@ -257,7 +257,7 @@ public class MenuFunctions  {
      * @param levels   A string array containing the user's starting and goal skill levels.
      * @throws Exception Handles any unexpected input errors.
      */
-    public static void captureWorkoutData(Scanner sc,String username, Level[] levels) throws Exception {
+    public static void captureWorkoutData(Scanner sc,String username, String userFile, Level[] levels) throws Exception {
 
         // Start by asking the user to choose a position
         System.out.println("--------------------------------------------------------------------");
@@ -365,11 +365,11 @@ public class MenuFunctions  {
                 duration
         );
 
-        // Write the formatted user data to the `users.txt` file to save their workout plan
-        DataStorage.modifyUserInfo(username, newInfo, "data/users.txt",true);
+        // Write the formatted user data to the `users.csv` file to save their workout plan
+        DataStorage.modifyUserInfo(username, newInfo, userFile,true);
 
         // Redirect the user to the main menu where they can choose further actions
-        menuFunctionality(username,positions[position-1],sc);
+        menuFunctionality(username,positions[position-1],userFile, sc);
     }
 
     /**
@@ -497,14 +497,14 @@ public class MenuFunctions  {
      * Generates and displays the user's full workout plan based on saved preferences.
      *
      * @param username current user
-     * @param position user’s selected position
+     * @param userFile user data file
      * @param sc       Scanner object for input
      * @throws Exception if user data can't be retrieved or displayed
      */
-    public static void generateWorkoutPlan(String username,String position,Scanner sc) throws Exception {
+    public static void generateWorkoutPlan(String username,String userFile,Scanner sc) throws Exception {
 
         // Create an instance of data.DataStorage
-        DataStorage dataStorage = new DataStorage("data/users.txt");
+        DataStorage dataStorage = new DataStorage(userFile);
 
         // Call the method using the instance
         User user = dataStorage.getUserData(username);
@@ -522,7 +522,7 @@ public class MenuFunctions  {
         DisplayWorkoutPlan workoutPlan = new DisplayWorkoutPlan(userPosition.toUpperCase(),startLevel,goalLevel,duration,frequency);
         workoutPlan.displayWorkout();
         System.out.println("--------------------------------------------------------------");
-        returnToMenu(sc,username,userPosition);
+        returnToMenu(sc,username,userFile,userPosition);
     }
 
 
@@ -533,7 +533,7 @@ public class MenuFunctions  {
      * @param sc Scanner object for reading user inputs
      * @throws Exception Handles any exceptions that may occur during execution
      */
-    public static void menuFunctionality(String username,String position,Scanner sc) throws Exception {
+    public static void menuFunctionality(String username,String position, String userFile, Scanner sc) throws Exception {
 
         // Display the centered menu interface
         displayCenteredMenu();
@@ -555,13 +555,13 @@ public class MenuFunctions  {
 
         switch (menuOption){
             case "g":
-                generateWorkoutPlan(username,position,sc);
+                generateWorkoutPlan(username,userFile,sc);
                 return;
             case "l":
-                logWorkoutProgress(username, sc);
+                logWorkoutProgress(username, userFile, sc);
                 return;
             case "r":
-                generateUserReport(sc, username, position);
+                generateUserReport(sc, username, userFile);
                 return;
             case "-1":
                 System.out.println("                 --------------------------------------------");
@@ -578,10 +578,10 @@ public class MenuFunctions  {
      * @param sc       Scanner object for input
      * @throws Exception if workout log or return flow fails
      */
-    public static void logWorkoutProgress(String username, Scanner sc) throws Exception {
+    public static void logWorkoutProgress(String username, String userFile, Scanner sc) throws Exception {
 
         // Create an instance of DataStorage
-        DataStorage dataStorage = new DataStorage("data/users.txt");
+        DataStorage dataStorage = new DataStorage(userFile);
 
         // Retrieve user data as an object
         User user = dataStorage.getUserData(username);
@@ -594,8 +594,8 @@ public class MenuFunctions  {
                 user.getWorkoutFrequency()
         );
 
-        log.logWorkout();
-        returnToMenu(sc,username,user.getPosition());
+        log.logWorkout(userFile);
+        returnToMenu(sc,username,userFile,user.getPosition());
     }
 
     /**
@@ -603,11 +603,11 @@ public class MenuFunctions  {
      *
      * @param sc       Scanner object
      * @param username current user
-     * @param position user's position
+     * @param userFile user data file
      * @throws Exception if report generation fails
      */
-    public static void generateUserReport(Scanner sc, String username, String position) throws Exception {
-        DataStorage dataStorage = new DataStorage("data/users.txt");
+    public static void generateUserReport(Scanner sc, String username, String userFile) throws Exception {
+        DataStorage dataStorage = new DataStorage(userFile);
         User user = dataStorage.getUserData(username);
 
         GenerateReport report = new GenerateReport(user.getUsername(),
@@ -618,8 +618,8 @@ public class MenuFunctions  {
                 user.getWorkoutFrequency()
         );
 
-        report.generateReport();
-        returnToMenu(sc,username,user.getPosition());
+        report.generateReport(userFile);
+        returnToMenu(sc,username,userFile,user.getPosition());
     }
 
     /**
@@ -630,7 +630,7 @@ public class MenuFunctions  {
      * @param position user’s current position
      * @throws Exception if navigation back to menu fails
      */
-    public static void returnToMenu(Scanner sc, String username, String position) throws Exception {
+    public static void returnToMenu(Scanner sc, String username, String userFile, String position) throws Exception {
         String choice;
 
         do {
@@ -638,7 +638,7 @@ public class MenuFunctions  {
             choice = sc.nextLine();
         } while (!choice.equals("-1"));
 
-        menuFunctionality(username, position, sc);
+        menuFunctionality(username, position, userFile, sc);
     }
 
 }

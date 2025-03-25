@@ -28,7 +28,7 @@ public class GenerateReport extends WorkOutPlan {
 
     // Leave this blank for now
     @Override
-    public void logWorkout() {
+    public void logWorkout(String userFile) {
 
     }
 
@@ -36,10 +36,10 @@ public class GenerateReport extends WorkOutPlan {
      * Generates and displays a training report for the user.
      */
     @Override
-    public void generateReport() {
+    public void generateReport(String userFile) {
         try {
             // Retrieve all user data as key-value pairs
-            HashMap<String, String> userData = DataStorage.getUserDatahashMap("data/users.txt", username);
+            HashMap<String, String> userData = DataStorage.getUserDatahashMap(userFile, username);
 
             // Check if user is not found in storage
             if (userData == null) {
@@ -68,7 +68,7 @@ public class GenerateReport extends WorkOutPlan {
 
             // Loop through each skill and retrieve logged workout info
             for (String skill : skillAreas) {
-                String fetchedUserData = DataStorage.getUserDirect("data/users.txt", username, skill);
+                String fetchedUserData = DataStorage.getUserDirect(userFile, username, skill);
 
                 // Check if the skill has been logged and has data
                 if ( fetchedUserData != null && !fetchedUserData.equals("N/A")) {

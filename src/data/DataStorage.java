@@ -13,7 +13,7 @@ import java.util.*;
 public class DataStorage {
 
     /** The file path where user data is stored. */
-    private String filePath;
+    private String userFile;
 
     private static final HashMap<String, String> formatedUserData = new HashMap<>();
     public static HashMap<String, HashMap<String, String>> userInformation = new HashMap<>();
@@ -21,10 +21,10 @@ public class DataStorage {
     /**
      * Constructs a data.DataStorage instance with a specified file path.
      *
-     * @param filePath The path to the file where user data will be stored.
+     * @param userFile The path to the file where user data will be stored.
      */
-    public DataStorage(String filePath) {
-        this.filePath = filePath;
+    public DataStorage(String userFile) {
+        this.userFile = userFile;
     }
 
     /**
@@ -36,7 +36,7 @@ public class DataStorage {
      */
     public boolean addUser(User user) throws Exception {
         // Check if the username is already taken
-        if (ValidateUser.checkDuplicateUsername(filePath, user.getUsername())) {
+        if (ValidateUser.checkDuplicateUsername(userFile, user.getUsername())) {
             return false; // Username already exists
         }
 
@@ -53,7 +53,7 @@ public class DataStorage {
     private void storeDataToFile(User user){
 
         // Write in the specified file
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath, true))) {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(userFile, true))) {
             writer.write(user.toFileFormat() + "\n"); // Write user data in file format
         }
         catch (Exception e) {
@@ -68,13 +68,13 @@ public class DataStorage {
      *
      * @param username  The username to locate in the file.
      * @param newInfo   The new formatted user data (should NOT contain `UserName`)
-     * @param filePath  The relative path to the file where user data is stored.
+     * @param userFile  The relative path to the file where user data is stored.
      * @param overWrite A boolean flag to determine whether to overwrite (`true`) or append (`false`) the user's data.
      * @throws Exception If an error occurs while reading or writing the file.
      */
-    public static void modifyUserInfo(String username, String newInfo, String filePath, boolean overWrite) throws Exception {
+    public static void modifyUserInfo(String username, String newInfo, String userFile, boolean overWrite) throws Exception {
         // Read all lines from the file into a list
-        List<String> lines = Files.readAllLines(Paths.get(filePath));
+        List<String> lines = Files.readAllLines(Paths.get(userFile));
         boolean userFound = false;
 
         // Iterate over file lines to locate the user entry
@@ -108,7 +108,7 @@ public class DataStorage {
         }
 
         // Write the updated list of user data back to the file, replacing the existing content
-        Files.write(Paths.get(filePath), lines, StandardOpenOption.TRUNCATE_EXISTING);
+        Files.write(Paths.get(userFile), lines, StandardOpenOption.TRUNCATE_EXISTING);
     }
 
     // overload modifyUserInfo method
@@ -127,7 +127,7 @@ public class DataStorage {
      * @throws Exception If an error occurs while reading the file.
      */
     public User getUserData(String username) throws Exception {
-        try (BufferedReader br = new BufferedReader(new FileReader(filePath))) {
+        try (BufferedReader br = new BufferedReader(new FileReader(userFile))) {
             String line;
 
             // Read each line of the file until a match is found
@@ -175,14 +175,14 @@ public class DataStorage {
     /**
      * Retrieves all user data fields for a specific user from the given file and stores them in a key-value map.
      *
-     * @param filePath the path to the file containing user data
+     * @param userFile the path to the file containing user data
      * @param username the username to search for (case-insensitive)
      * @return a HashMap where keys are field names and values are their corresponding data
      */
-    public static HashMap<String, String> getUserDatahashMap(String filePath, String username) {
+    public static HashMap<String, String> getUserDatahashMap(String userFile, String username) {
         HashMap<String, String> userDataMap = new HashMap<>();
 
-        try (BufferedReader br = new BufferedReader(new FileReader(filePath))) {
+        try (BufferedReader br = new BufferedReader(new FileReader(userFile))) {
             String line;
             while ((line = br.readLine()) != null) {
                 if (line.startsWith("UserName: " + username.toLowerCase() + ",")) {
@@ -208,13 +208,13 @@ public class DataStorage {
     /**
      * Retrieves a specific value from a user's data by key.
      *
-     * @param filePath the path to the file containing user data
+     * @param userFile the path to the file containing user data
      * @param username the username whose data is being retrieved
      * @param userKey  the specific field to retrieve
      * @return the value associated with the provided key, or "N/A" if the key is missing
      */
-    public static String getUserDirect(String filePath, String username, String userKey) {
-        HashMap<String, String> userData = getUserDatahashMap(filePath, username);
+    public static String getUserDirect(String userFile, String username, String userKey) {
+        HashMap<String, String> userData = getUserDatahashMap(userFile, username);
         if (userData != null) {
             return userData.getOrDefault(userKey, "N/A");
         }
