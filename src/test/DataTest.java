@@ -13,6 +13,7 @@ import java.nio.file.*;
 import java.nio.file.Paths;
 import java.util.*;
 import org.junit.jupiter.api.Test;
+import workout.WorkOutPlan;
 import workout.Workout;
 
 public class DataTest {
@@ -226,10 +227,43 @@ public class DataTest {
        assertEquals(expected, actual);// assert
       }
       // test for WorkOutPlan.java
-    @Test
-    void testGetCoreEffect(){
+
+    /**
+     * concrete subclass of the abstract WorkOutPlan class
+     * used for testing only. implements all necessary abstract methods with empth bodies since they
+     * aren't needed for getCoreEffect() tests
+     */
+    class Testplan extends WorkOutPlan{
+           public Testplan(String position, String skilllevel, String goallevel, String duration, String frequency) {
+               super(position,skilllevel,goallevel,duration,frequency);
+           }
+
+        @Override
+        public void logWorkout() {};// implementation for abstract method
+        @Override
+        public void generateReport() {}// implementation for abstract method
 
     }
+
+    @Test
+    // test to make sure CoreEffect for attacking returns Finesse
+    void testGetCoreEffect_Attacking() {
+        WorkOutPlan plan = new Testplan("Attacking","Beginner","Advanced","30 minutes", "DAILY");
+        assertEquals("Finesse", plan.getCoreEffect());
+    }
+    @Test
+    // test to make sure core  effect for Defending returns Strength
+    void testGetCoreEffect_Defending() {
+        WorkOutPlan plan = new Testplan("Defending","Beginner","Advanced","30 minutes", "DAILY");
+        assertEquals("Strength", plan.getCoreEffect());
+    }
+    @Test
+    // test to make sure core effect for defending returns Dexterity
+    void testGetCoreEffect_Goalkeeping() {
+        WorkOutPlan plan = new Testplan("Goalkeeping","Beginner","Advanced","30 minutes", "DAILY");
+        assertEquals("Dexterity", plan.getCoreEffect());
+    }
+
 
 
 
