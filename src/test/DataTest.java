@@ -263,6 +263,20 @@ public class DataTest {
         WorkOutPlan plan = new Testplan("Goalkeeping","Beginner","Advanced","30 minutes", "DAILY");
         assertEquals("Dexterity", plan.getCoreEffect());
     }
+    @Test
+    // get duration parses string to int so test to make sure it is doing so correctly
+    void testGetDuration(){
+        WorkOutPlan plan = new Testplan("Goalkeeping","Beginner","Advanced","30 minutes", "DAILY");
+         assertEquals(30, plan.getDuration());
+
+    }
+    @Test
+    // test to make sure fundamental logic of getDuratipn works
+    void testGetDurationWithSpace(){
+        WorkOutPlan plan = new Testplan("Goalkeeping","Beginner","Advanced","3 0 minutes", "DAILY");
+        assertEquals(3, plan.getDuration());
+
+    }
 
 
 
