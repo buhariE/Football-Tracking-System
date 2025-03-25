@@ -356,6 +356,15 @@ public class DataTest {
                 "BALL_CONTROL", "REFLEX", "PASSING"};
         assertArrayEquals(expected, actual);
     }
+    @Test
+    // test to ensure positionNames returns all valid position enums
+    void testPositionNames() {
+        String[] actual = PlayerPositions.positionNames();
+        String[] expected = {"ATTACKING", "DEFENDING", "GOALKEEPING"};
+        assertArrayEquals(expected, actual);
+    }
+
+
 
 
 
