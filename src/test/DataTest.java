@@ -277,6 +277,18 @@ public class DataTest {
         assertEquals(3, plan.getDuration());
 
     }
+    @Test
+    // test frequency enum String
+    void testGetFrequency(){
+        WorkOutPlan plan = new Testplan("Goalkeeping","Beginner","Advanced","30 minutes", "DAILY");
+       assertEquals(Frequency.DAILY, plan.getFrequency());
+    }
+    @Test
+    // test for Weekly defaults to 7 days
+    void testGetFrequencydefault(){
+        WorkOutPlan plan = new Testplan("Goalkeeping","Beginner","Advanced","30 minutes", "WEEKLY");
+         assertEquals(7, plan.getFrequency().getDays());
+    }
 
 
 
