@@ -2,34 +2,48 @@ package workout;
 
 import data.*;
 
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 
+/**
+ * DisplayWorkoutPlan is a subclass of WorkOutPlan responsible for generating and displaying a workout routine.
+ */
 public class DisplayWorkoutPlan extends WorkOutPlan {
 
+    /**
+     * Constructor that initializes a workout display plan using all required attributes.
+     *
+     * @param position    the position of the player
+     * @param skillLevel  the user's current skill level
+     * @param goalLevel   the user's goal skill level
+     * @param duration    duration for each exercise in minutes
+     * @param frequency   workout frequency
+     */
     public DisplayWorkoutPlan(String position, String skillLevel, String goalLevel, String duration, String frequency) {
         super(position, skillLevel, goalLevel, duration, frequency);
     }
 
 
     /**
-     * Displays workout plans for player position
+     * Displays the full workout plan based on player's position, duration, and frequency.
      */
     public void displayWorkout() {
         int duration = getDuration();
         Frequency frequency = getFrequency();
+
+        // Print header with position, duration, and frequency info
         printHeader(frequency.getDays(), frequency.name(), duration);
-        printWeek(frequency);
+
+        // Display appropriate exercises depending on skill level
         displayWorkoutRatio(getSkillLevel(),duration,frequency);
     }
 
     /**
-     * @param skillLevel skill level of player
-     * @param duration duration of exercises
-     * @param frequency frequency of workouts
+     * Selects the correct routine structure based on skill level.
+     *
+     * @param skillLevel the player's skill level
+     * @param duration   the duration of each workout exercise
+     * @param frequency  the frequency of workouts
      */
     private void displayWorkoutRatio(String skillLevel,int duration, Frequency frequency) {
-        //do something
         switch (skillLevel) {
             case "BEGINNER":
                 beginnerWorkout(duration,frequency);
@@ -43,21 +57,22 @@ public class DisplayWorkoutPlan extends WorkOutPlan {
             default:
                 break;
         }
-
     }
 
     /**
-     * @param duration duration of exercises
-     * @param frequency frequency of workouts
+     * Generates a beginner-level workout routine, factoring in workout frequency and skill effects.
+     *
+     * @param duration   the workout duration per skill
+     * @param frequency  the frequency of workouts
      */
     private void beginnerWorkout(int duration, Frequency frequency) {
-        // loop through player skills
+
         for (Skills skill: getPlayerSkills()) {
             Workout newWorkout = new Workout(duration,skill,frequency);
             String coreEffect = getCoreEffect();
-            // if workout frequency for player is at least 3 days
-            if(frequency.getDays() >= 3) { // medium to hard exercise routine
-                // add more workout sets for core effect areas
+
+            // Beginner plan logic based on how often they train
+            if(frequency.getDays() >= 3) {
                 if(coreEffect.equals(skill.getEffects())) {
                     newWorkout.printWorkoutExercises((int)(0.4*5));
                 } else {
@@ -71,18 +86,20 @@ public class DisplayWorkoutPlan extends WorkOutPlan {
     }
 
     /**
-     * @param duration duration of exercises
-     * @param frequency frequency of workouts
+     * Generates an intermediate-level workout routine, maintaining balance across skills.
+     *
+     * @param duration   the workout duration per skill
+     * @param frequency  the frequency of workouts
      */
     private void intermediateWorkout(int duration, Frequency frequency) {
         // loop through player skills
         for (Skills skill: getPlayerSkills()) {
             Workout newWorkout = new Workout(duration,skill,frequency);
             String coreEffect = getCoreEffect();
-            // if workout frequency for player is at least 3 days
-            if(frequency.getDays() >= 3) { // medium to hard exercise routine
+
+            if(frequency.getDays() >= 3) {
+                // Balanced sets regardless of whether it’s a core effect
                 if(coreEffect.equals(skill.getEffects())) {
-                    // balance workout sets for all effect areas
                     newWorkout.printWorkoutExercises((int)(0.4*5));
                 } else {
                     newWorkout.printWorkoutExercises((int)(0.4*5));
@@ -94,16 +111,19 @@ public class DisplayWorkoutPlan extends WorkOutPlan {
     }
 
     /**
-     * @param duration duration of exercises
-     * @param frequency frequency of workouts
+     * Generates an advanced-level workout routine, focusing heavily on core effect areas.
+     *
+     * @param duration   the workout duration per skill
+     * @param frequency  the frequency of workouts
      */
     private void advancedWorkout(int duration, Frequency frequency) {
         // loop through player skills
         for (Skills skill: getPlayerSkills()) {
             Workout newWorkout = new Workout(duration,skill,frequency);
             String coreEffect = getCoreEffect();
-            // if workout frequency for player is at least 3 days
-            if(frequency.getDays() >= 3) { // medium to hard exercise routine
+
+            if(frequency.getDays() >= 3) {
+                // Advanced users get more intense training, especially for core effect areas
                 if(coreEffect.equals(skill.getEffects())) {
                     // add more workout sets for core effect areas
                     newWorkout.printWorkoutExercises((int)(0.6*5));
@@ -117,40 +137,39 @@ public class DisplayWorkoutPlan extends WorkOutPlan {
     }
 
     /**
-     * @param days int custom days in frequency
-     * @param freqName frequency Name
-     * @param duration duration of exercises
+     * Displays a styled header section for the workout output including frequency and duration.
+     *
+     * @param days     number of days between workouts
+     * @param freqName name of the frequency
+     * @param duration duration of each exercise
      */
-    private void printHeader(int days,String freqName,int duration) {
-        String title = String.format("""
-                --------------------------------------------------
-                ::::::::::::|Position : %s|::::::::::::::::
-                --------------------------------------------------
-                Frequency: Every %d day(s) %s,\s
-                Duration: %d mins per exercise\s
+    private void printHeader(int days, String freqName, int duration) {
+        String frequencyLine;
 
-               """,getPosition(),days,freqName,duration);
+        // Check if the frequency is DAILY
+        if (freqName.equalsIgnoreCase("DAILY")) {
+            frequencyLine = "FREQUENCY: DAILY";
+        } else {
+            frequencyLine = String.format("FREQUENCY: EVERY %d DAY(S) %s", days, freqName);
+        }
+
+        // Final title block with conditional frequency line
+        String title = String.format("""
+            --------------------------------------------------------------
+                             POSITION : %s
+            --------------------------------------------------------------
+
+            %s
+            DURATION: %d MINUTES PER EXERCISE
+            """, getPosition(), frequencyLine, duration);
+
         System.out.println(title);
     }
 
-    /**
-     * @param frequency enum type frequency
-     */
-    public void printWeek(Frequency frequency) {
-        LocalDate today = LocalDate.now();
-        String formattedDate = today.format(DateTimeFormatter.ofPattern("dd/MM/yyyy"));
-        if(frequency.name().equals("DAILY")) {
-            System.out.println(formattedDate);
-        } else {
-            LocalDate nextWeek = today.plusDays(7);
-            String formattedDate2 = nextWeek.format(DateTimeFormatter.ofPattern("dd/MM/yyyy"));
-            System.out.println("Week 1: "+formattedDate+" - "+formattedDate2 );
-        }
-    }
 
     @Override
-    public void logWorkout() {}
+    public void logWorkout(String userFile) {}
 
     @Override
-    public void generateReport() {}
+    public void generateReport(String userFile) {}
 }

@@ -1,5 +1,10 @@
 package data;
 
+/**
+ * The Skills enum represents a collection of player skill types.
+ * This enum is used to define skill areas relevant to player positions and training progress.
+ */
+
 public enum Skills {
     // Enum class for Skill type and corresponding exercises
     STAMINA(new String[]{"Interval Running", "Shuttle Runs", "Endurance Drills", "Sprints with Ball", "Agility Ladder"},"Strength"),
@@ -19,10 +24,11 @@ public enum Skills {
     DISTRIBUTION(new String[]{"Throwing Accuracy", "Goal Kicks", "Punt Practice", "Quick Passes", "Rolling Distribution"},"Tactics"),
     REFLEX(new String[]{"Reaction Ball Drills", "Rapid Shot Stops", "Reflex Training Lights", "Fast Hand-Eye Coordination", "Close-Range Saves"},"Dexterity");
 
-    // constructor takes an Array of String(exercise)
+    // Constructor that takes an Array of String(exercise)
     final String[] exercises;
     final double rating;
     final String effects;
+
     Skills(String[] workOutSets,String effects) {
         this.exercises = workOutSets;
         this.rating = 0.142857142;
@@ -36,19 +42,25 @@ public enum Skills {
      *
      * @return String Skill name
      */
-    public String getSkillName(){return this.name();}
+    public String getSkillName(){
+        return this.name();
+    }
 
     /**
      * Gets exercises for the Skill
      *
      * @return Array of exercises
      */
-    public String[] getExercises(){return this.exercises;}
+    public String[] getExercises(){
+        return this.exercises;
+    }
 
     /**
      * @return rating of exercise used to calculate cumulative progress
      */
-    public double getRating(){return this.rating;}
+    public double getRating(){
+        return this.rating;
+    }
 
     /**
      * The effect indicates areas that are core for skill developments in players
@@ -57,5 +69,7 @@ public enum Skills {
      * Dexterity: Goalkeeping
      * @return String effects for each skill and exercises
      */
-    public String getEffects(){return this.effects;}
+    public String getEffects(){
+        return this.effects;
+    }
 }
