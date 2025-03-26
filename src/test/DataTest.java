@@ -269,19 +269,24 @@ public class DataTest {
 
 
 
+    //  =========================
+    //   tests for Frequency.java
+    //  =========================
 
-
-
-    // tests for Frequency.java
-
-        @Test
-        // test to make sure total amount of frequencies match
+    /**
+     * test to ensure total amount of frequencies match
+     */
+    @Test
         void testGetFrequencyNames(){
             String[] actualNames = Frequency.getFrequencyNames();
             assertEquals(Frequency.values().length, actualNames.length);
         }
+
+
+    /**
+     * test to ensure getFrequencyNames() returns an arrau with all enum names defined in frequency
+      */
     @Test
-        // test to make sure getFrequencyNames() returns an arrau with all enum names defined in frequency
     void testGetFrequencyNames2(){
         String[] actualNames = Frequency.getFrequencyNames();
         for (int i = 0; i < actualNames.length; i++) {
@@ -289,10 +294,16 @@ public class DataTest {
         }
 
     }
-    // tests for PlayerPositions>java
 
+    // ===============================
+    //  tests for PlayerPositions>java
+    // ===============================
+
+
+    /**
+     * test to ensure skillNames() returns correct skill names for ATTACKING
+     */
     @Test
-    // test to ensure skillNames() returns correct skill names for ATTACKING
     void testSkillNames_Attacking() {
         String[] actual = PlayerPositions.skillNames("ATTACKING");
         String[] expected = {
@@ -300,8 +311,11 @@ public class DataTest {
                 "BALL_CONTROL", "DRIBBLING", "PASSING"};
         assertArrayEquals(expected, actual);
     }
+
+    /**
+     * test to ensure skillNames() returns correct skill names for ATTACKING
+     */
     @Test
-    // // test to ensure skillNames() returns correct skill names for DEFENDING
     void testSkillNames_Defending() {
         String[] actual = PlayerPositions.skillNames("DEFENDING");
         String[] expected = {
@@ -309,8 +323,11 @@ public class DataTest {
                 "BALL_CONTROL", "TACKLING", "PASSING"};
        assertArrayEquals(expected, actual);
     }
+
+    /**
+     * test to ensure skillNames() returns correct skill names for GOALKEEPING
+     */
     @Test
-        // test to ensure skillNames() returns correct skill names for GOALKEEPING
     void testSkillNames_Goalkeeping() {
         String[] actual = PlayerPositions.skillNames("GOALKEEPING");
 
@@ -319,8 +336,11 @@ public class DataTest {
                 "BALL_CONTROL", "REFLEX", "PASSING"};
         assertArrayEquals(expected, actual);
     }
+
+    /**
+     * test to ensure positionNames returns all valid position enums
+     */
     @Test
-    // test to ensure positionNames returns all valid position enums
     void testPositionNames() {
         String[] actual = PlayerPositions.positionNames();
         String[] expected = {"ATTACKING", "DEFENDING", "GOALKEEPING"};
