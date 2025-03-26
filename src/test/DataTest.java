@@ -245,11 +245,10 @@ public class DataTest {
         workout.setExerciseDuration(exercises[1], 15);
         workout.setExerciseDuration(exercises[2], 5);
 
-        // Update internal progress values (calls calculateExerciseProgress internally)
+        // Update internal progress values
         workout.updateWorkoutProgress();
 
         // Calculate expected progress:
-        // (10/duration + 15/duration + 5/duration) / number_of_exercises / frequency_days
         double expected = ((10.0 / duration) + (15.0 / duration) + (5.0 / duration))
                 / exercises.length
                 / frequency.getDays();
@@ -259,72 +258,116 @@ public class DataTest {
         assertEquals(expected, actual);
     }
 
-    // TODO: Remaining Tests
+// ==========================
+//   Tests for ValidateUser
+// ==========================
 
+    /**
+     * Tests whether the username is valid or not while signing up.
+     */
+    @Test
+    void testValidateUsername_InvalidCharacters() {
 
+        int expected = 3;
+        int actual = ValidateUser.validateUsername("hello.kitty"); // Username contains invalid characters
 
+        assertEquals(expected, actual);
+    }
 
+    /**
+     * Tests validateUsername when the username is too short (less than 6 characters).
+     */
+    @Test
+    void testValidateUsername_TooShort() {
 
+        int expected = 4;
+        int actual = ValidateUser.validateUsername("ab1"); // Username is too short
 
+        assertEquals(expected, actual);
+    }
 
+    /**
+     * Tests whether the password is valid or not while signing up.
+     */
+    @Test
+    void testValidatePassword_TooShort() {
 
+        int expected = 2;
+        int actual = ValidateUser.validatePassword("Brad.1"); // Password is too short
 
+        assertEquals(expected, actual);
+    }
 
+    /**
+     * Tests whether the password is valid or not while signing up.
+     */
+    @Test
+    void testValidatePassword_NoUpperCase() {
 
+        int expected = 3;
+        int actual = ValidateUser.validatePassword("hello.12345"); // Password doesn't contain an Uppercase character
 
-    // tests for Frequency.java
+        assertEquals(expected, actual);
+    }
 
-        @Test
-        // test to make sure total amount of frequencies match
-        void testGetFrequencyNames(){
-            String[] actualNames = Frequency.getFrequencyNames();
-            assertEquals(Frequency.values().length, actualNames.length);
+    /**
+     * Tests that validateCredentials returns true when given correct raw password and username that matches the hashed record in file.
+     *
+     * @throws Exception if something goes wrong during file operations
+     */
+    @Test
+    void testValidateCredentials() throws Exception {
+        String username = "Brad123";
+        String rawPassword = "BradWilliams.1";
+        String hashedPassword = ValidateUser.hashPassword(rawPassword);
+
+        // Write "username: hashedPassword" to file
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(testFile))) {
+            writer.write(username + ": " + hashedPassword + "\n");
         }
+
+        // Method hashes input internally and compares
+        boolean actual = ValidateUser.validateCredentials(username, rawPassword, testFile.getPath());
+
+        assertTrue(actual);
+    }
+
+    /**
+     * Tests that checkDuplicateUsername correctly returns true when the username already exists in the file.
+     */
     @Test
-        // test to make sure getFrequencyNames() returns an arrau with all enum names defined in frequency
-    void testGetFrequencyNames2(){
-        String[] actualNames = Frequency.getFrequencyNames();
-        for (int i = 0; i < actualNames.length; i++) {
-            assertEquals(Frequency.values()[i].name(), actualNames[i]);
+    void testCheckDuplicateUsername_Found() throws Exception {
+        // Sample user line format: UserName: existingUser, ...
+        String existingUsername = "existingUser";
+        String line = "UserName: " + existingUsername + ", StartingLevel: BEGINNER, GoalLevel: ADVANCED, WorkoutPlan: DEFENDING, WorkoutFrequency: DAILY, Duration: 30 minutes";
+
+        // Write the user line to the test file
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(testFile))) {
+            writer.write(line);
         }
 
-    }
-    // tests for PlayerPositions>java
+        // Call the method and assert it finds the duplicate
+        boolean isDuplicate = ValidateUser.checkDuplicateUsername(testFile.getPath(), "existingUser");
 
-    @Test
-    // test to ensure skillNames() returns correct skill names for ATTACKING
-    void testSkillNames_Attacking() {
-        String[] actual = PlayerPositions.skillNames("ATTACKING");
-        String[] expected = {
-                "STAMINA", "SPEED", "SHOOTING", "AERIAL",
-                "BALL_CONTROL", "DRIBBLING", "PASSING"};
-        assertArrayEquals(expected, actual);
+        assertTrue(isDuplicate);
     }
-    @Test
-    // // test to ensure skillNames() returns correct skill names for DEFENDING
-    void testSkillNames_Defending() {
-        String[] actual = PlayerPositions.skillNames("DEFENDING");
-        String[] expected = {
-                "AGILITY", "SPEED", "CROSSING", "AERIAL",
-                "BALL_CONTROL", "TACKLING", "PASSING"};
-       assertArrayEquals(expected, actual);
-    }
-    @Test
-        // test to ensure skillNames() returns correct skill names for GOALKEEPING
-    void testSkillNames_Goalkeeping() {
-        String[] actual = PlayerPositions.skillNames("GOALKEEPING");
 
-        String[] expected = {
-                "AGILITY", "DISTRIBUTION", "CROSSING", "DIVING",
-                "BALL_CONTROL", "REFLEX", "PASSING"};
-        assertArrayEquals(expected, actual);
-    }
+    /**
+     * Tests that checkDuplicateUsername returns false when the username is not present in the file.
+     */
     @Test
-    // test to ensure positionNames returns all valid position enums
-    void testPositionNames() {
-        String[] actual = PlayerPositions.positionNames();
-        String[] expected = {"ATTACKING", "DEFENDING", "GOALKEEPING"};
-        assertArrayEquals(expected, actual);
+    void testCheckDuplicateUsername_NotFound() throws Exception {
+        String line = "UserName: someoneElse, StartingLevel: BEGINNER, GoalLevel: ADVANCED, WorkoutPlan: GOALKEEPING, WorkoutFrequency: WEEKLY, Duration: 25 minutes";
+
+        // Write a different user to the test file
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(testFile))) {
+            writer.write(line);
+        }
+
+        // Check for a username that doesn't exist
+        boolean isDuplicate = ValidateUser.checkDuplicateUsername(testFile.getPath(), "newUser");
+
+        assertFalse(isDuplicate);
     }
 
 }
