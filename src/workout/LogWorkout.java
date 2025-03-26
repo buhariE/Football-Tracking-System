@@ -3,6 +3,8 @@ import data.*;
 import menu.*;
 import user.*;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.Objects;
 import java.util.Scanner;
 
 /**
@@ -76,55 +78,92 @@ public class LogWorkout extends WorkOutPlan {
 
                 // Get the selected skill based on user input
                 String selectedSkill = skills[Integer.parseInt(logProgressChoice) - 1];
-                String[] exercises = Skills.valueOf(selectedSkill).getExercises();
+                // check if user logged this skill already
+                boolean skillAlreadyLogged = DataStorage.userDataExists(userFile, username, selectedSkill);
+                String warning = String.format("""
+                        
+                        [!] Averaging %s log for today (1)Yes,(2)No? :\s
+                        """,selectedSkill);
+                LocalDate today = LocalDate.now();
+                double prevProgress = 0;
+                if (skillAlreadyLogged){
+                    String dateLogged = Objects.requireNonNull(DataStorage.getUserDirect(userFile, username, selectedSkill)).split(" ")[1];
+                    prevProgress = Double.parseDouble(Objects.requireNonNull(DataStorage.getUserDirect(userFile, username, selectedSkill)).split(" ")[0].replaceAll("[^0-9]", ""));
+                    LocalDate lastLoggedDate = LocalDate.parse(dateLogged);
+                    if(today.isEqual(lastLoggedDate)){
+                        int answer = MenuFunctions.getValidIntegerInRange(sc,warning,1,2,true);
+                        if (answer != 1){
+                            logWorkout(userFile);
+                            break;
+                        }
 
-                LocalDate localDate = LocalDate.now();
-
-                System.out.println("--------------------------------------------------------------------");
-                System.out.println("LOG WORKOUT PROGRESS >> " + userPosition + " >> " + selectedSkill);
-                System.out.println("--------------------------------------------------------------------");
-
-                MenuFunctions.displayList(exercises);  // Show exercises under the selected skill
-
-                int durationProgression;
-                double percentage = 0;
-
-                // Loop through each exercise and log duration
-                for(String exercise : exercises){
-                    System.out.println();
-                    durationProgression = MenuFunctions.getValidIntegerInRange(sc,
-                            "LOG PROGRESS FOR "+ exercise.toUpperCase()+" ",
-                            0,duration
-                    );
-
-                    System.out.println("[*] LOGGED "+durationProgression+"/"+duration+" MINUTES FOR "+exercise.toUpperCase());
-
-                    // Convert to percentage for the specific exercise
-                    percentage += ((double) durationProgression /duration) * 100;
+                    }
                 }
-
-                // Calculate average percentage across all exercises in the skill
-                percentage = percentage / exercises.length;
-
-                // Format and store the skill log with its completion percentage and date
-                String formattedDurationProgression = selectedSkill+ ": "+ String.format("%.2f",percentage) + "% "+localDate;
-
-                // Write the updated progress to the data file
-                DataStorage.modifyUserInfo(username, formattedDurationProgression, userFile, false);
-
-                System.out.println("--------------------------------------------------------------------");
-                System.out.println("LOGGED SUCCESSFULLY: "+String.format("%.2f",percentage)+"% "+selectedSkill+" | "+localDate+" | ");
-                System.out.println("--------------------------------------------------------------------");
-
+                logProcess(userFile,username,selectedSkill,duration,userPosition,today.toString(),sc,prevProgress);
                 break; // Exit loop after logging one skill
 
             } catch (Exception e) {
                 // Handle any unexpected input or logic error
                 System.out.println("[!] SOMETHING WENT WRONG.");
+                System.out.println(e.getMessage());
                 sc.nextLine();
             }
         }
     }
+
+    private void logProcess(String userFile, String username, String selectedSkill,int duration,String userPosition,String today,Scanner sc,double prevProgress) throws Exception {
+        Workout workout = new Workout(duration,Skills.valueOf(selectedSkill),getFrequency());
+        String[] exercises = Skills.valueOf(selectedSkill).getExercises();
+
+
+        System.out.println("--------------------------------------------------------------------");
+        System.out.println("LOG WORKOUT PROGRESS >> " + userPosition + " >> " + selectedSkill);
+        System.out.println("--------------------------------------------------------------------");
+
+        MenuFunctions.displayList(exercises);  // Show exercises under the selected skill
+
+        int durationProgression;
+        double percentage = 0;
+        int cumulativePercentage = 0;
+
+        // Loop through each exercise and log duration
+        for(String exercise : exercises){
+            System.out.println();
+            durationProgression = MenuFunctions.getValidIntegerInRange(sc,
+                    "LOG PROGRESS FOR "+ exercise.toUpperCase()+" ",
+                    0,duration
+            );
+
+            System.out.println("[*] LOGGED "+durationProgression+"/"+duration+" MINUTES FOR "+exercise.toUpperCase());
+
+            // Convert to percentage for the specific exercise
+            workout.setExerciseDuration(exercise, durationProgression);
+            percentage += (workout.calculateExerciseDuration(exercise))/exercises.length;
+            // Calculate average percentage across all exercises in the skill
+//            if(prevProgress!=0){
+//                cumulativePercentage = (int)(percentage+prevProgress)/2;
+//                workout.setExerciseDuration(exercise, ((cumulativePercentage/100)*10));
+//                percentage = workout.calculateExerciseDuration(exercise);
+//            }
+            workout.updateWorkoutProgress();
+        }
+
+
+
+        // Format and store the skill log with its completion percentage and date
+        String formattedDurationProgression = workout.toString()+" "+today;
+
+        // Write the updated progress to the data file
+        //DataStorage.modifyUserInfo(username, formattedDurationProgression, userFile, false);
+
+        DataStorage.updateUserInfo(username,formattedDurationProgression,userFile,selectedSkill);
+
+        System.out.println("--------------------------------------------------------------------");
+        System.out.println("LOGGED SUCCESSFULLY: "+String.format("%.2f",percentage)+"% "+selectedSkill+" | "+today+" | ");
+        System.out.println("--------------------------------------------------------------------");
+    }
+
+
 
     // leave this blank for now.
     @Override

@@ -3,6 +3,7 @@ package menu;
 import data.*;
 import workout.*;
 import user.*;
+
 import java.util.Arrays;
 import java.util.Scanner;
 
@@ -12,6 +13,8 @@ import java.util.Scanner;
  */
 public class MenuFunctions  {
     public static void loadUpSequence(String userFile, String credentialFile)throws Exception{
+        // sort user file on start up
+        DataStorage.sortUserData(userFile);
         // Scanner object for reading user input from the console
         Scanner sc = new Scanner(System.in);
 
@@ -436,6 +439,26 @@ public class MenuFunctions  {
         }
     }
 
+    public static int getValidIntegerInRange(Scanner sc, String prompt, int min, int max,boolean custom) {
+        int value;
+
+        while (true) {
+            System.out.print(prompt);
+
+            try {
+                value = Integer.parseInt(sc.nextLine());
+
+                if (value >= min && value <= max) {
+                    return value;
+                } else {
+                    System.out.println(prompt);
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("[!] INVALID INPUT. MAYBE YOU ARE MISSING A NUMBER?\n");
+            }
+        }
+    }
+
 
     /**
      * Prompts the user to select their current and goal skill levels.
@@ -483,8 +506,8 @@ public class MenuFunctions  {
         System.out.println("------------------------------------------------");
         System.out.println("|                    MENU                      |");
         System.out.println("------------------------------------------------");
-        System.out.println("| [G]  Generate workout.Workout Plan                   |");
-        System.out.println("| [L]  Log workout.Workout Progress                    |");
+        System.out.println("| [G]  Generate Workout Plan                   |");
+        System.out.println("| [L]  Log Workout Progress                    |");
         System.out.println("| [R]  View Activity Report                    |");
         System.out.println("| [-1] Exit                                    |");
         System.out.println("------------------------------------------------");

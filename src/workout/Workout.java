@@ -71,7 +71,7 @@ public class Workout {
      */
     public double calculateExerciseDuration(String exercise) {
         int duration = exercises.get(exercise);
-        return (double) duration / this.duration;
+        return ((double) duration / this.duration)*100;
     }
 
     /**
@@ -87,7 +87,7 @@ public class Workout {
             cumulativeProgress += calculateExerciseDuration(exercise);
         }
 
-        return cumulativeProgress / exercises.size();
+        return (cumulativeProgress / exercises.size());
     }
 
     /**
@@ -130,6 +130,6 @@ public class Workout {
      */
     @Override
     public String toString() {
-        return String.format("%s: %.2f%%", this.skill.name(),this.workoutProgress);
+        return String.format("%s: %.2f%%", this.skill.name(),getWorkoutProgress());
     }
 }

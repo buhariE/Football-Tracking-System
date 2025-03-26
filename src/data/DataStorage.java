@@ -111,11 +111,23 @@ public class DataStorage {
         Files.write(Paths.get(userFile), lines, StandardOpenOption.TRUNCATE_EXISTING);
     }
 
-    // overload modifyUserInfo method
-    // used by logger
-    public static void modifyUserInfo(String username) {
-        //  find user
-        // add data to end of string
+
+    public static void updateUserInfo(String username,String newInfo,String userFile,String key) throws Exception {
+        List<String> lines = Files.readAllLines(Paths.get(userFile));
+        for(String line:lines){
+            if(line.contains(username) && line.contains(key)){
+                int tarI = line.indexOf(key);
+                int tarI2 = line.indexOf(",",tarI)!=-1?line.indexOf(",",tarI):line.length();
+                int i = lines.indexOf(line);
+                StringBuilder sb = new StringBuilder(line);
+                line = sb.replace(tarI,tarI2,newInfo).toString();
+                lines.set(i, line);
+            } else if(line.contains(username)){
+                lines.set(lines.indexOf(line), line+", "+newInfo);
+            }
+        }
+        Files.write(Paths.get(userFile), lines, StandardOpenOption.TRUNCATE_EXISTING);
+
     }
 
 
@@ -134,7 +146,7 @@ public class DataStorage {
             while ((line = br.readLine()) != null) {
                 // Check if the line contains the target username
                 if (line.startsWith("UserName: " + username + ",")) {
-                    return extractUserInfo(line); // Convert the line into a workout.GenerateReport.user.User object
+                    return extractUserInfo(line); // Convert the line into a User object
                 }
             }
         }
@@ -221,6 +233,10 @@ public class DataStorage {
         return null;
     }
 
+    public static boolean userDataExists(String userFile, String username, String userKey) {
+        return getUserDatahashMap(userFile, username).containsKey(userKey);
+    }
+
     /**
      * Formats and stores a user's workout training data in memory.
      *
@@ -246,5 +262,38 @@ public class DataStorage {
                 ", WorkoutPlan: " + workoutPlan +
                 ", WorkoutFrequency: " + workoutFrequency +
                 ", Duration: " + duration + " minutes";
+    }
+
+    public static void sortUserData(String userFile){
+        List<String> userDatafile = new ArrayList<>();
+
+        try (BufferedReader br = new BufferedReader(new FileReader(userFile))) {
+            String line;
+            while ((line = br.readLine()) != null && !line.trim().isEmpty()) {
+                userDatafile.add(line);
+            }
+
+            // Sort lines by extracted username
+            userDatafile.sort(Comparator.comparing(DataStorage::sorter));
+
+            try (BufferedWriter bw = new BufferedWriter(new FileWriter(userFile))) {
+                for (String user : userDatafile) {
+                    bw.write(user);
+                    bw.newLine();
+                }
+            }
+
+        } catch (IOException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+    }
+
+    public static String sorter(String line) {
+        int start = line.indexOf("UserName:") + 9;
+        int end = line.indexOf(",", start);
+        if (start >= 0 && end > start) {
+            return line.substring(start, end).trim();
+        }
+        return "";
     }
 }
