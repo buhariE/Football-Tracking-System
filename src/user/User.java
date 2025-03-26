@@ -162,35 +162,35 @@ public  class User implements Comparable<User> {
     }
 
     /**
-     * Compares this workout.GenerateReport.user.User object with another workout.GenerateReport.user.User based on their usernames.
+     * Compares this User object with another workout.GenerateReport.user.User based on their usernames.
      *
-     * @param obj The workout.GenerateReport.user.User object to be compared with this workout.GenerateReport.user.User.
-     * @return A negative integer if this workout.GenerateReport.user.User's username comes before the other workout.GenerateReport.user.User's username,
+     * @param obj The User object to be compared with this workout.GenerateReport.user.User.
+     * @return A negative integer if this User's username comes before the other User's username,
      *         a positive integer if it comes after, and zero if they are equal.
      */
     @Override
     public int compareTo(User obj) {
+        // Convert both usernames to lowercase for case-insensitive comparison
+        String u1 = this.username.toLowerCase();
+        String u2 = obj.username.toLowerCase();
 
-        // Compare based on username length
-        if (this.username.length() < obj.username.length()) {
-            return -1; // This username is shorter, so it comes first
-        }
+        // Get the length of the shorter username to avoid IndexOutOfBounds
+        int minLength = Math.min(u1.length(), u2.length());
 
-        else if (this.username.length() > obj.username.length()) {
-            return 1; // This username is longer, so it comes after
-        }
+        // Compare each character one by one
+        for (int i = 0; i < minLength; i++) {
+            char c1 = u1.charAt(i);
+            char c2 = u2.charAt(i);
 
-        else {
-            // If lengths are equal, compare character by character
-            for (int i = 0; i < this.username.length(); i++) {
-                if (this.username.charAt(i) < obj.username.charAt(i)) {
-                    return -1; // This username comes first alphabetically
-                }
-                if (this.username.charAt(i) > obj.username.charAt(i)) {
-                    return 1; // Other username comes first alphabetically
-                }
+            // If characters differ, return the difference
+            if (c1 != c2) {
+                return c1 - c2;
             }
-            return 0; // Usernames are identical
         }
+
+        // If all characters are equal up to the shorter length, then the shorter name comes first alphabetically
+        return u1.length() - u2.length();
     }
+
+
 }

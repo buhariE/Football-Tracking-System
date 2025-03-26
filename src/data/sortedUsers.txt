@@ -1,8 +1,0 @@
-UserName: adam, Password: Apple.123, StartingLevel: BEGINNER, GoalLevel: ADVANCED
-UserName: admin, Password: admin, StartingLevel: ADVANCED, GoalLevel: ADVANCED
-UserName: bobbie, Password: CheesCake.123, StartingLevel: BEGINNER, GoalLevel: ADVANCED
-UserName: bobby, Password: Cheese.123, StartingLevel: BEGINNER, GoalLevel: ADVANCED
-UserName: chloe, Password: Cappy.231, StartingLevel: BEGINNER, GoalLevel: INTERMEDIATE
-UserName: dobby, Password: Cheesyy.123, StartingLevel: BEGINNER, GoalLevel: ADVANCED
-UserName: edward, Password: Mackey.123, StartingLevel: BEGINNER, GoalLevel: ADVANCED
-UserName: gloria, Password: Watcher.123, StartingLevel: BEGINNER, GoalLevel: ADVANCED
