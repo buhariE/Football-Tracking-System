@@ -4,6 +4,7 @@ import data.*;
 import workout.*;
 import user.*;
 
+
 import java.util.Arrays;
 import java.util.Scanner;
 
@@ -60,7 +61,7 @@ public class MenuFunctions  {
         String userName = sc.nextLine().trim().toLowerCase();
 
         // Ensure the username exists in the system
-        while (!(ValidateUser.checkDuplicateUsername("users.txt", userName))) {
+        while (!(ValidateUser.checkDuplicateUsername("data/users.txt", userName))) {
             System.out.println("USERNAME DOES NOT EXIST");
             System.out.print("USERNAME: ");
             userName = sc.nextLine().trim().toLowerCase();
@@ -71,7 +72,7 @@ public class MenuFunctions  {
         String password = sc.nextLine().trim();
 
         // Validate the password against stored credentials
-        while (!(ValidateUser.checkPassword("users.txt", userName, password))) {
+        while (!(ValidateUser.checkPassword("data/users.txt", userName, password))) {
             System.out.println("INCORRECT PASSWORD");
             System.out.print("PASSWORD: ");
             password = sc.nextLine().trim();
@@ -83,7 +84,7 @@ public class MenuFunctions  {
         System.out.println("--------------------------------------------------------------------");
 
         // Retrieve the user's position from the data file
-        String userPosition = DataStorage.getUserDirect("users.txt", userName, "WorkoutPlan");
+        String userPosition = DataStorage.getUserDirect("data/users.txt", userName, "WorkoutPlan");
 
         // Direct the user to the main menu
         menuFunctionality(userName, userPosition, sc);
@@ -138,7 +139,7 @@ public class MenuFunctions  {
         }
 
         // Check for duplicate username to make sure that each username is unique
-        while (ValidateUser.checkDuplicateUsername("users.txt", userName)) {
+        while (ValidateUser.checkDuplicateUsername("data/users.txt", userName)) {
             System.out.println("--------------------------------------------------------------------");
             System.out.println("Username already exists.");
             System.out.print("CREATE A USERNAME: "); // Prompt user for a new username if the username entered already exists
@@ -196,7 +197,7 @@ public class MenuFunctions  {
         // These will be updated later after the user selects their skill levels
 
         // Create a data.DataStorage object
-        DataStorage dataStorage = new DataStorage("users.txt");
+        DataStorage dataStorage = new DataStorage("data/users.txt");
 
         // Create a user.User object
         User newUser = new User(userName, password, "N/A", "N/A");
@@ -237,7 +238,7 @@ public class MenuFunctions  {
      */
     public static void captureWorkoutData(Scanner sc,String username, Level[] levels) throws Exception {
 
-        String password = DataStorage.getUserDirect("users.txt", username, "Password");
+        String password = DataStorage.getUserDirect("data/users.txt", username, "Password");
 
         // Start by asking the user to choose a position
         System.out.println("--------------------------------------------------------------------");
@@ -363,7 +364,7 @@ public class MenuFunctions  {
                 duration); // The chosen duration in minutes
 
         // Write the formatted user data to the `users.txt` file to save their workout plan
-        DataStorage.modifyUserInfo(username, password, newInfo,"users.txt",true);
+        DataStorage.modifyUserInfo(username, password, newInfo, "data/users.txt",true);
 
         // Redirect the user to the main menu where they can choose further actions
         menuFunctionality(username,positions[position-1],sc);
@@ -495,8 +496,8 @@ public class MenuFunctions  {
         System.out.println("------------------------------------------------");
         System.out.println("|                    MENU                      |");
         System.out.println("------------------------------------------------");
-        System.out.println("| [G]  Generate workout.Workout Plan                   |");
-        System.out.println("| [L]  Log workout.Workout Progress                    |");
+        System.out.println("| [G]  Generate Workout Plan                   |");
+        System.out.println("| [L]  Log Workout Progress                    |");
         System.out.println("| [R]  View Activity Report                    |");
         System.out.println("| [-1] Exit                                    |");
         System.out.println("------------------------------------------------");
@@ -516,7 +517,7 @@ public class MenuFunctions  {
 
 
         // Create an instance of data.DataStorage
-        DataStorage dataStorage = new DataStorage("users.txt");
+        DataStorage dataStorage = new DataStorage("data/users.txt");
 
         // Call the method using the instance
         User user = dataStorage.getUserData(username);
@@ -595,7 +596,7 @@ public class MenuFunctions  {
     public static void logWorkoutProgress(String username, Scanner sc) throws Exception {
 
         // Create an instance of data.DataStorage
-        DataStorage dataStorage = new DataStorage("users.txt");
+        DataStorage dataStorage = new DataStorage("data/users.txt");
 
         // Retrieve user data as an object
         User user = dataStorage.getUserData(username);
@@ -611,7 +612,7 @@ public class MenuFunctions  {
     }
 
     public static void generateUserReport(Scanner sc, String username, String position) throws Exception {
-        DataStorage dataStorage = new DataStorage("users.txt");
+        DataStorage dataStorage = new DataStorage("data/users.txt");
         User user = dataStorage.getUserData(username);
         GenerateReport report = new GenerateReport(user.getUsername(),
                 user.getPosition(),user.getSkillLevel(),

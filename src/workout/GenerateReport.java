@@ -12,7 +12,7 @@ public class GenerateReport extends WorkOutPlan {
     public GenerateReport(String username,String position, String skillLevel, String goalLevel, String duration, String frequency) {
         super(position, skillLevel, goalLevel, duration, frequency);
         this.username = username;
-        this.dataStorage = new DataStorage("users.txt");
+        this.dataStorage = new DataStorage("data/users.txt");
     }
 
     // Leave this blank for now
@@ -25,7 +25,7 @@ public class GenerateReport extends WorkOutPlan {
     @Override
     public void generateReport() {
         try {
-            HashMap<String, String> userData = DataStorage.getUserDatahashMap("users.txt", username);
+            HashMap<String, String> userData = DataStorage.getUserDatahashMap("data/users.txt", username);
 
             if (userData == null) {
                 System.out.println("[!] USER NOT FOUND. CANNOT GENERATE REPORT.");
@@ -52,7 +52,7 @@ public class GenerateReport extends WorkOutPlan {
 
 
             for (String skill : skillAreas) {
-                String fetchedUserData = DataStorage.getUserDirect("users.txt", username, skill);
+                String fetchedUserData = DataStorage.getUserDirect("data/users.txt", username, skill);
                 if ( fetchedUserData != null && !fetchedUserData.equals("N/A")) {
                     String[] parts = fetchedUserData.split(" ");
                     if (parts.length >= 2) {

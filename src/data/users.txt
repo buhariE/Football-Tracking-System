@@ -1,0 +1,8 @@
+UserName: admin, Password: admin, StartingLevel: ADVANCED, GoalLevel: ADVANCED, WorkoutPlan: ATTACKING, WorkoutFrequency: DAILY, Duration: 25 minutes
+UserName: chloe, Password: Cappy.231, StartingLevel: BEGINNER, GoalLevel: INTERMEDIATE, WorkoutPlan: ATTACKING, WorkoutFrequency: DAILY, Duration: 25 minutes
+UserName: gloria, Password: Watcher.123, StartingLevel: BEGINNER, GoalLevel: ADVANCED, WorkoutPlan: ATTACKING, WorkoutFrequency: DAILY, Duration: 25 minutes
+UserName: bobbie, Password: CheesCake.123, StartingLevel: BEGINNER, GoalLevel: ADVANCED, WorkoutPlan: ATTACKING, WorkoutFrequency: DAILY, Duration: 25 minutes
+UserName: Dobby, Password: Cheesyy.123, StartingLevel: BEGINNER, GoalLevel: ADVANCED, WorkoutPlan: ATTACKING, WorkoutFrequency: DAILY, Duration: 25 minutes
+UserName: adam, Password: Apple.123, StartingLevel: BEGINNER, GoalLevel: ADVANCED, WorkoutPlan: ATTACKING, WorkoutFrequency: DAILY, Duration: 30 minutes
+UserName: Edward, Password: Mackey.123, StartingLevel: BEGINNER, GoalLevel: ADVANCED, WorkoutPlan: ATTACKING, WorkoutFrequency: DAILY, Duration: 25 minutes
+UserName: bobby, Password: Cheese.123, StartingLevel: BEGINNER, GoalLevel: ADVANCED, WorkoutPlan: ATTACKING, WorkoutFrequency: DAILY, Duration: 25 minutes

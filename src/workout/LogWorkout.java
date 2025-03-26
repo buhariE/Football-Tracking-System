@@ -9,7 +9,7 @@ import java.util.Scanner;
 // logWorkout extends workout.WorkOutPlan and is responsible for logging the user's workout progress
 public class LogWorkout extends WorkOutPlan {
     private final Scanner scanner = new Scanner(System.in);// scanner used for user input
-    private final DataStorage dataStorage = new DataStorage("users.txt");// responsible for handling the file operations/storing data
+    private final DataStorage dataStorage = new DataStorage("data/users.txt");// responsible for handling the file operations/storing data
     private final String username;// username of user that is logged in
     private String password;// password of user that is logged in
 // this constructor initializes workout.LogWorkout method with all necessary data
@@ -25,7 +25,7 @@ public class LogWorkout extends WorkOutPlan {
     public void logWorkout() throws Exception {
         Scanner sc = new Scanner(System.in);
         // Create an instance of data.DataStorage
-        DataStorage dataStorage = new DataStorage("users.txt");
+        DataStorage dataStorage = new DataStorage("data/users.txt");
 
         // Retrieve user data as an object
         User user = dataStorage.getUserData(username);
@@ -75,7 +75,7 @@ public class LogWorkout extends WorkOutPlan {
                     String formattedDurationProgression = skills[logProgressChoice-1]+": "+ String.format("%.2f",percentage) + "% "+localDate;
 
                     // Use the retrieved password in the modifyUserInfo() call
-                    dataStorage.modifyUserInfo(username, user.getPassword(), formattedDurationProgression, "users.txt", false);
+                    dataStorage.modifyUserInfo(username, user.getPassword(), formattedDurationProgression, "data/users.txt", false);
 
 
                     System.out.println("--------------------------------------------------------------------");
