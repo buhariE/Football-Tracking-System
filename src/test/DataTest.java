@@ -192,6 +192,27 @@ public class DataTest {
         assertEquals(expected, actual.getUsername());
     }
 
+    /**
+     * Tests whether getUserDirect correctly retrieves the specified value for a given user and key from a formatted data line in the file.
+     *
+     * @throws Exception if file read/write operations fail
+     */
+    @Test
+    void testGetUserDirect() throws Exception {
+
+        // Prepare a sample user data line and write it to the test file
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(testFile))) {
+            writer.write("UserName: geff13, StartingLevel: BEGINNER, GoalLevel: INTERMEDIATE, " +
+                    "WorkoutPlan: ATTACKING, WorkoutFrequency: WEEKLY( 3 days ), Duration: 10 minutes, " +
+                    "BALL_CONTROL: 100.00% 2025-03-25");
+        }
+
+        String filepath = testFile.getPath();
+
+        // Assert that getUserDirect fetches the correct value for the "UserName" key
+        assertEquals("geff13", DataStorage.getUserDirect(filepath, "geff13", "UserName"));
+    }
+
 
 
 // ==========================
