@@ -347,4 +347,28 @@ public class DataTest {
         assertArrayEquals(expected, actual);
     }
 
+
+    // ============================
+    // test for DataStorage
+    // ============================
+
+    /**
+     * validate that getUserDirect works correctly
+     * @throws Exception
+     */
+    @Test
+    void testGetUserDirect() throws Exception{
+        File testFile =  File.createTempFile("testfile","txt");
+        testFile.deleteOnExit();
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(testFile))) {
+            writer.write("UserName: geff.13, StartingLevel: BEGINNER, GoalLevel: INTERMEDIATE, WorkoutPlan: ATTACKING, WorkoutFrequency: WEEKLY( 3 days ), Duration: 10 minutes, BALL_CONTROL: 100.00% 2025-03-25");
+        }
+        String filepath = testFile.getAbsolutePath();
+        assertEquals("geff.13",DataStorage.getUserDirect(filepath,"geff.13","UserName"));
+
+    }
+
+
+
+
 }
