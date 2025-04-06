@@ -74,12 +74,33 @@ public class Workout {
         return ((double) duration / this.duration)*100;
     }
 
+
+    /**
+     * Calculates the total duration of all exercises in hours.
+     *
+     * The durations of individual exercises are stored in minutes, so the method
+     * sums up all durations and converts them to hours.
+     *
+     * @return The total duration of all exercises in hours.
+     */
+    public double getTotalDurationHrs() {
+        double totalDuration = 0;
+
+        // Iterate through all exercises and sum up their durations (in minutes)
+        for (String exercise : exercises.keySet()) {
+            totalDuration += exercises.get(exercise);
+        }
+
+        // Convert the total duration from minutes to hours
+        return totalDuration / 60.0;
+    }
+
     /**
      * Calculates the average completion percentage across all exercises for the current skill.
      *
      * @return average percentage
      */
-    private double calculateExercisesProgress() {
+    public double calculateSkillProgress() {
         double cumulativeProgress = 0;
 
         // Efficiently loop over all exercises to calculate total progress
@@ -87,14 +108,14 @@ public class Workout {
             cumulativeProgress += calculateExerciseDuration(exercise);
         }
 
-        return (cumulativeProgress / exercises.size());
+        return  Math.round(cumulativeProgress / exercises.size());
     }
 
     /**
      * Updates the overall workout progress.
      */
     public void updateWorkoutProgress() {
-        this.workoutProgress+=calculateExercisesProgress()/this.frequency.getDays();
+        this.workoutProgress+= calculateSkillProgress();
     }
 
     /**

@@ -2,10 +2,10 @@ package workout;
 import data.*;
 import menu.*;
 import user.*;
+
+import java.sql.SQLOutput;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.util.Objects;
-import java.util.Scanner;
+import java.util.*;
 
 /**
  * The LogWorkout class extends WorkOutPlan and is responsible for managing and logging a user's workout progress for a selected skill area.
@@ -30,137 +30,192 @@ public class LogWorkout extends WorkOutPlan {
     }
 
     /**
-     * Prompts the user to select a skill area, log workout progress for each exercise, and update their completion percentage for that skill.
+     * Logs the user's workout progress for a selected skill area.
+     * Prompts the user to choose a skill, ensures input validation, and updates progress for one skill at a time.
+     * If the skill has already been logged for the day, the user is informed, and the process restarts.
      *
-     * @throws Exception if there is a failure in reading/writing user data
+     * @param userFile The file path for storing/updating user data.
+     * @throws Exception If there is a failure in reading or writing user data or invalid user input.
      */
     @Override
     public void logWorkout(String userFile) throws Exception {
         Scanner sc = new Scanner(System.in);
 
+        // Initialize the data storage manager with the given user file
         DataStorage dataStorage = new DataStorage(userFile);
 
-        // Retrieve user data as an object
+        // Retrieve the user's data object
         User user = dataStorage.getUserData(username);
 
+        // Extract user's current position and workout duration in minutes
         String userPosition = user.getPosition();
         int duration = Integer.parseInt(user.getWorkoutDuration().replaceAll("[^0-9]", ""));
 
+        // Display header for logging progress
         System.out.println("--------------------------------------------------------------------");
         System.out.println("LOG WORKOUT PROGRESS >> " + userPosition);
         System.out.println("--------------------------------------------------------------------");
 
-        // Retrieve the list of skill areas for the user's position
+        // Retrieve and display skill areas associated with the user's position
         String[] skills = PlayerPositions.skillNames(userPosition);
-        MenuFunctions.displayList(skills); // Display all skill options to the user
+        MenuFunctions.displayList(skills);
 
-        while(true){
-            try{
-                System.out.println();
-                System.out.print("CHOOSE THE SKILL AREA TO LOG PROGRESS OR '-1' TO GO MENU: ");
+        while (true) {
+            try {
+                String logProgressChoice = ""; // User's choice for skill area logging
 
-                String logProgressChoice = sc.nextLine();
-
-                // Input validation loop that accepts only -1 or 1 through 7
-                while(logProgressChoice.isEmpty() ||
-                        !logProgressChoice.matches("^-1|[1-7]$"))
-                {
-                    System.out.println("INVALID INPUT!");
+                // Input validation to ensure only valid options are accepted
+                while (logProgressChoice.isEmpty() ||
+                        !logProgressChoice.matches("^-1|[1-7]$")) { // Allow only '-1' (exit) or skill selection options
                     System.out.print("CHOOSE THE SKILL AREA TO LOG PROGRESS OR '-1' TO GO MENU: ");
-
                     logProgressChoice = sc.nextLine();
                 }
 
-                // Check if user chooses to go back to menu
-                if (logProgressChoice.equals("-1")){
+                // Check if the user chooses to return to the main menu
+                if (logProgressChoice.equals("-1")) {
+                    // Redirect the user to the main menu
                     menu.MenuFunctions.menuFunctionality(username, userPosition, userFile, sc);
+                    break; // Exit the loop after returning to the menu
                 }
 
-                // Get the selected skill based on user input
+                // Determine the selected skill based on user input
                 String selectedSkill = skills[Integer.parseInt(logProgressChoice) - 1];
-                // check if user logged this skill already
-                boolean skillAlreadyLogged = DataStorage.userDataExists(userFile, username, selectedSkill);
-                String warning = String.format("""
-                        
-                        [!] Averaging %s log for today (1)Yes,(2)No? :\s
-                        """,selectedSkill);
-                LocalDate today = LocalDate.now();
-                double prevProgress = 0;
-                if (skillAlreadyLogged){
-                    String dateLogged = Objects.requireNonNull(DataStorage.getUserDirect(userFile, username, selectedSkill)).split(" ")[1];
-                    prevProgress = Double.parseDouble(Objects.requireNonNull(DataStorage.getUserDirect(userFile, username, selectedSkill)).split(" ")[0].replaceAll("[^0-9]", ""));
-                    LocalDate lastLoggedDate = LocalDate.parse(dateLogged);
-                    if(today.isEqual(lastLoggedDate)){
-                        int answer = MenuFunctions.getValidIntegerInRange(sc,warning,1,2,true);
-                        if (answer != 1){
-                            logWorkout(userFile);
-                            break;
-                        }
 
+                // Check if the skill has already been logged for the day
+                boolean skillAlreadyLogged = DataStorage.userDataExists(userFile, username, selectedSkill);
+                String warning = """
+                    [!] MAXIMUM LIMIT TO LOG IN A DAY IS ONCE.""";
+                LocalDate today = LocalDate.now();
+
+                if (skillAlreadyLogged) {
+                    // Retrieve the date when the skill was last logged
+                    String dateLogged = Objects.requireNonNull(DataStorage.getUserDirect(userFile, username, selectedSkill)).split(" ")[1];
+                    LocalDate lastLoggedDate = LocalDate.parse(dateLogged);
+
+                    // Prevent logging progress for the same skill on the same day
+                    if (lastLoggedDate.isEqual(today)) {
+                        System.out.println(warning);
+                        logWorkout(userFile); // Restart the logging process
+                        break; // Exit after displaying the warning
                     }
                 }
-                logProcess(userFile,username,selectedSkill,duration,userPosition,today.toString(),sc,prevProgress);
-                break; // Exit loop after logging one skill
+
+                // Log the progress for the selected skill through the `logProcess` method
+                logProcess(userFile, username, selectedSkill, duration, userPosition, today.toString(), sc);
+
+                // Return to the menu after successful logging
+                MenuFunctions.returnToMenu(sc, username, userFile, userPosition);
+                break; // Exit the loop after logging the skill
 
             } catch (Exception e) {
-                // Handle any unexpected input or logic error
+                // Handle any unexpected error or invalid input
                 System.out.println("[!] SOMETHING WENT WRONG.");
-                System.out.println(e.getMessage());
-                sc.nextLine();
+                e.printStackTrace();
             }
         }
     }
 
-    private void logProcess(String userFile, String username, String selectedSkill,int duration,String userPosition,String today,Scanner sc,double prevProgress) throws Exception {
-        Workout workout = new Workout(duration,Skills.valueOf(selectedSkill),getFrequency());
+
+    /**
+     * Logs the progress of a user's workout session for a specific skill area.
+     *
+     * @param userFile      The file path for storing/updating user data.
+     * @param username      The username of the user logging the workout progress.
+     * @param selectedSkill The specific skill area being logged.
+     * @param duration      The total workout duration in minutes for the selected skill.
+     * @param userPosition  The user's current role/position in the workout program.
+     * @param today         The current date in String format, representing the day of logging.
+     * @param sc            A Scanner object for receiving user input during the logging process.
+     * @throws Exception If there is an error during data handling or file operations.
+     */
+    private void logProcess(String userFile, String username, String selectedSkill, int duration, String userPosition, String today, Scanner sc) throws Exception {
+        // Create a new Workout instance for the selected skill area and duration
+        Workout workout = new Workout(duration, Skills.valueOf(selectedSkill), getFrequency());
+
+        // Get a list of exercises mapped to the selected skill area
         String[] exercises = Skills.valueOf(selectedSkill).getExercises();
 
-
+        // Display the workout details to the user
         System.out.println("--------------------------------------------------------------------");
         System.out.println("LOG WORKOUT PROGRESS >> " + userPosition + " >> " + selectedSkill);
         System.out.println("--------------------------------------------------------------------");
 
-        MenuFunctions.displayList(exercises);  // Show exercises under the selected skill
+        // Display the exercises related to the selected skill
+        MenuFunctions.displayList(exercises);
 
-        int durationProgression;
-        double percentage = 0;
-        int cumulativePercentage = 0;
+        int durationProgression;         // Holds duration logged for each exercise
+        double percentage = 0;           // The calculated skill progression percentage
 
-        // Loop through each exercise and log duration
-        for(String exercise : exercises){
+        // Iterate over each exercise to log the user's progress
+        for (String exercise : exercises) {
             System.out.println();
+            // Prompt the user to input how many minutes were completed for the current exercise
             durationProgression = MenuFunctions.getValidIntegerInRange(sc,
-                    "LOG PROGRESS FOR "+ exercise.toUpperCase()+" ",
-                    0,duration
+                    "LOG PROGRESS FOR " + exercise.toUpperCase() + " ", 0, duration
             );
 
-            System.out.println("[*] LOGGED "+durationProgression+"/"+duration+" MINUTES FOR "+exercise.toUpperCase());
+            // Log the duration for the current exercise
+            System.out.println("[*] LOGGED " + durationProgression + "/" + duration + " MINUTES FOR " + exercise.toUpperCase());
 
-            // Convert to percentage for the specific exercise
+            // Register the duration for this exercise in the Workout object
             workout.setExerciseDuration(exercise, durationProgression);
-            percentage += (workout.calculateExerciseDuration(exercise))/exercises.length;
-            // Calculate average percentage across all exercises in the skill
-//            if(prevProgress!=0){
-//                cumulativePercentage = (int)(percentage+prevProgress)/2;
-//                workout.setExerciseDuration(exercise, ((cumulativePercentage/100)*10));
-//                percentage = workout.calculateExerciseDuration(exercise);
-//            }
-            workout.updateWorkoutProgress();
         }
 
+        // Calculate the overall skill progress based on exercise durations
+        percentage = workout.calculateSkillProgress();
 
+        // Update the total workout duration and progress for the skill
+        workout.updateWorkoutProgress();
 
-        // Format and store the skill log with its completion percentage and date
-        String formattedDurationProgression = workout.toString()+" "+today;
+        // Log the total duration for the selected skill, updating user records
+        logHours(userFile, username, selectedSkill, workout.getTotalDurationHrs());
 
-        // Write the updated progress to the data file
-        //DataStorage.modifyUserInfo(username, formattedDurationProgression, userFile, false);
+        // Format the skill progress details along with the date of logging
+        String formattedDurationProgression = workout.toString() + " " + today;
 
-        DataStorage.updateUserInfo(username,formattedDurationProgression,userFile,selectedSkill);
+        // Save the updated skill progress to the user's data file
+        DataStorage.updateUserInfo(username, formattedDurationProgression, userFile, selectedSkill);
 
+        // Display a confirmation message for successful logging
         System.out.println("--------------------------------------------------------------------");
-        System.out.println("LOGGED SUCCESSFULLY: "+String.format("%.2f",percentage)+"% "+selectedSkill+" | "+today+" | ");
+        System.out.println("LOGGED SUCCESSFULLY: " + String.format("%.2f", percentage) + "% " + selectedSkill + " | " + today + " | ");
         System.out.println("--------------------------------------------------------------------");
+    }
+
+
+    /**
+     * Logs the total workout hours for a user, either updating an existing value or initializing it.
+     *
+     * @param userFile      The file path for storing/updating user data.
+     * @param username      The username of the user whose hours are being logged.
+     * @param selectedSkill The name of the skill area for which hours are being logged.
+     * @param newHoursLog   The new hours to be added to the logged total.
+     * @throws Exception If there is an error during data retrieval or update operations.
+     */
+    private void logHours(String userFile, String username, String selectedSkill, double newHoursLog) throws Exception {
+        // Check if the user already has logged hours stored in the data file
+        boolean skillAlreadyLogged = DataStorage.userDataExists(userFile, username, "LoggedHours");
+
+        double hoursLogged = 0; // Variable to hold the previously logged hours (if any)
+
+        if (skillAlreadyLogged) {
+            // Fetch the previously logged hours for the user (if the record exists)
+            hoursLogged = Double.parseDouble(
+                    Objects.requireNonNull(DataStorage.getUserDirect(userFile, username, "LoggedHours"))
+            ) + newHoursLog; // Add new hours to the previously logged hours
+
+            // Format the updated logged hours as a string in the required format
+            String newInfo = "LoggedHours: " + String.format("%.2f", hoursLogged);
+
+            // Update the user's logged hours in the data file
+            DataStorage.updateUserInfo(username, newInfo, userFile, "LoggedHours");
+        } else {
+            // If this is the first time the hours are being logged, initialize the record
+            String newInfo = "LoggedHours: " + String.format("%.2f", newHoursLog);
+
+            // Add the new logged hours to the user's data file
+            DataStorage.updateUserInfo(username, newInfo, userFile, "LoggedHours");
+        }
     }
 
 

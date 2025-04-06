@@ -112,22 +112,47 @@ public class DataStorage {
     }
 
 
-    public static void updateUserInfo(String username,String newInfo,String userFile,String key) throws Exception {
+    /**
+     * Updates a user's information in the user data file.
+     * If the specified key already exists for the user, its value is replaced with the new information.
+     * If the key does not exist but the username is found, the new information is appended to the user's record.
+     *
+     * @param username The username of the user whose information needs to be updated.
+     * @param newInfo The new information that will update or append to the user's data.
+     * @param userFile The file path where the user data is stored.
+     * @param key The specific key to be updated in the user data (e.g., "LoggedHours").
+     * @throws Exception If an error occurs while reading or writing to the file.
+     */
+    public static void updateUserInfo(String username, String newInfo, String userFile, String key) throws Exception {
+        // Read all lines from the user file into a List of strings
         List<String> lines = Files.readAllLines(Paths.get(userFile));
-        for(String line:lines){
-            if(line.contains(username) && line.contains(key)){
-                int tarI = line.indexOf(key);
-                int tarI2 = line.indexOf(",",tarI)!=-1?line.indexOf(",",tarI):line.length();
+
+        // Iterate through all lines to find and update the relevant user's data
+        for (String line : lines) {
+            // Check if the line contains the specified username and the key to be updated
+            if (line.contains(username) && line.contains(key)) {
+                // Locate the range (start and end) where the key's value exists in the line
+                int tarI = line.indexOf(key); // Start index of the key
+                int tarI2 = line.indexOf(",", tarI) != -1 ? line.indexOf(",", tarI) : line.length(); // End of key's value
+
+                // Find the index of the current line in the list and create a modifiable version of the line
                 int i = lines.indexOf(line);
                 StringBuilder sb = new StringBuilder(line);
-                line = sb.replace(tarI,tarI2,newInfo).toString();
+
+                // Replace the key's current value with the new information
+                line = sb.replace(tarI, tarI2, newInfo).toString();
+
+                // Update the line in the list
                 lines.set(i, line);
-            } else if(line.contains(username)){
-                lines.set(lines.indexOf(line), line+", "+newInfo);
+
+            } else if (line.contains(username)) {
+                // If the username exists but the specific key is not found, append the new information
+                lines.set(lines.indexOf(line), line + ", " + newInfo);
             }
         }
-        Files.write(Paths.get(userFile), lines, StandardOpenOption.TRUNCATE_EXISTING);
 
+        // Overwrite the user file with the updated lines, truncating the previous content
+        Files.write(Paths.get(userFile), lines, StandardOpenOption.TRUNCATE_EXISTING);
     }
 
 
@@ -264,36 +289,61 @@ public class DataStorage {
                 ", Duration: " + duration + " minutes";
     }
 
-    public static void sortUserData(String userFile){
+    /**
+     * Reads user data from a file, sorts the data based on usernames, and writes the sorted data back to the file.
+     *
+     * @param userFile The path to the user file containing user data. Each line should represent a user's information.
+     */
+    public static void sortUserData(String userFile) {
+        // List to hold all lines from the user data file
         List<String> userDatafile = new ArrayList<>();
 
         try (BufferedReader br = new BufferedReader(new FileReader(userFile))) {
             String line;
+
+            // Read each line of the file, ignoring empty lines, and add it to the list
             while ((line = br.readLine()) != null && !line.trim().isEmpty()) {
                 userDatafile.add(line);
             }
 
-            // Sort lines by extracted username
+            // Sort the list of user data based on usernames extracted using the sorter method
             userDatafile.sort(Comparator.comparing(DataStorage::sorter));
 
+            // Write the sorted data back to the file
             try (BufferedWriter bw = new BufferedWriter(new FileWriter(userFile))) {
                 for (String user : userDatafile) {
-                    bw.write(user);
-                    bw.newLine();
+                    bw.write(user); // Write each user's data to the file
+                    bw.newLine();   // Add a newline after each record
                 }
             }
 
         } catch (IOException e) {
+            // Handle any I/O errors during reading or writing
             System.out.println("Error: " + e.getMessage());
         }
     }
 
+    /**
+     * Extracts the username from a given input line.
+     * Assumes the line contains a "UserName:" field followed by a username and a comma (`,`) as a delimiter.
+     *
+     * @param line A string that contains the data from which the username needs to be extracted.
+     * @return The extracted username if found, or an empty string if no valid username could be extracted.
+     */
     public static String sorter(String line) {
-        int start = line.indexOf("UserName:") + 9;
+        // Locate the starting index of the username by finding the "UserName:" marker
+        int start = line.indexOf("UserName:") + 9; // Add 9 to move past the "UserName:" text itself
+
+        // Locate the ending index of the username, which is marked by the first comma after "UserName:"
         int end = line.indexOf(",", start);
+
+        // Check if valid indices were found and ensure the start index is before the end index
         if (start >= 0 && end > start) {
-            return line.substring(start, end).trim();
+            // Extract and return the substring representing the username
+            return line.substring(start, end).trim(); // Trim to remove any leading or trailing spaces
         }
+
+        // Return an empty string if the username could not be extracted
         return "";
     }
 }

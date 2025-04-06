@@ -271,8 +271,7 @@ public class DataTest {
 
         // Calculate expected progress:
         double expected = ((10.0 / duration) + (15.0 / duration) + (5.0 / duration))
-                / exercises.length
-                / frequency.getDays();
+                / exercises.length;
 
         double actual = workout.getWorkoutProgress();
 

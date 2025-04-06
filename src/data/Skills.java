@@ -26,12 +26,10 @@ public enum Skills {
 
     // Constructor that takes an Array of String(exercise)
     final String[] exercises;
-    final double rating;
     final String effects;
 
     Skills(String[] workOutSets,String effects) {
         this.exercises = workOutSets;
-        this.rating = 0.142857142;
         this.effects = effects;
     }
 
@@ -55,12 +53,6 @@ public enum Skills {
         return this.exercises;
     }
 
-    /**
-     * @return rating of exercise used to calculate cumulative progress
-     */
-    public double getRating(){
-        return this.rating;
-    }
 
     /**
      * The effect indicates areas that are core for skill developments in players

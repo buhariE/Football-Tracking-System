@@ -67,13 +67,17 @@ public abstract class WorkOutPlan {
     /**
      * @return the user's current skill level
      */
-    public String getSkillLevel(){return skillLevel;}
+    public String getSkillLevel(){
+        return skillLevel;
+    }
 
 
     /**
      * @return the user's goal skill level
      */
-    public String getGoalLevel(){return goalLevel;}
+    public String getGoalLevel(){
+        return goalLevel;
+    }
 
     /**
      * Retrieves the array of skill enums associated with the user's position.
@@ -84,24 +88,6 @@ public abstract class WorkOutPlan {
         return this.userPositionData.getSkillSets();
     }
 
-    /**
-     * Gets a hashmap of position to an array of skill names.
-     *
-     * @return hashmap of position to skill names
-     */
-    public HashMap<String, String[]> getSkillAreas() {
-
-        HashMap<String, String[]> expandedSkills = new HashMap<>();
-        Skills[] skills = getPlayerSkills();
-
-        String[] skillNames = new String[skills.length];
-        for (int i = 0; i < skills.length; i++) {
-            skillNames[i] = skills[i].getSkillName();
-        }
-
-        expandedSkills.put(position, skillNames);
-        return expandedSkills;
-    }
 
     /**
      * Gets a hashmap of skill name to its array of exercises.
@@ -147,17 +133,6 @@ public abstract class WorkOutPlan {
     public int getDuration(){
         String[] split = this.duration.split(" ");
         return Integer.parseInt(split[0]);
-    }
-
-    /**
-     * Utility to create a new Workout object based on a skill and duration.
-     *
-     * @param duration the duration for the workout
-     * @param skill    the skill to associate the workout with
-     * @return Workout object
-     */
-    public Workout generateWorkOutRep(int duration, Skills skill){
-        return new Workout(duration,skill,getFrequency());
     }
 
     // Abstract methods to be implemented by subclasses

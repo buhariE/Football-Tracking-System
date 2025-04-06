@@ -12,6 +12,7 @@ import java.util.Scanner;
  * This class acts as the control hub that connects user inputs to data storage and workout logic.
  */
 public class MenuFunctions  {
+    public static String currentLevel;
     public static void loadUpSequence(String userFile, String credentialFile)throws Exception{
         // sort user file on start up
         DataStorage.sortUserData(userFile);
@@ -96,6 +97,7 @@ public class MenuFunctions  {
         System.out.println("USER FOUND. LOGGING IN...");
         System.out.println("--------------------------------------------------------------------");
 
+        currentLevel = levelTrackerDynamic(userFile, userName);
         // Retrieve the user's position from the data file
         String userPosition = DataStorage.getUserDirect(userFile, userName, "WorkoutPlan");
 
@@ -439,26 +441,6 @@ public class MenuFunctions  {
         }
     }
 
-    public static int getValidIntegerInRange(Scanner sc, String prompt, int min, int max,boolean custom) {
-        int value;
-
-        while (true) {
-            System.out.print(prompt);
-
-            try {
-                value = Integer.parseInt(sc.nextLine());
-
-                if (value >= min && value <= max) {
-                    return value;
-                } else {
-                    System.out.println(prompt);
-                }
-            } catch (NumberFormatException e) {
-                System.out.println("[!] INVALID INPUT. MAYBE YOU ARE MISSING A NUMBER?\n");
-            }
-        }
-    }
-
 
     /**
      * Prompts the user to select their current and goal skill levels.
@@ -497,11 +479,55 @@ public class MenuFunctions  {
     }
 
 
+    /**
+     * Tracks and dynamically updates a user's level based on their logged hours.
+     *
+     * This method checks if the specified user has an existing starting level and determines if their logged hours
+     * surpass the milestone required for a level upgrade. If the milestone is exceeded, the user's level is upgraded
+     * and their starting level information in the user data file is updated.
+     *
+     * @param userFile The file where user data is stored.
+     * @param username The username of the user whose level is being tracked.
+     * @throws Exception If an error occurs while reading or writing to the user file.
+     */
+    public static String levelTrackerDynamic(String userFile, String username) throws Exception {
+        // Check if the user has a "StartingLevel" information in the data file
+        boolean levelFound = DataStorage.userDataExists(userFile, username, "StartingLevel");
+        // Retrieve the user's logged hours from the data file
+        String loggedHrsString = DataStorage.getUserDirect(userFile, username, "LoggedHours");
+
+        // Proceed only if a level is found and logged hours are not null
+        if (levelFound && loggedHrsString != null) {
+            // Retrieve the user's current level as a string
+            String levelString = DataStorage.getUserDirect(userFile, username, "StartingLevel").trim();
+            // Convert logged hours to a numeric value
+            double loggedHours = Double.parseDouble(loggedHrsString);
+            // Get the current level as a `Level` object
+            Level level = Level.valueOf(levelString);
+
+            // Check if logged hours surpass the current level's milestone for an upgrade
+            if (loggedHours > level.getMilestone()) {
+                // Calculate the next level
+                Level newLevel = Level.nextLevel(level.getID());
+                assert newLevel != null; // Ensure the next level is valid (not null)
+
+                // Prepare the string to update the "StartingLevel" in the user data file
+                String newLevelString = String.format("StartingLevel: %s", newLevel.name());
+                // Update the user data with the new StartingLevel
+                DataStorage.updateUserInfo(username, newLevelString, userFile, "StartingLevel");
+            }
+
+            return levelString;
+        }
+        return "";
+    }
 
     /**
      * Displays the centered main menu layout with available options.
      */
     public static void displayCenteredMenu(){
+        System.out.println("------------------------------------------------");
+        System.out.println(" Current Level:"+currentLevel);
         System.out.println();
         System.out.println("------------------------------------------------");
         System.out.println("|                    MENU                      |");
@@ -616,9 +642,8 @@ public class MenuFunctions  {
                 user.getWorkoutDuration(),
                 user.getWorkoutFrequency()
         );
-
         log.logWorkout(userFile);
-        returnToMenu(sc,username,userFile,user.getPosition());
+        currentLevel = levelTrackerDynamic(userFile,username);
     }
 
     /**
