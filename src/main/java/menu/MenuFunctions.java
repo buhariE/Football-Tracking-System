@@ -64,15 +64,15 @@ public class MenuFunctions  {
     public static void handleLogin(String userFile, String credentialFile, Scanner sc) throws Exception {
 
         // Prompt the user for their username
-        System.out.println();
-        System.out.print("ENTER YOUR USERNAME (-1 TO GO BACK): ");
+//        System.out.println();
+//        System.out.print("ENTER YOUR USERNAME (-1 TO GO BACK): ");
         String userName = sc.nextLine().trim().toLowerCase();
-
-        if (userName.equals("-1")){
-
-            loadUpSequence(userFile, credentialFile);
-
-        }
+//
+//        if (userName.equals("-1")){
+//
+//            loadUpSequence(userFile, credentialFile);
+//
+//        }
 
         // Ensure the username exists in the system
         while (!(ValidateUser.checkDuplicateUsername(userFile, userName))) {

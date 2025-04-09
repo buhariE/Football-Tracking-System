@@ -164,7 +164,7 @@ public  class ValidateUser {
                     String storedHashedPassword = parts[1].trim();
 
                     // Check if both username and hashed password match
-                    if (storedUsername.equals(username) && storedHashedPassword.equals(enteredHashedPassword)) {
+                    if (storedUsername.equalsIgnoreCase(username) && storedHashedPassword.equals(enteredHashedPassword)) {
                         return true; // Match found
                     }
                 }
