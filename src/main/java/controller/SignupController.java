@@ -21,7 +21,13 @@ public class SignupController {
     private PasswordField rePasswordField;
 
     @FXML
-    private Label statusSignup;
+    private Label statusSignup1;
+
+    @FXML
+    private Label statusSignup2;
+
+    @FXML
+    private Label statusSignup3;
 
     @FXML
     private TextField usernameField;
@@ -49,7 +55,7 @@ public class SignupController {
         String rePassword = rePasswordField.getText();
 
         if (ValidateUser.checkDuplicateUsername("src/main/java/data/users.csv", username)){
-            statusSignup.setText("Username already exists.");
+            statusSignup1.setText("Username already exists.");
             return;
         };
 
@@ -59,64 +65,87 @@ public class SignupController {
         // Handle username validation results
         switch (validateUsername) {
             case 1:
-                statusSignup.setText("Username is empty.");
+                statusSignup1.setText("Username is empty.");
                 return;
             case 2:
-                statusSignup.setText("Username can't start with a number.");
+                statusSignup1.setText("Username can't start with a number.");
                 return;
             case 3:
-                statusSignup.setText("Invalid characters in username.");
+                statusSignup1.setText("Invalid characters in username.");
                 return;
             case 4:
-                statusSignup.setText("Username too short (min 4 chars).");
+                statusSignup1.setText("Username too short (min 4 chars).");
                 return;
         }
 
         // Handle password validation results
         switch (validatePassword) {
             case 1:
-                statusSignup.setText("Password is empty.");
+                statusSignup1.setText("Password is empty.");
                 return;
             case 2:
-                statusSignup.setText("Password length must be 8–20.");
+                statusSignup1.setText("Password length must be 8–20.");
                 return;
             case 3:
-                statusSignup.setText("Password is missing uppercase letter.");
+                statusSignup1.setText("Password is missing uppercase letter.");
                 return;
             case 4:
-                statusSignup.setText("Password is missing lowercase letter.");
+                statusSignup1.setText("Password is missing lowercase letter.");
                 return;
             case 5:
-                statusSignup.setText("Password is missing a number.");
+                statusSignup1.setText("Password is missing a number.");
                 return;
             case 6:
-                statusSignup.setText("Password is missing special char.");
+                statusSignup1.setText("Password is missing special char.");
                 return;
         }
 
         // Check if password and re-entered password match
         if (!password.equals(rePassword)) {
-            statusSignup.setText("Passwords don't match.");
+            statusSignup1.setText("Passwords don't match.");
             return;
         }
+    }
 
-        statusSignup.setText("Nice!");
-
-        // TODO: When the user clicks Next, it takes the user to the next step of the signup.
-
+    private void loadNext(ActionEvent event, String fxmlFile, String title) throws IOException {
         // Load the second signup screen
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("Signup2.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlFile));
         Parent root = loader.load();
 
         // Set up and show the signup window
         Stage stage = new Stage();
-        stage.setTitle("Create Account");
+        stage.setTitle(title);
         stage.setScene(new Scene(root));
         stage.show();
 
         // Close the current login window
         ((Node) event.getSource()).getScene().getWindow().hide();
+    }
 
+    @FXML
+    private void nextSignup2(ActionEvent event) throws IOException {
+        loadNext(event, "Signup2.fxml", "Create Account");
+    }
+
+    @FXML
+    private void nextSignup3(ActionEvent event) throws IOException {
+
+        String currentLevel = currentLevelChoiceBox.getValue();
+        String goalLevel = goalLevelChoiceBox.getValue();
+
+        // Check if at least one is not selected
+        if (currentLevel == null) {
+            statusSignup2.setText("Please select your current level");
+            return;
+        }
+
+        // Check if goal level is selected (only applies if current is not ADVANCED)
+        if (!(currentLevel.equals("ADVANCED")) && goalLevel == null) {
+            statusSignup2.setText("Please select your goal level.");
+            return;
+        }
+
+        loadNext(event, "Signup3.fxml", "Create Account");
     }
 
 
@@ -128,7 +157,7 @@ public class SignupController {
      * @param title     The title to display in the new window.
      * @throws IOException If the FXML file cannot be loaded.
      */
-    private void loadScene(ActionEvent event, String fxmlFile, String title) throws IOException {
+    private void goBack(ActionEvent event, String fxmlFile, String title) throws IOException {
         // Load the FXML layout
         Parent root = FXMLLoader.load(getClass().getResource(fxmlFile));
 
@@ -151,7 +180,7 @@ public class SignupController {
      */
     @FXML
     private void backToLogin(ActionEvent event) throws IOException {
-        loadScene(event, "Login.fxml", "Login");
+        goBack(event, "Login.fxml", "Login");
     }
 
     /**
@@ -162,7 +191,18 @@ public class SignupController {
      */
     @FXML
     private void backToSignup1(ActionEvent event) throws IOException {
-        loadScene(event, "Signup1.fxml", "Create Account");
+        goBack(event, "Signup1.fxml", "Create Account");
+    }
+
+    /**
+     * Handles the back button action to return to the second sign-up step.
+     *
+     * @param event The ActionEvent triggered by clicking the back button.
+     * @throws IOException If the FXML file for the first sign-up step cannot be loaded.
+     */
+    @FXML
+    private void backToSignup2(ActionEvent event) throws IOException {
+        goBack(event, "Signup2.fxml", "Create Account");
     }
 
 

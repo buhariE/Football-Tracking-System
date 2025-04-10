@@ -37,7 +37,7 @@
             </Label>
             <TextField fx:id="usernameField" layoutX="89.0" layoutY="147.0" prefHeight="34.0" prefWidth="164.0" promptText="Username" />
             <PasswordField fx:id="passwordField" layoutX="90.0" layoutY="194.0" prefHeight="34.0" prefWidth="164.0" promptText="Password" />
-            <Label fx:id="statusSignup" layoutX="27.0" layoutY="290.0" prefHeight="18.0" prefWidth="244.0" textFill="RED">
+            <Label fx:id="statusSignup1" layoutX="27.0" layoutY="290.0" prefHeight="18.0" prefWidth="244.0" textFill="RED">
                <font>
                   <Font size="14.0" />
                </font>
@@ -54,7 +54,7 @@
                </font>
             </Label>
             <Button fx:id="backButton" layoutX="20.0" layoutY="318.0" mnemonicParsing="false" onAction="#backToLogin" style="-fx-background-color: #000000;" text="&lt;" textFill="WHITE" />
-            <Button fx:id="nextButton" layoutX="220.0" layoutY="318.0" mnemonicParsing="false" onAction="#onSignup" style="-fx-background-color: #000000;" text="NEXT" textFill="WHITE" />
+            <Button fx:id="nextButton" layoutX="220.0" layoutY="318.0" mnemonicParsing="false" onAction="#nextSignup2" style="-fx-background-color: #000000;" text="NEXT" textFill="WHITE" />
             <Label layoutX="107.0" layoutY="81.0" text="STEP I">
                <font>
                   <Font name="System Bold" size="24.0" />
@@ -70,6 +70,11 @@
                   <Font name="System Bold" size="9.0" />
                </font>
             </Button>
+            <Label layoutX="92.0" layoutY="110.0" text="CERDENTIALS">
+               <font>
+                  <Font name="System Bold" size="18.0" />
+               </font>
+            </Label>
          </children>
       </AnchorPane>
    </center>

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.SignupController">
+   <left>
+      <AnchorPane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #000000;" BorderPane.alignment="CENTER">
+         <children>
+            <ImageView fitHeight="282.0" fitWidth="326.0" layoutX="-7.0" layoutY="75.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@logo.png" />
+               </image>
+            </ImageView>
+         </children>
+      </AnchorPane>
+   </left>
+   <center>
+      <AnchorPane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+         <children>
+            <Label fx:id="statusSignup3" layoutX="20.0" layoutY="293.0" prefHeight="18.0" prefWidth="244.0" textAlignment="CENTER" textFill="RED">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Label>
+            <Button fx:id="backButton" layoutX="20.0" layoutY="318.0" mnemonicParsing="false" onAction="#backToSignup2" style="-fx-background-color: #000000;" text="&lt;" textFill="WHITE" />
+            <Button fx:id="nextButton" layoutX="220.0" layoutY="318.0" mnemonicParsing="false" onAction="#onSignup" style="-fx-background-color: #000000;" text="NEXT" textFill="WHITE" />
+            <Label layoutX="103.0" layoutY="84.0" text="STEP III">
+               <font>
+                  <Font name="System Bold" size="24.0" />
+               </font>
+            </Label>
+            <Label layoutX="69.0" layoutY="122.0" text="WORKOUT DETAILS" textAlignment="CENTER">
+               <font>
+                  <Font name="System Bold" size="18.0" />
+               </font>
+            </Label>
+            <Label layoutX="11.0" layoutY="168.0" text="POSITION">
+               <font>
+                  <Font name="System Bold" size="16.0" />
+               </font>
+            </Label>
+            <Label layoutX="13.0" layoutY="201.0" text="FREQUENCY">
+               <font>
+                  <Font name="System Bold" size="16.0" />
+               </font>
+            </Label>
+            <Label layoutX="13.0" layoutY="233.0" text="NUMBER OF DAYS">
+               <font>
+                  <Font name="System Bold" size="16.0" />
+               </font>
+            </Label>
+            <Label layoutX="13.0" layoutY="263.0" text="DURATION">
+               <font>
+                  <Font name="System Bold" size="16.0" />
+               </font>
+            </Label>
+            <ChoiceBox layoutX="112.0" layoutY="198.0" prefHeight="25.0" prefWidth="101.0" />
+            <ChoiceBox layoutX="154.0" layoutY="230.0" prefHeight="25.0" prefWidth="34.0" />
+            <ChoiceBox layoutX="88.0" layoutY="166.0" prefHeight="25.0" prefWidth="102.0" />
+            <ChoiceBox layoutX="103.0" layoutY="261.0" prefHeight="25.0" prefWidth="70.0" />
+         </children>
+      </AnchorPane>
+   </center>
+</BorderPane>

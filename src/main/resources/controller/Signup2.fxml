@@ -24,13 +24,13 @@
    <center>
       <AnchorPane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
          <children>
-            <Label fx:id="statusSignup" layoutX="27.0" layoutY="273.0" prefHeight="18.0" prefWidth="244.0" textAlignment="CENTER" textFill="RED">
+            <Label fx:id="statusSignup2" layoutX="27.0" layoutY="273.0" prefHeight="18.0" prefWidth="244.0" textAlignment="CENTER" textFill="RED">
                <font>
                   <Font size="14.0" />
                </font>
             </Label>
             <Button fx:id="backButton" layoutX="20.0" layoutY="318.0" mnemonicParsing="false" onAction="#backToSignup1" style="-fx-background-color: #000000;" text="&lt;" textFill="WHITE" />
-            <Button fx:id="nextButton" layoutX="220.0" layoutY="318.0" mnemonicParsing="false" onAction="#onSignup" style="-fx-background-color: #000000;" text="NEXT" textFill="WHITE" />
+            <Button fx:id="nextButton" layoutX="220.0" layoutY="318.0" mnemonicParsing="false" onAction="#nextSignup3" style="-fx-background-color: #000000;" text="NEXT" textFill="WHITE" />
             <Label layoutX="107.0" layoutY="81.0" text="STEP II">
                <font>
                   <Font name="System Bold" size="24.0" />
