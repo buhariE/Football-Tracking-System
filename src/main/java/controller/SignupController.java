@@ -26,6 +26,12 @@ public class SignupController {
     @FXML
     private TextField usernameField;
 
+    @FXML
+    private ChoiceBox<String> currentLevelChoiceBox;
+
+    @FXML
+    private ChoiceBox<String> goalLevelChoiceBox;
+
 
     /**
      * Handles the "Next" button action on the sign-up form.
@@ -41,6 +47,11 @@ public class SignupController {
         String username = usernameField.getText();
         String password = passwordField.getText();
         String rePassword = rePasswordField.getText();
+
+        if (ValidateUser.checkDuplicateUsername("src/main/java/data/users.csv", username)){
+            statusSignup.setText("Username already exists.");
+            return;
+        };
 
         int validateUsername = ValidateUser.validateUsername(username);
         int validatePassword = ValidateUser.validatePassword(password);
@@ -92,29 +103,66 @@ public class SignupController {
         statusSignup.setText("Nice!");
 
         // TODO: When the user clicks Next, it takes the user to the next step of the signup.
+
+        // Load the second signup screen
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("Signup2.fxml"));
+        Parent root = loader.load();
+
+        // Set up and show the signup window
+        Stage stage = new Stage();
+        stage.setTitle("Create Account");
+        stage.setScene(new Scene(root));
+        stage.show();
+
+        // Close the current login window
+        ((Node) event.getSource()).getScene().getWindow().hide();
+
     }
 
 
     /**
-     * Handles the back button action on the sign-up screen.
-     * Loads the login screen in a new stage and closes the current sign-up window.
+     * Loads a new FXML scene into a fresh stage and closes the current window.
+     *
+     * @param event     The ActionEvent triggered by the user (e.g., button click).
+     * @param fxmlFile  The name of the FXML file to load (e.g., "Login.fxml").
+     * @param title     The title to display in the new window.
+     * @throws IOException If the FXML file cannot be loaded.
+     */
+    private void loadScene(ActionEvent event, String fxmlFile, String title) throws IOException {
+        // Load the FXML layout
+        Parent root = FXMLLoader.load(getClass().getResource(fxmlFile));
+
+        // Set up and show the new stage with the specified scene and title
+        Stage stage = new Stage();
+        stage.setTitle(title);
+        stage.setScene(new Scene(root));
+        stage.show();
+
+        // Close the current window
+        ((Node) event.getSource()).getScene().getWindow().hide();
+    }
+
+
+    /**
+     * Handles the back button action to return to the login screen.
      *
      * @param event The ActionEvent triggered by clicking the back button.
      * @throws IOException If the FXML file for the login screen cannot be loaded.
      */
     @FXML
     private void backToLogin(ActionEvent event) throws IOException {
-        // Load the login screen FXML
-        Parent loginRoot = FXMLLoader.load(getClass().getResource("Login.fxml"));
+        loadScene(event, "Login.fxml", "Login");
+    }
 
-        // Create a new stage and show the login scene
-        Stage stage = new Stage();
-        stage.setTitle("Login");
-        stage.setScene(new Scene(loginRoot));
-        stage.show();
-
-        // Close the current (sign-up) window
-        ((Node) event.getSource()).getScene().getWindow().hide();
+    /**
+     * Handles the back button action to return to the first sign-up step.
+     *
+     * @param event The ActionEvent triggered by clicking the back button.
+     * @throws IOException If the FXML file for the first sign-up step cannot be loaded.
+     */
+    @FXML
+    private void backToSignup1(ActionEvent event) throws IOException {
+        loadScene(event, "Signup1.fxml", "Create Account");
     }
 
 
@@ -159,7 +207,44 @@ public class SignupController {
     }
 
 
+    /**
+     * Initializes the sign-up screen (Step 2) with dynamic behavior for current level and goal level selection.
+     * This method checks if the required ChoiceBoxes are present in the current FXML file before applying logic
+     * to avoid null pointer exceptions.
+     */
     @FXML
-        public void initialize() {
+    public void initialize() {
+        // Ensure both ChoiceBoxes exist in the current FXML
+        if (currentLevelChoiceBox != null && goalLevelChoiceBox != null) {
+
+            // Populate current level options
+            currentLevelChoiceBox.getItems().addAll("BEGINNER", "INTERMEDIATE", "ADVANCED");
+
+            // Disable goal level initially until a current level is selected
+            goalLevelChoiceBox.setDisable(true);
+
+            // Add a listener to update goal level options based on current level selection
+            currentLevelChoiceBox.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
+                // Clear previous goal level options and disable the box
+                goalLevelChoiceBox.getItems().clear();
+                goalLevelChoiceBox.setDisable(true);
+
+                // Return early if nothing is selected
+                if (newVal == null) return;
+
+                // Enable and set valid goal level options based on current selection
+                switch (newVal) {
+                    case "BEGINNER" -> {
+                        goalLevelChoiceBox.setDisable(false);
+                        goalLevelChoiceBox.getItems().addAll("INTERMEDIATE", "ADVANCED");
+                    }
+                    case "INTERMEDIATE" -> {
+                        goalLevelChoiceBox.setDisable(false);
+                        goalLevelChoiceBox.getItems().add("ADVANCED");
+                    }
+                }
+            });
+        }
     }
+
 }

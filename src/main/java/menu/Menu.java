@@ -12,8 +12,8 @@ public class Menu {
      * @throws Exception Handles any unexpected input or file access issues
      */
     public static void main(String[] args) throws Exception {
-        String userFile = "data/users.csv";
-        String credentialFile = "data/credentials.csv";
+        String userFile = "src/main/java/data/users.csv";
+        String credentialFile = "src/main/java/data/credentials.csv";
 
         if (args.length > 0){
             userFile = args[0];
