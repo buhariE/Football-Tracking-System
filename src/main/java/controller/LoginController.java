@@ -1,10 +1,11 @@
 package controller;
 
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.PasswordField;
-import javafx.scene.control.TextField;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.*;
+import javafx.scene.control.*;
+import javafx.stage.*;
 import user.ValidateUser;
 
 public class LoginController {
@@ -42,7 +43,7 @@ public class LoginController {
      * @throws Exception If any validation or file reading error occurs.
      */
     @FXML
-    private void onLogin(javafx.event.ActionEvent actionEvent) throws Exception {
+    private void onLogin(ActionEvent actionEvent) throws Exception {
 
         // Get the input values from the username and password fields
         String username = usernameField.getText();
@@ -59,5 +60,28 @@ public class LoginController {
             // If credentials are invalid, show an error message
             statusLogin.setText("Your Username or Password is incorrect.");
         }
+    }
+
+    /**
+     * Handles the "Create one!" hyperlink/button action from the login screen.
+     * Loads the first sign-up window in a new stage, and hides the current login window.
+     *
+     * @param event The ActionEvent triggered by clicking the "Create one!" link.
+     * @throws Exception If loading the FXML file fails.
+     */
+    @FXML
+    private void onCreateOne(ActionEvent event) throws Exception {
+        // Load the first signup screen
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("Signup1.fxml"));
+        Parent root = loader.load();
+
+        // Set up and show the signup window
+        Stage stage = new Stage();
+        stage.setTitle("Create Account");
+        stage.setScene(new Scene(root));
+        stage.show();
+
+        // Close the current login window
+        ((Node) event.getSource()).getScene().getWindow().hide();
     }
 }
