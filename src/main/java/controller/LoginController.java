@@ -58,7 +58,7 @@ public class LoginController {
             statusLogin.setStyle("-fx-text-fill: green");
         } else {
             // If credentials are invalid, show an error message
-            statusLogin.setText("Your Username or Password is incorrect.");
+            statusLogin.setText("Username or Password is incorrect.");
         }
     }
 

@@ -1,18 +1,19 @@
 package controller;
 
+import data.Frequency;
+import data.PlayerPositions;
 import javafx.event.*;
 import javafx.fxml.*;
 import javafx.scene.*;
 import javafx.scene.control.*;
 import javafx.stage.*;
+import user.Level;
 import user.ValidateUser;
-
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 
 public class SignupController {
-
-    @FXML
-    private Button nextButton;
 
     @FXML
     private PasswordField passwordField;
@@ -33,10 +34,22 @@ public class SignupController {
     private TextField usernameField;
 
     @FXML
-    private ChoiceBox<String> currentLevelChoiceBox;
+    private ChoiceBox<Level> currentLevelChoiceBox;
 
     @FXML
-    private ChoiceBox<String> goalLevelChoiceBox;
+    private ChoiceBox<Level> goalLevelChoiceBox;
+
+    @FXML
+    private ChoiceBox<PlayerPositions> positionChoiceBox;
+
+    @FXML
+    private ChoiceBox<Frequency> frequencyChoiceBox;
+
+    @FXML
+    private ChoiceBox<Integer> daysChoiceBox;
+
+    @FXML
+    private ChoiceBox<Integer> durationChoiceBox;
 
 
     /**
@@ -105,48 +118,97 @@ public class SignupController {
             statusSignup1.setText("Passwords don't match.");
             return;
         }
+        nextSignup1(event);
     }
 
+
+    /**
+     * Loads the specified FXML screen and opens it in a new stage.
+     * Closes the current window after loading the new one.
+     *
+     * @param event     The ActionEvent triggered by the user (e.g., button click).
+     * @param fxmlFile  The FXML file to load (e.g., "Signup2.fxml").
+     * @param title     The title to display in the new window.
+     * @throws IOException If the FXML file cannot be loaded.
+     */
     private void loadNext(ActionEvent event, String fxmlFile, String title) throws IOException {
-        // Load the second signup screen
         FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlFile));
         Parent root = loader.load();
 
-        // Set up and show the signup window
         Stage stage = new Stage();
         stage.setTitle(title);
         stage.setScene(new Scene(root));
         stage.show();
 
-        // Close the current login window
+        // Close the current window (e.g., previous step)
         ((Node) event.getSource()).getScene().getWindow().hide();
     }
 
+    /**
+     * Proceeds from Signup Step 1 to Step 2.
+     *
+     * @param event The ActionEvent triggered by clicking the "Next" button on Signup1.
+     * @throws IOException If the FXML file for Signup2 cannot be loaded.
+     */
     @FXML
-    private void nextSignup2(ActionEvent event) throws IOException {
+    private void nextSignup1(ActionEvent event) throws IOException {
         loadNext(event, "Signup2.fxml", "Create Account");
     }
 
+    /**
+     * Handles the transition from Signup Step 2 to Step 3.
+     * Validates that both current and goal levels are selected before proceeding.
+     *
+     * @param event The ActionEvent triggered by clicking the "Next" button on Signup2.
+     * @throws IOException If the FXML file for Signup3 cannot be loaded.
+     */
     @FXML
-    private void nextSignup3(ActionEvent event) throws IOException {
+    private void nextSignup2(ActionEvent event) throws IOException {
+        Level currentLevel = currentLevelChoiceBox.getValue();
+        Level goalLevel = goalLevelChoiceBox.getValue();
 
-        String currentLevel = currentLevelChoiceBox.getValue();
-        String goalLevel = goalLevelChoiceBox.getValue();
-
-        // Check if at least one is not selected
+        // Validate current level selection
         if (currentLevel == null) {
             statusSignup2.setText("Please select your current level");
             return;
         }
 
-        // Check if goal level is selected (only applies if current is not ADVANCED)
-        if (!(currentLevel.equals("ADVANCED")) && goalLevel == null) {
+        // Validate goal level selection (unless user is already advanced)
+        if (goalLevel == null) {
             statusSignup2.setText("Please select your goal level.");
             return;
         }
 
         loadNext(event, "Signup3.fxml", "Create Account");
     }
+
+    /**
+     * Handles final validation on Signup Step 3 and redirects user back to Login screen.
+     *
+     * @param event The ActionEvent triggered by clicking the "Finish" or "Next" button on Signup3.
+     * @throws IOException If the FXML file for the login screen cannot be loaded.
+     */
+    @FXML
+    private void nextSignup3(ActionEvent event) throws IOException {
+        PlayerPositions position = positionChoiceBox.getValue();
+        Frequency frequency = frequencyChoiceBox.getValue();
+        Integer days = daysChoiceBox.getValue();
+        Integer duration = durationChoiceBox.getValue();
+
+        // Validate all required inputs
+        if (position == null
+                || frequency == null
+                || duration == null
+                || (frequency != Frequency.DAILY && days == null))
+        {
+            statusSignup3.setText("At least one of the fields is empty.");
+            return;
+        }
+
+        // All fields valid — proceed to final action (e.g., back to login)
+        backToLogin(event);
+    }
+
 
 
     /**
@@ -183,6 +245,7 @@ public class SignupController {
         goBack(event, "Login.fxml", "Login");
     }
 
+
     /**
      * Handles the back button action to return to the first sign-up step.
      *
@@ -193,6 +256,7 @@ public class SignupController {
     private void backToSignup1(ActionEvent event) throws IOException {
         goBack(event, "Signup1.fxml", "Create Account");
     }
+
 
     /**
      * Handles the back button action to return to the second sign-up step.
@@ -248,43 +312,141 @@ public class SignupController {
 
 
     /**
-     * Initializes the sign-up screen (Step 2) with dynamic behavior for current level and goal level selection.
-     * This method checks if the required ChoiceBoxes are present in the current FXML file before applying logic
-     * to avoid null pointer exceptions.
+     * Sets up the current level and goal level ChoiceBoxes.
+     * Adds a listener to populate goal levels dynamically based on current level selection.
      */
-    @FXML
-    public void initialize() {
+    private void setupLevels() {
         // Ensure both ChoiceBoxes exist in the current FXML
         if (currentLevelChoiceBox != null && goalLevelChoiceBox != null) {
 
             // Populate current level options
-            currentLevelChoiceBox.getItems().addAll("BEGINNER", "INTERMEDIATE", "ADVANCED");
+            currentLevelChoiceBox.getItems().addAll(Level.BEGINNER, Level.INTERMEDIATE, Level.ADVANCED);
 
-            // Disable goal level initially until a current level is selected
+            // Initially disable goal level ChoiceBox until current level is selected
             goalLevelChoiceBox.setDisable(true);
 
-            // Add a listener to update goal level options based on current level selection
+            // Listener to dynamically adjust goal level choices
             currentLevelChoiceBox.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
-                // Clear previous goal level options and disable the box
                 goalLevelChoiceBox.getItems().clear();
                 goalLevelChoiceBox.setDisable(true);
 
-                // Return early if nothing is selected
                 if (newVal == null) return;
 
-                // Enable and set valid goal level options based on current selection
+                // Determine allowed goal levels based on current selection
                 switch (newVal) {
-                    case "BEGINNER" -> {
+                    case Level.BEGINNER -> {
                         goalLevelChoiceBox.setDisable(false);
-                        goalLevelChoiceBox.getItems().addAll("INTERMEDIATE", "ADVANCED");
+                        goalLevelChoiceBox.getItems().addAll(Level.INTERMEDIATE, Level.ADVANCED);
                     }
-                    case "INTERMEDIATE" -> {
+                    case Level.INTERMEDIATE -> {
                         goalLevelChoiceBox.setDisable(false);
-                        goalLevelChoiceBox.getItems().add("ADVANCED");
+                        goalLevelChoiceBox.getItems().add(Level.ADVANCED);
                     }
                 }
             });
         }
     }
 
+
+    /**
+     * Populates the position ChoiceBox with predefined player positions.
+     */
+    private void setPositionChoiceBox() {
+        if (positionChoiceBox != null) {
+            positionChoiceBox.getItems().addAll(
+                    PlayerPositions.ATTACKING,
+                    PlayerPositions.DEFENDING,
+                    PlayerPositions.GOALKEEPING
+            );
+        }
+    }
+
+
+    /**
+     * Populates the frequency ChoiceBox with available training frequencies.
+     */
+    private void setFrequencyChoiceBox() {
+        if (frequencyChoiceBox != null) {
+            frequencyChoiceBox.getItems().addAll(
+                    Frequency.DAILY,
+                    Frequency.WEEKLY,
+                    Frequency.BIWEEKLY,
+                    Frequency.MONTHLY
+            );
+        }
+    }
+
+
+    /**
+     * Sets up a listener on the frequency ChoiceBox.
+     * Dynamically populates the days ChoiceBox based on the selected frequency using a numeric range (e.g., 1–7 for weekly).
+     */
+    private void setDaysChoiceBoxListener() {
+        if (frequencyChoiceBox != null && daysChoiceBox != null) {
+            frequencyChoiceBox.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
+                daysChoiceBox.getItems().clear();
+                daysChoiceBox.setDisable(true);
+
+                if (newVal == null) return;
+
+                // Dynamically generate number range based on selected frequency
+                switch (newVal) {
+                    case Frequency.WEEKLY -> {
+                        daysChoiceBox.setDisable(false);
+                        daysChoiceBox.getItems().addAll(generateDayNumbers(Frequency.WEEKLY.getDays()));
+                    }
+                    case Frequency.BIWEEKLY -> {
+                        daysChoiceBox.setDisable(false);
+                        daysChoiceBox.getItems().addAll(generateDayNumbers(Frequency.BIWEEKLY.getDays()));
+                    }
+                    case Frequency.MONTHLY -> {
+                        daysChoiceBox.setDisable(false);
+                        daysChoiceBox.getItems().addAll(generateDayNumbers(Frequency.MONTHLY.getDays()));
+                    }
+                }
+            });
+        }
+    }
+
+
+    /**
+     * Populates the duration ChoiceBox with fixed session durations (in minutes).
+     */
+    private void setDurationChoiceBox() {
+        if (durationChoiceBox != null) {
+            durationChoiceBox.setDisable(false);
+            durationChoiceBox.getItems().addAll(5, 10, 15, 20, 25, 30);
+        }
+    }
+
+
+    /**
+     * Generates a list of integers from 1 to the given maxDay value.
+     * Used to populate the days ChoiceBox with options based on frequency.
+     *
+     * @param maxDay The maximum number of days to generate (e.g., 7, 14, 30).
+     * @return A list of integers from 1 to maxDay.
+     */
+    private List<Integer> generateDayNumbers(int maxDay) {
+        List<Integer> days = new ArrayList<>();
+        for (int i = 1; i <= maxDay; i++) {
+            days.add(i);
+        }
+        return days;
+    }
+
+
+    /**
+     * Initializes the sign-up screen (Step 2) by populating all relevant ChoiceBoxes and
+     * setting up listeners to create dynamic behavior based on user selections.
+     * Ensures all fields are safely initialized to avoid null pointer issues.
+     */
+    @FXML
+    public void initialize() {
+        setupLevels();               // Set up current and goal level interaction
+        setPositionChoiceBox();      // Set available player positions
+        setFrequencyChoiceBox();     // Set available training frequencies
+        setDaysChoiceBoxListener();  // Attach logic to generate days based on frequency
+        setDurationChoiceBox();      // Set fixed workout duration options
+    }
 }

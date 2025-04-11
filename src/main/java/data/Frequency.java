@@ -52,15 +52,4 @@ public enum Frequency {
         }
         return frequencyNames;
     }
-
-    /**
-     * Returns a formatted string representation of the frequency.
-     * Includes the frequency name and its associated number of days.
-     *
-     * @return a string
-     */
-    @Override
-    public String toString(){
-        return String.format("%s ( %d days )", this.name(),getDays());
-    }
 }

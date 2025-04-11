@@ -7,6 +7,7 @@
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
 <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.SignupController">
@@ -24,14 +25,14 @@
    <center>
       <AnchorPane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
          <children>
-            <Label fx:id="statusSignup2" layoutX="27.0" layoutY="273.0" prefHeight="18.0" prefWidth="244.0" textAlignment="CENTER" textFill="RED">
+            <Label fx:id="statusSignup2" alignment="CENTER" layoutX="27.0" layoutY="273.0" prefHeight="18.0" prefWidth="244.0" textAlignment="CENTER" textFill="RED">
                <font>
                   <Font size="14.0" />
                </font>
             </Label>
             <Button fx:id="backButton" layoutX="20.0" layoutY="318.0" mnemonicParsing="false" onAction="#backToSignup1" style="-fx-background-color: #000000;" text="&lt;" textFill="WHITE" />
-            <Button fx:id="nextButton" layoutX="220.0" layoutY="318.0" mnemonicParsing="false" onAction="#nextSignup3" style="-fx-background-color: #000000;" text="NEXT" textFill="WHITE" />
-            <Label layoutX="107.0" layoutY="81.0" text="STEP II">
+            <Button fx:id="nextButton" layoutX="220.0" layoutY="318.0" mnemonicParsing="false" onAction="#nextSignup2" style="-fx-background-color: #000000;" text="NEXT" textFill="WHITE" />
+            <Label layoutX="105.0" layoutY="93.0" text="STEP II">
                <font>
                   <Font name="System Bold" size="24.0" />
                </font>
@@ -41,18 +42,22 @@
                   <Font name="System Bold" size="18.0" />
                </font>
             </Label>
-            <Label layoutX="14.0" layoutY="180.0" text="CURRENT LEVEL">
-               <font>
-                  <Font name="System Bold" size="16.0" />
-               </font>
-            </Label>
-            <Label layoutX="14.0" layoutY="216.0" text="GOAL LEVEL">
-               <font>
-                  <Font name="System Bold" size="16.0" />
-               </font>
-            </Label>
             <ChoiceBox fx:id="currentLevelChoiceBox" layoutX="141.0" layoutY="178.0" prefHeight="25.0" prefWidth="124.0" />
-            <ChoiceBox fx:id="goalLevelChoiceBox" layoutX="141.0" layoutY="214.0" prefHeight="25.0" prefWidth="124.0" />
+            <ChoiceBox fx:id="goalLevelChoiceBox" layoutX="141.0" layoutY="215.0" prefHeight="25.0" prefWidth="124.0" />
+            <VBox layoutX="12.0" layoutY="180.0" prefHeight="69.0" prefWidth="129.0" spacing="15.0">
+               <children>
+                  <Label text="CURRENT LEVEL">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                  </Label>
+                  <Label text="GOAL LEVEL">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                  </Label>
+               </children>
+            </VBox>
          </children>
       </AnchorPane>
    </center>
