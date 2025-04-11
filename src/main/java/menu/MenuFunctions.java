@@ -343,7 +343,7 @@ public class MenuFunctions  {
                     1,
                     frequencies[workoutFrequency - 1].getDays()
             );
-            selectedFrequencyEnum += "( " + workoutDays + " days )";
+            selectedFrequencyEnum += "(" + workoutDays + " days)";
         }
 
         System.out.println("--------------------------------------------------------------------");

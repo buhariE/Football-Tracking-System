@@ -131,10 +131,15 @@ public  class User implements Comparable<User> {
      *
      * @return A formatted string containing user details.
      */
-    public String toFileFormat() {
+    public String toFullFileFormat() {
         return "UserName: " + username +
-                ", StartingLevel: " + skillLevel + ", GoalLevel: " + goalSkill;
+                ", StartingLevel: " + skillLevel +
+                ", GoalLevel: " + goalSkill +
+                ", WorkoutPlan: " + position +
+                ", WorkoutFrequency: " + workoutFrequency +
+                ", Duration: " + duration;
     }
+
 
     /**
      * Compares this workout.GenerateReport.user.User object with another object to determine equality.

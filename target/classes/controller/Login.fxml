@@ -36,8 +36,8 @@
                   <Font name="System Bold" size="18.0" />
                </font>
             </Label>
-            <TextField fx:id="usernameField" layoutX="107.0" layoutY="147.0" prefHeight="34.0" prefWidth="164.0" promptText="Username" />
-            <PasswordField fx:id="passwordField" layoutX="107.0" layoutY="195.0" prefHeight="34.0" prefWidth="164.0" promptText="Password" />
+            <TextField fx:id="usernameField" layoutX="107.0" layoutY="147.0" prefHeight="34.0" prefWidth="164.0" promptText="👤Username" />
+            <PasswordField fx:id="passwordField" layoutX="107.0" layoutY="195.0" prefHeight="34.0" prefWidth="164.0" promptText="🔑 Password" />
             <Button fx:id="loginButton" layoutX="105.0" layoutY="259.0" mnemonicParsing="false" onAction="#onLogin" prefHeight="33.0" prefWidth="71.0" style="-fx-background-color: #000000;" text="LOGIN" textFill="WHITE">
                <font>
                   <Font size="14.0" />

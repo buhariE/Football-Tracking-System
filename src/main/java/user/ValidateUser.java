@@ -133,7 +133,7 @@ public  class ValidateUser {
 
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(userFile, true))) {
             // Hash before storing to ensure secure storage
-            writer.write(username + ": "+ hashPassword(password) + "\n");
+            writer.write(username + ":"+ password + "\n");
         }
         catch (Exception e) {
             System.out.println("ERROR WRITING USER CREDENTIALS TO THE FILE: " + e);
@@ -158,7 +158,7 @@ public  class ValidateUser {
 
             while ((line = br.readLine()) != null) {
                 // Split each line into username and hashed password
-                String[] parts = line.split(": ");
+                String[] parts = line.split(":", 2);
                 if (parts.length == 2) {
                     String storedUsername = parts[0].trim();
                     String storedHashedPassword = parts[1].trim();

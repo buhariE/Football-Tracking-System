@@ -54,7 +54,7 @@ public class DataStorage {
 
         // Write in the specified file
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(userFile, true))) {
-            writer.write(user.toFileFormat() + "\n"); // Write user data in file format
+            writer.write(user.toFullFileFormat() + "\n"); // Write user data in file format
         }
         catch (Exception e) {
             System.out.println("Error writing user data to file: " + e);

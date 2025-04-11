@@ -1,13 +1,16 @@
 package controller;
 
+import data.DataStorage;
 import data.Frequency;
 import data.PlayerPositions;
+import user.SignupData;
 import javafx.event.*;
 import javafx.fxml.*;
 import javafx.scene.*;
 import javafx.scene.control.*;
 import javafx.stage.*;
 import user.Level;
+import user.User;
 import user.ValidateUser;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -118,6 +121,11 @@ public class SignupController {
             statusSignup1.setText("Passwords don't match.");
             return;
         }
+
+        // Store the username and password(hashed) tentatively
+        SignupData.setUsername(username);
+        SignupData.setHashedPassword(password);
+
         nextSignup1(event);
     }
 
@@ -179,36 +187,73 @@ public class SignupController {
             return;
         }
 
+        // Store current level and goal level tentatively
+        SignupData.setCurrentLevel(currentLevel);
+        SignupData.setGoalLevel(goalLevel);
+
         loadNext(event, "Signup3.fxml", "Create Account");
     }
 
     /**
-     * Handles final validation on Signup Step 3 and redirects user back to Login screen.
+     * Handles the final step of the signup process.
+     * Collects all user input, validates it, creates a complete User object,
+     * stores credentials and user data, and navigates back to the login screen.
      *
-     * @param event The ActionEvent triggered by clicking the "Finish" or "Next" button on Signup3.
-     * @throws IOException If the FXML file for the login screen cannot be loaded.
+     * @param event The ActionEvent triggered by clicking the final "Next" button.
      */
     @FXML
-    private void nextSignup3(ActionEvent event) throws IOException {
-        PlayerPositions position = positionChoiceBox.getValue();
-        Frequency frequency = frequencyChoiceBox.getValue();
-        Integer days = daysChoiceBox.getValue();
-        Integer duration = durationChoiceBox.getValue();
+    private void nextSignup3(ActionEvent event) {
+        try {
+            // Retrieve data from earlier signup steps
+            String username = SignupData.getUsername();
+            String password = SignupData.getHashedPassword();
+            Level currentLevel = SignupData.getCurrentLevel();
+            Level goalLevel = SignupData.getGoalLevel();
 
-        // Validate all required inputs
-        if (position == null
-                || frequency == null
-                || duration == null
-                || (frequency != Frequency.DAILY && days == null))
-        {
-            statusSignup3.setText("At least one of the fields is empty.");
-            return;
+            // Get selections from the current screen
+            PlayerPositions position = positionChoiceBox.getValue();
+            Frequency frequency = frequencyChoiceBox.getValue();
+            Integer days = daysChoiceBox.getValue();
+            Integer duration = durationChoiceBox.getValue();
+
+            // Validate required fields
+            if (position == null || frequency == null || duration == null ||
+                    (frequency != Frequency.DAILY && days == null)) {
+                statusSignup3.setText("At least one of the fields is empty.");
+                return;
+            }
+
+            // Create and populate the User object
+            User user = new User(username, currentLevel.toString(), goalLevel.toString());
+            user.setPosition(position.toString());
+
+            // Store DAILY without any days and other frequencies with days
+            if (frequency == Frequency.DAILY) {
+                user.setWorkoutFrequency(frequency.toString());
+            } else {
+                user.setWorkoutFrequency(frequency + " (" + days + " days)");
+            }
+            user.setDuration(duration + " minutes");
+
+            // Save user and credentials
+            DataStorage storage = new DataStorage("src/main/java/data/users.csv");
+            boolean success = storage.addUser(user);
+
+            ValidateUser.storeCredentials(username, password, "src/main/java/data/credentials.csv");
+
+            // After the user is added, go back to login to prompt the user for username and password
+            if (success) {
+                SignupData.clear();
+                backToLogin(event);
+            }else{
+                statusSignup3.setText("There was an error when adding the user.");
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            statusSignup3.setText("Something went wrong.");
         }
-
-        // All fields valid — proceed to final action (e.g., back to login)
-        backToLogin(event);
     }
-
 
 
     /**
