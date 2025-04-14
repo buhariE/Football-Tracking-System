@@ -9,13 +9,16 @@
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.LoginController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.LoginController">
    <left>
-      <AnchorPane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #000000;" BorderPane.alignment="CENTER">
+      <AnchorPane prefHeight="600.0" prefWidth="450.0" style="-fx-background-color: #000000;" BorderPane.alignment="TOP_RIGHT">
          <children>
-            <ImageView fitHeight="282.0" fitWidth="326.0" layoutX="-7.0" layoutY="75.0" pickOnBounds="true" preserveRatio="true">
+            <ImageView fitHeight="485.0" fitWidth="450.0" layoutY="148.0" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@logo.png" />
                </image>
@@ -24,35 +27,52 @@
       </AnchorPane>
    </left>
    <center>
-      <AnchorPane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+      <AnchorPane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #F2F4F8;" BorderPane.alignment="CENTER">
          <children>
-            <Label layoutX="19.0" layoutY="153.0" text="Username">
-               <font>
-                  <Font name="System Bold" size="18.0" />
-               </font>
-            </Label>
-            <Label layoutX="23.0" layoutY="201.0" text="Password">
-               <font>
-                  <Font name="System Bold" size="18.0" />
-               </font>
-            </Label>
-            <TextField fx:id="usernameField" layoutX="107.0" layoutY="147.0" prefHeight="34.0" prefWidth="164.0" promptText="👤Username" />
-            <PasswordField fx:id="passwordField" layoutX="107.0" layoutY="195.0" prefHeight="34.0" prefWidth="164.0" promptText="🔑 Password" />
-            <Button fx:id="loginButton" layoutX="105.0" layoutY="259.0" mnemonicParsing="false" onAction="#onLogin" prefHeight="33.0" prefWidth="71.0" style="-fx-background-color: #000000;" text="LOGIN" textFill="WHITE">
+            <Button fx:id="loginButton" layoutX="190.0" layoutY="367.0" mnemonicParsing="false" onAction="#onLogin" prefHeight="33.0" prefWidth="71.0" style="-fx-background-color: #002B5B;-fx-background-radius: 6;" text="LOGIN" textFill="WHITE">
                <font>
                   <Font size="14.0" />
                </font>
             </Button>
-            <Label fx:id="statusLogin" alignment="CENTER" layoutX="24.0" layoutY="121.0" prefHeight="18.0" prefWidth="244.0" textFill="RED">
+            <Label fx:id="statusLogin" alignment="CENTER" contentDisplay="CENTER" layoutX="91.0" layoutY="194.0" prefHeight="34.0" prefWidth="296.0" textFill="RED">
                <font>
                   <Font size="14.0" />
                </font>
             </Label>
-            <Label layoutX="56.0" layoutY="320.0" text="Don't have an account?" />
-            <Hyperlink fx:id="createOne" layoutX="182.0" layoutY="317.0" onAction="#onCreateOne" text="Create one!" />
-            <Label layoutX="69.0" layoutY="75.0" style="-fx-text-fill: #333333;" text="WELCOME!">
+            <Label layoutX="131.0" layoutY="422.0" text="Don't have an account?" />
+            <Hyperlink fx:id="createOne" layoutX="258.0" layoutY="419.0" onAction="#onCreateOne" text="Create one!" />
+            <Label alignment="CENTER" contentDisplay="CENTER" layoutX="59.0" layoutY="93.0" prefHeight="58.0" prefWidth="360.0" style="-fx-text-fill: #333333; -fx-font-weight: 500;" text="WELCOME TO YOUR OWN">
                <font>
-                  <Font name="System Bold" size="30.0" />
+                  <Font name="Avenir Next Condensed Demi Bold" size="18.0" />
+               </font>
+            </Label>
+            <GridPane hgap="10.0" layoutX="61.0" layoutY="263.0" prefWidth="350.0" vgap="15.0">
+              <columnConstraints>
+                <ColumnConstraints hgrow="SOMETIMES" maxWidth="163.81536865234375" minWidth="10.0" prefWidth="119.75" />
+                <ColumnConstraints hgrow="SOMETIMES" maxWidth="221.0230712890625" minWidth="10.0" prefWidth="220.25" />
+              </columnConstraints>
+              <rowConstraints>
+                <RowConstraints maxHeight="34.0" minHeight="34.0" prefHeight="34.0" />
+                <RowConstraints maxHeight="30.0" minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+              </rowConstraints>
+               <children>
+                  <Label text="Username">
+                     <font>
+                        <Font name="Avenir Next Condensed Demi Bold" size="24.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="usernameField" prefHeight="34.0" prefWidth="164.0" promptText="👤Username" GridPane.columnIndex="1" />
+                  <Label text="Password" GridPane.rowIndex="1">
+                     <font>
+                        <Font name="Avenir Next Condensed Demi Bold" size="24.0" />
+                     </font>
+                  </Label>
+                  <PasswordField fx:id="passwordField" prefHeight="34.0" prefWidth="164.0" promptText="🔑 Password" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+               </children>
+            </GridPane>
+            <Label alignment="CENTER" layoutX="59.0" layoutY="130.0" prefHeight="58.0" prefWidth="360.0" style="-fx-text-fill: #002B5B;" text="FOOTBALL TRAINING SYSTEM" textFill="#002b5b">
+               <font>
+                  <Font name="Avenir Next Condensed Demi Bold" size="25.0" />
                </font>
             </Label>
          </children>

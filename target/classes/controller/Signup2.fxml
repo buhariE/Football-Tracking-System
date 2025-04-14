@@ -7,14 +7,17 @@
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.SignupController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.SignupController">
    <left>
-      <AnchorPane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #000000;" BorderPane.alignment="CENTER">
+      <AnchorPane prefHeight="600.0" prefWidth="450.0" style="-fx-background-color: #000000;" BorderPane.alignment="TOP_RIGHT">
          <children>
-            <ImageView fitHeight="282.0" fitWidth="326.0" layoutX="-7.0" layoutY="75.0" pickOnBounds="true" preserveRatio="true">
+            <ImageView fitHeight="485.0" fitWidth="450.0" layoutY="148.0" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@logo.png" />
                </image>
@@ -23,41 +26,52 @@
       </AnchorPane>
    </left>
    <center>
-      <AnchorPane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+      <AnchorPane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #F2F4F8;" BorderPane.alignment="CENTER">
          <children>
-            <Label fx:id="statusSignup2" alignment="CENTER" layoutX="27.0" layoutY="273.0" prefHeight="18.0" prefWidth="244.0" textAlignment="CENTER" textFill="RED">
+            <Label fx:id="statusSignup2" alignment="CENTER" contentDisplay="CENTER" layoutX="91.0" layoutY="194.0" prefHeight="34.0" prefWidth="296.0" textFill="RED">
                <font>
                   <Font size="14.0" />
                </font>
             </Label>
-            <Button fx:id="backButton" layoutX="20.0" layoutY="318.0" mnemonicParsing="false" onAction="#backToSignup1" style="-fx-background-color: #000000;" text="&lt;" textFill="WHITE" />
-            <Button fx:id="nextButton" layoutX="220.0" layoutY="318.0" mnemonicParsing="false" onAction="#nextSignup2" style="-fx-background-color: #000000;" text="NEXT" textFill="WHITE" />
-            <Label layoutX="105.0" layoutY="93.0" text="STEP II">
+            <Button fx:id="backButton" layoutX="63.0" layoutY="430.0" mnemonicParsing="false" onAction="#backToSignup1" prefHeight="33.0" prefWidth="40.0" style="-fx-background-color: #002B5B;-fx-background-radius: 6;" text="&lt;" textFill="WHITE" />
+            <Button fx:id="nextButton" layoutX="322.0" layoutY="428.0" mnemonicParsing="false" onAction="#nextSignup2" prefHeight="33.0" prefWidth="71.0" style="-fx-background-color: #002B5B;-fx-background-radius: 6;" text="NEXT" textFill="WHITE" />
+            <Label alignment="CENTER" contentDisplay="CENTER" layoutX="59.0" layoutY="93.0" prefHeight="58.0" prefWidth="360.0" style="-fx-text-fill: #333333; -fx-font-weight: 500;" text="STEP II">
                <font>
-                  <Font name="System Bold" size="24.0" />
+                  <Font name="Avenir Next Condensed Demi Bold" size="18.0" />
                </font>
             </Label>
-            <Label layoutX="110.0" layoutY="122.0" text="LEVELS">
+            <Label alignment="CENTER" layoutX="59.0" layoutY="130.0" prefHeight="58.0" prefWidth="360.0" style="-fx-text-fill: #002B5B;" text="LEVELS" textFill="#002b5b">
                <font>
-                  <Font name="System Bold" size="18.0" />
+                  <Font name="Avenir Next Condensed Demi Bold" size="25.0" />
                </font>
             </Label>
-            <ChoiceBox fx:id="currentLevelChoiceBox" layoutX="141.0" layoutY="178.0" prefHeight="25.0" prefWidth="124.0" />
-            <ChoiceBox fx:id="goalLevelChoiceBox" layoutX="141.0" layoutY="215.0" prefHeight="25.0" prefWidth="124.0" />
-            <VBox layoutX="12.0" layoutY="180.0" prefHeight="69.0" prefWidth="129.0" spacing="15.0">
+            <VBox layoutX="12.0" layoutY="180.0" prefHeight="69.0" prefWidth="129.0" spacing="15.0" />
+            <GridPane hgap="10.0" layoutX="33.0" layoutY="263.0" prefWidth="380.0" vgap="15.0">
+               <columnConstraints>
+                  <ColumnConstraints hgrow="SOMETIMES" maxWidth="317.60968017578125" minWidth="10.0" prefWidth="162.68536376953125" />
+                  <ColumnConstraints hgrow="SOMETIMES" maxWidth="228.6292724609375" minWidth="10.0" prefWidth="207.31463623046875" />
+               </columnConstraints>
+
+               <rowConstraints>
+                  <RowConstraints maxHeight="34.0" minHeight="34.0" prefHeight="34.0" />
+                  <RowConstraints maxHeight="30.0" minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                  <RowConstraints />
+               </rowConstraints>
                <children>
                   <Label text="CURRENT LEVEL">
                      <font>
-                        <Font name="System Bold" size="16.0" />
+                        <Font name="Avenir Next Condensed Demi Bold" size="24.0" />
                      </font>
                   </Label>
-                  <Label text="GOAL LEVEL">
+                  <Label text="GOAL LEVEL" GridPane.rowIndex="1">
                      <font>
-                        <Font name="System Bold" size="16.0" />
+                        <Font name="Avenir Next Condensed Demi Bold" size="24.0" />
                      </font>
                   </Label>
+                  <ChoiceBox fx:id="currentLevelChoiceBox" prefHeight="34.0" prefWidth="125.0" GridPane.columnIndex="1" />
+                  <ChoiceBox fx:id="goalLevelChoiceBox" prefHeight="34.0" prefWidth="125.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                </children>
-            </VBox>
+            </GridPane>
          </children>
       </AnchorPane>
    </center>

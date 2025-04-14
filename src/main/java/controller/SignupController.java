@@ -271,6 +271,7 @@ public class SignupController {
         // Set up and show the new stage with the specified scene and title
         Stage stage = new Stage();
         stage.setTitle(title);
+        stage.setResizable(false);
         stage.setScene(new Scene(root));
         stage.show();
 
