@@ -43,13 +43,18 @@
                   <Font size="14.0" />
                </font>
             </Button>
-            <Label fx:id="statusLogin" layoutX="23.0" layoutY="103.0" prefHeight="18.0" prefWidth="244.0" textFill="RED">
+            <Label fx:id="statusLogin" alignment="CENTER" layoutX="24.0" layoutY="121.0" prefHeight="18.0" prefWidth="244.0" textFill="RED">
                <font>
                   <Font size="14.0" />
                </font>
             </Label>
             <Label layoutX="56.0" layoutY="320.0" text="Don't have an account?" />
             <Hyperlink fx:id="createOne" layoutX="182.0" layoutY="317.0" onAction="#onCreateOne" text="Create one!" />
+            <Label layoutX="69.0" layoutY="75.0" style="-fx-text-fill: #333333;" text="WELCOME!">
+               <font>
+                  <Font name="System Bold" size="30.0" />
+               </font>
+            </Label>
          </children>
       </AnchorPane>
    </center>

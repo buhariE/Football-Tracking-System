@@ -52,7 +52,6 @@ public class LoginController {
         // Validate credentials by checking them against the credentials.csv file
         boolean validation = ValidateUser.validateCredentials(username, password, "src/main/java/data/credentials.csv");
 
-        // If user credentials are valid
         if (validation) {
 
             // Load the Dashboard.fxml layout file
@@ -73,7 +72,9 @@ public class LoginController {
             // Close the current login window
             ((Stage) ((Node) actionEvent.getSource()).getScene().getWindow()).close();
         }
-
+        else{
+            statusLogin.setText("Username and Password don't match.");
+        }
     }
 
     /**
