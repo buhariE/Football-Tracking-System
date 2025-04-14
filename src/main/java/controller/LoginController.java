@@ -52,14 +52,28 @@ public class LoginController {
         // Validate credentials by checking them against the credentials.csv file
         boolean validation = ValidateUser.validateCredentials(username, password, "src/main/java/data/credentials.csv");
 
+        // If user credentials are valid
         if (validation) {
-            // If credentials are valid, display a success message in green
-            statusLogin.setText("Login Successful!");
-            statusLogin.setStyle("-fx-text-fill: green");
-        } else {
-            // If credentials are invalid, show an error message
-            statusLogin.setText("Username or Password is incorrect.");
+
+            // Load the Dashboard.fxml layout file
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("Dashboard.fxml"));
+            Parent root = loader.load();
+
+            // Get the controller instance and pass the logged-in username to it
+            DashboardController controller = loader.getController();
+            controller.setUsername(username); // triggers personalized dashboard setup
+
+            // Create a new Stage (window) for the dashboard
+            Stage stage = new Stage();
+            stage.setTitle("Dashboard"); // Set the window title
+            stage.setScene(new Scene(root, 1280, 720)); // Set size and attach the layout
+            stage.setResizable(false); // Make dashboard window non-resizable
+            stage.show(); // Display the dashboard
+
+            // Close the current login window
+            ((Stage) ((Node) actionEvent.getSource()).getScene().getWindow()).close();
         }
+
     }
 
     /**

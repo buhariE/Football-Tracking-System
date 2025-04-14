@@ -264,9 +264,9 @@ public class SignupController {
      * @param title     The title to display in the new window.
      * @throws IOException If the FXML file cannot be loaded.
      */
-    private void goBack(ActionEvent event, String fxmlFile, String title) throws IOException {
+    protected static void goBack(ActionEvent event, String fxmlFile, String title) throws IOException {
         // Load the FXML layout
-        Parent root = FXMLLoader.load(getClass().getResource(fxmlFile));
+        Parent root = FXMLLoader.load(SignupController.class.getResource(fxmlFile));
 
         // Set up and show the new stage with the specified scene and title
         Stage stage = new Stage();
