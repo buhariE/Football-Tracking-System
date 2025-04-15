@@ -49,6 +49,12 @@ public class LoginController {
         String username = usernameField.getText();
         String password = passwordField.getText();
 
+        // Check if either field is empty
+        if (username.isEmpty() || password.isEmpty()) {
+            statusLogin.setText("Please enter both username and password.");
+            return;
+        }
+
         // Validate credentials by checking them against the credentials.csv file
         boolean validation = ValidateUser.validateCredentials(username, password, "src/main/java/data/credentials.csv");
 
