@@ -224,7 +224,12 @@ public class SignupController {
             }
 
             // Create and populate the User object
-            User user = new User(username, currentLevel.toString(), goalLevel.toString());
+            User user;
+            if (currentLevel == Level.ADVANCED) {
+                user = new User(username, currentLevel.toString(), currentLevel.toString());
+            } else {
+                user = new User(username, currentLevel.toString(), goalLevel.toString());
+            }
             user.setPosition(position.toString());
 
             // Store DAILY without any days and other frequencies with days
