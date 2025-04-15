@@ -11,4 +11,6 @@
             fx:controller="controller.ReportController"
             prefHeight="400.0" prefWidth="600.0">
 
+<!--    Anything you add in the scenebuilder or hardcode goes here!-->
+
 </AnchorPane>
