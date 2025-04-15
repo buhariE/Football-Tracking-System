@@ -6,6 +6,7 @@ import data.Skills;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.GridPane;
@@ -21,6 +22,12 @@ public class DashboardController {
 
     @FXML
     private GridPane skillCardGrid; // The grid layout that holds all skill cards
+
+    @FXML
+    private Label welcomeLabel;
+
+    @FXML
+    private VBox menuVBox;
 
     private String username; // Stores the currently logged-in user's username
 
@@ -150,10 +157,21 @@ public class DashboardController {
     }
 
     /**
+     * Hides/Shows the Menu Bar if the user clicks it
+     */
+    @FXML
+    private void toggleMenu() {
+        boolean isVisible = menuVBox.isVisible();
+        menuVBox.setVisible(!isVisible);     // Hide/show it visually
+        menuVBox.setManaged(!isVisible);     // Include/exclude it from layout
+    }
+
+
+    /**
      * Initializes the dashboard.
      */
     @FXML
     public void initialize() {
-        // intentionally left blank
+        welcomeLabel.setText("WELCOME TO YOUR DASHBOARD");
     }
 }

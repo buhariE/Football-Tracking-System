@@ -182,7 +182,7 @@ public class SignupController {
         }
 
         // Validate goal level selection (unless user is already advanced)
-        if (goalLevel == null) {
+        if (goalLevel == null && !(currentLevel.equals(Level.ADVANCED))) {
             statusSignup2.setText("Please select your goal level.");
             return;
         }
