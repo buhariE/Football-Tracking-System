@@ -62,6 +62,9 @@ public class DashboardController {
             if (fxmlPath.equals("WorkoutPlan.fxml")) {
                 WorkoutPlanController controller = loader.getController();
                 controller.setUsername(username);
+            } else if (fxmlPath.equals("LogWorkout.fxml")) {
+                LogWorkoutController controller = loader.getController();
+                controller.setUsername(username);
             }
 
             // Replace the current view in the center of the dashboard
