@@ -1,6 +1,7 @@
 package controller;
 import com.lowagie.text.*;
 
+import com.lowagie.text.pdf.PdfPTable;
 import com.lowagie.text.pdf.PdfWriter;
 import data.DataStorage;
 import data.PlayerPositions;
@@ -37,7 +38,14 @@ public class createPDF {
             document.add(new Paragraph("")); //new line
             document.add(new Paragraph("\n============================================================"));
             document.add(new Paragraph("Training History "));
-            document.add(new Paragraph("---------------------------------------------------------------"));
+            document.add(new Paragraph("----------------------------------------------------------------------"));
+            PdfPTable table = new PdfPTable(3);
+            table.setWidthPercentage(100);
+            table.setSpacingBefore(10f);
+            table.setSpacingAfter(10f);
+            table.addCell("DATE");
+            table.addCell("WORKOUT");
+            table.addCell("COMPLETION %");
             String[] skillareas = PlayerPositions.skillNames(report.getPosition().getPositionName());
             String userfile = "src/main/java/data/users.csv";
             for (String skill : skillareas) {
@@ -47,11 +55,14 @@ public class createPDF {
                     if (parts.length >= 2) {
                         String percentage = parts[0];
                         String date = parts[1];
-                        document.add(new Paragraph(date + " -" + java.time.LocalDate.now() + "    |    "+ skill +"    |    " + percentage));
+                        table.addCell(date + " -" + java.time.LocalDate.now() );
+                        table.addCell(skill);
+                        table.addCell(percentage);
 
                     }
                 }
             }
+            document.add(table);
             document.close();
             System.out.println("PDF saved to: " + filepath);
 

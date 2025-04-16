@@ -228,10 +228,11 @@ public class ReportController {
     public void onSaveClick() {
 
             if (report != null) {
-                createPDF.saveUserReport("src/main/java/user/report.pdf", report);
+                String desktopFile = System.getProperty("user.home") + "/Desktop/report.pdf";
+                createPDF.saveUserReport(desktopFile, report);
 
                 try {
-                    File file = new File("src/main/java/user/report.pdf");
+                    File file = new File(desktopFile);
                     if (file.exists() && Desktop.isDesktopSupported()) {
                         Desktop.getDesktop().open(file);
                     } else {
