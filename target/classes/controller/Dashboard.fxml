@@ -5,11 +5,8 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.ColumnConstraints?>
-<?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
-<?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
@@ -44,9 +41,9 @@
             <padding>
                 <Insets left="20.0" top="40.0" />
             </padding>
-            <Button onAction="#onWorkoutPlanClick" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 20px; -fx-font-family: 'Avenir Next Condensed Demi Bold'; -fx-alignment: CENTER_LEFT;" text="WORKOUT PLAN" />
-            <Button onAction="#onLogWorkoutClick" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 20px; -fx-font-family: 'Avenir Next Condensed Demi Bold'; -fx-alignment: CENTER_LEFT;" text="LOG WORKOUT" />
-            <Button onAction="#onReportClick" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 20px; -fx-font-family: 'Avenir Next Condensed Demi Bold'; -fx-alignment: CENTER_LEFT;" text="REPORT" />
+            <Button fx:id="workoutPlanButton" onAction="#onWorkoutPlanClick" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 20px; -fx-font-family: 'Avenir Next Condensed Demi Bold'; -fx-alignment: CENTER_LEFT;" text="WORKOUT PLAN" />
+            <Button fx:id="logWorkoutButton" onAction="#onLogWorkoutClick" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 20px; -fx-font-family: 'Avenir Next Condensed Demi Bold'; -fx-alignment: CENTER_LEFT;" text="LOG WORKOUT" />
+            <Button fx:id="reportButton" onAction="#onReportClick" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 20px; -fx-font-family: 'Avenir Next Condensed Demi Bold'; -fx-alignment: CENTER_LEFT;" text="REPORT" />
         </VBox>
     </left>
    <center>
