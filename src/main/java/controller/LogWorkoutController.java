@@ -7,6 +7,8 @@ import javafx.collections.*;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
+import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
 
 import java.time.LocalDate;
 import java.util.*;
@@ -31,9 +33,48 @@ public class LogWorkoutController {
 
         getSkillAreas();
 
-        logChoiceBox.setValue("CHOOSE SKILL");
-
         logChoiceBox.setItems(skillAreas);
+
+        // Customize the appearance of the selected item in the ComboBox
+        logChoiceBox.setButtonCell(new ListCell<>() {
+            @Override
+            protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty);
+
+                // Show default prompt text if nothing is selected
+                if (empty || item == null) {
+                    setText("CHOOSE A SKILL");
+                } else {
+                    setText(item);
+                }
+
+                // Apply consistent styling: white text, custom font, and dark background
+                setFont(Font.font("Avenir Next Condensed Demi Bold", FontWeight.NORMAL, 18));
+                setTextFill(javafx.scene.paint.Color.WHITE);
+                setStyle("-fx-background-color: #2C2C3E; -fx-alignment: CENTER;");
+            }
+        });
+
+        // Customize the appearance of each item in the dropdown list of the ComboBox
+        logChoiceBox.setCellFactory(lv -> {
+            return new ListCell<>() {
+                @Override
+                protected void updateItem(String item, boolean empty) {
+                    super.updateItem(item, empty);
+
+                    // If item is empty or null, leave it blank; otherwise apply visual formatting
+                    if (empty || item == null) {
+                        setText(null);
+                    } else {
+                        setText(item);
+                        setTextFill(javafx.scene.paint.Color.WHITE);
+                        setFont(Font.font("Avenir Next Condensed Demi Bold", FontWeight.NORMAL, 18));
+                        setStyle("-fx-background-color: #2C2C3E; -fx-alignment: CENTER;");
+                    }
+                }
+            };
+        });
+
 
         String duration = userLocal().get("Duration");
 
@@ -47,9 +88,12 @@ public class LogWorkoutController {
 
                         if(duplicateLogAttempt(newVal)) {
 
-                            statusLabel.setText("You already have a duplicate log attempt");
+                            statusLabel.setText("You already logged this skill today!\nPlease select another skill.");
+                            statusLabel.setStyle("-fx-text-fill: red;");
 
                         } else {
+
+                            statusLabel.setText("");
                             logChoice = newVal;
 
                             logArea.setDisable(false);
@@ -69,16 +113,13 @@ public class LogWorkoutController {
     public void initialize() {}
 
     @FXML
-    Pane statusArea;
-
-    @FXML
     Pane logArea;
 
     @FXML
     Label statusLabel;
 
     @FXML
-    ChoiceBox<String> logChoiceBox;
+    ComboBox<String> logChoiceBox;
 
 
     @FXML
@@ -151,49 +192,75 @@ public class LogWorkoutController {
     }
 
 
+    /**
+     * Triggered when the user clicks the save button to log their workout session.
+     * <p>
+     * This method:
+     * - Checks whether all or some of the exercise input fields are filled
+     * - Displays appropriate warnings if fields are incomplete
+     * - If all fields are filled, proceeds to save the data:
+     *      - Calculates the user's session completion percentage
+     *      - Updates the user's log data via `saveLoggedInfo`
+     *      - Clears and resets the logging area for future use
+     *
+     */
     @FXML
     private void onSaveExerciseHRS() throws Exception {
 
-        boolean isError = false;
+        // Collect all duration input values from the text fields
+        String[] inputs = {
+                exercise1Data.getText(),
+                exercise2Data.getText(),
+                exercise3Data.getText(),
+                exercise4Data.getText(),
+                exercise5Data.getText()
+        };
 
-        for (int error : errors) {
+        boolean allEmpty = true;
+        boolean someEmpty = false;
 
-            if (error == 1) {
-
-                isError = true;
-
-                break;
+        // Determine if the user has left all or some fields blank
+        for (String input : inputs) {
+            if (!input.isBlank()) {
+                allEmpty = false;
+            } else {
+                someEmpty = true;
             }
-
         }
 
-        if(isError) {
+        // User hasn't entered anything
+        if (allEmpty) {
+            statusLabel.setText("Please fill out all fields.");
+            return;
+        }
 
-            statusLabel.setText("ERROR OCCURRED WHILE ATTEMPTING TO SAVE EXERCISE DATA.");
-
-            statusLabel.setStyle("-fx-text-fill: red;");
-
+        // User partially filled the fields
+        if (someEmpty) {
+            statusLabel.setText("Please complete all fields before saving.");
+            return;
         } else {
+            // All fields are filled – proceed with saving
 
+            // Extract numeric duration value from the format like "20 minutes"
             int duration = Integer.parseInt(userLocal().get("Duration").split(" ")[0]);
 
-            saveLoggedInfo(duration,logChoice);
+            // Save the entered data to the file
+            saveLoggedInfo(duration, logChoice);
 
+            // Reset the log panel for future use
             clearLogTable();
 
-            statusLabel.setText("LOGGED SUCCESSFULLY!");
-
+            // Confirm to the user that logging was successful
+            statusLabel.setText("LOGGED SUCCESSFULLY FOR " + logChoice + "!");
             statusLabel.setStyle("-fx-text-fill: green;");
 
+            // Disable the log input area and re-enable skill selection
             logArea.setDisable(true);
-
             logChoiceBox.setDisable(false);
-
             logChoiceBox.setValue("CHOOSE SKILL");
-
-
         }
     }
+
 
     private void validateTextFields(String duration){
 
@@ -212,8 +279,6 @@ public class LogWorkoutController {
             } else {
 
                 statusLabel.setText("");
-
-                statusLabel.setStyle("-fx-text-fill: black;");
 
                 validateLimit(newText,mins,exercise1,0);
 
@@ -307,15 +372,11 @@ public class LogWorkoutController {
 
                 errors[i]=1;
 
-                statusLabel.setText("You have entered a duration exceeding " + limit + " minutes in "+textF.getText()+" !");
-
-                statusLabel.setStyle("-fx-text-fill: red;");
+                statusLabel.setText("You have entered a duration exceeding " + limit + " minutes for "+textF.getText()+"!");
 
             } else {
 
                 statusLabel.setText("");
-
-                statusLabel.setStyle("-fx-text-fill: black;");
 
                 errors[i]=0;
             }
@@ -424,7 +485,9 @@ public class LogWorkoutController {
 
             double cumulative = 0;
             String loggedHoursFromFile = DataStorage.getUserDirect(userFile,username,"LoggedHours");
-            if (loggedHoursFromFile == null) loggedHoursFromFile = "0";
+            if (loggedHoursFromFile == null || loggedHoursFromFile.equals("N/A")) {
+                loggedHoursFromFile = "0";
+            }
             double loggedHours = Double.parseDouble(loggedHoursFromFile);
 
             loggedMins[0] = Double.parseDouble(exercise1Data.getText());

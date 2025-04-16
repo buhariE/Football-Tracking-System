@@ -32,7 +32,7 @@
              </StackPane>
              <Button mnemonicParsing="false" onAction="#onLogout" prefHeight="47.0" prefWidth="115.0" style="-fx-background-color: #002B5B; -fx-text-fill: white; -fx-background-radius: 6;" text="LOG OUT" textFill="WHITE">
                <font>
-                  <Font name="System Bold" size="16.0" />
+                  <Font name="Avenir Next Condensed Demi Bold" size="20.0" />
                </font>
             </Button>
             <Region prefHeight="87.0" prefWidth="37.0" />
