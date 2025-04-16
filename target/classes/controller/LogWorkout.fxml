@@ -1,14 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.layout.AnchorPane?>
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="controller.LogWorkoutController"
+            prefHeight="630.0" prefWidth="1000.0">
+<!--     Anything you add in the scenebuilder or hardcode goes here!-->
 
-<AnchorPane prefHeight="633.0" prefWidth="1035.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.LogWorkoutController">
-   <children>
-      <Button layoutX="-4.0" layoutY="1.0" mnemonicParsing="false" text="Button" />
-      <Button layoutX="979.0" layoutY="2.0" mnemonicParsing="false" text="Button" />
-      <Button layoutX="978.0" layoutY="605.0" mnemonicParsing="false" text="Button" />
-      <Button layoutX="-5.0" layoutY="607.0" mnemonicParsing="false" text="Button" />
-   </children>
 </AnchorPane>

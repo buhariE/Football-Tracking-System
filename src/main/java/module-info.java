@@ -1,7 +1,7 @@
 module controller {
     requires javafx.controls;
     requires javafx.fxml;
-    requires java.desktop;
+    requires com.github.librepdf.openpdf;
     exports controller;
     opens controller to javafx.fxml;
 }

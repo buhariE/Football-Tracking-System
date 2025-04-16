@@ -114,13 +114,15 @@ public abstract class WorkOutPlan {
         Frequency output = null; // Initialize frequency enum to null
 
         if(this.frequency.endsWith(")")){
-
+            String frequencyString = this.frequency.substring(0, this.frequency.indexOf(" ")).toUpperCase(); // ex saves as WEEKLY
+            String insideparen = this.frequency.substring(this.frequency.indexOf("(") + 1, this.frequency.indexOf(")")).trim();
+            int days = Integer.parseInt(insideparen.replaceAll("[^0-9]", ""));
             String[] split = this.frequency.split(" ");
-            output = Frequency.valueOf(split[0].replace("(", ""));
-            output.setDays(Integer.parseInt(split[1]));
+            output = Frequency.valueOf(frequencyString);
+            output.setDays(days);
 
         } else {
-            output = Frequency.valueOf(this.frequency);
+            output = Frequency.valueOf(this.frequency.toUpperCase().trim());
         }
         return output;
     }

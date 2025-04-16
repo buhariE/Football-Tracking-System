@@ -1,5 +1,6 @@
 package controller;
 
+import data.DataStorage;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -7,7 +8,13 @@ import javafx.scene.Parent;
 import javafx.scene.control.Label;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
+import workout.GenerateReport;
+
+import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
+import java.util.HashMap;
 
 /**
  * Controls the main dashboard view after a user logs in.
@@ -62,6 +69,9 @@ public class DashboardController {
             if (fxmlPath.equals("WorkoutPlan.fxml")) {
                 WorkoutPlanController controller = loader.getController();
                 controller.setUsername(username);
+            } else if (fxmlPath.equals("Report.fxml")) {
+                ReportController controller = loader.getController();
+                controller.setUsername(username);
             }
 
             // Replace the current view in the center of the dashboard
@@ -98,10 +108,8 @@ public class DashboardController {
         loadView("Report.fxml", username);
     }
 
-    /**
-     * Toggles the visibility of the side menu bar.
-     * Useful for cleaner UI or responsive designs.
-     */
+
+
     @FXML
     private void toggleMenu() {
         boolean isVisible = menuVBox.isVisible();
