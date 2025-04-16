@@ -21,9 +21,14 @@ public class GenerateReport extends WorkOutPlan {
      * @param duration   the workout duration per session
      * @param frequency  the frequency of workouts
      */
+    private final String frequency;
     public GenerateReport(String username,String position, String skillLevel, String goalLevel, String duration, String frequency) {
         super(position, skillLevel, goalLevel, duration, frequency);
         this.username = username;
+        this.frequency = frequency;
+    }
+    public String getrawFrequency() {
+        return frequency;
     }
 
     // Leave this blank for now
@@ -89,5 +94,9 @@ public class GenerateReport extends WorkOutPlan {
             // Catch any unexpected issues with data loading or formatting
             System.out.println("[!] ERROR GENERATING REPORT " + e.getMessage());
         }
+    }
+
+    public String getUsername() {
+        return username;
     }
 }
