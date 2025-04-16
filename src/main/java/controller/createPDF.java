@@ -9,6 +9,15 @@ import workout.GenerateReport;
 import java.io.FileOutputStream;
 
 public class createPDF {
+    /**
+     * creates a pdf report summarizing the user's workout data and saves it to a specific file path
+     *
+     * this method pulls the user's workout plan, stats and skill history and formats them
+     * into a nicely structured PDF
+     * uses the GenerateReport object to grab all relevant info put it into the pdf file
+     * @param filepath full file path where pdf should be saved
+     * @param report the {@code GenerateReport} object containing all the data to print
+      */
     public static void saveUserReport(String filepath, GenerateReport report) {
         try {
             Document document = new Document();

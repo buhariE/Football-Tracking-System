@@ -10,10 +10,8 @@ import javafx.scene.chart.XYChart;
 import javafx.scene.control.*;
 import workout.GenerateReport;
 import javafx.collections.ObservableList;
-import javafx.collections.FXCollections;
 
 import java.util.HashMap;
-import java.util.Optional;
 
 
 public class ReportController {
@@ -51,6 +49,14 @@ public class ReportController {
     @FXML
     private Label workoutlabel;
     private GenerateReport report;
+
+    /**
+     * loads the report data for the specified user and updates the UI components according
+     * this method fetches the user's information from the csv file, builds a workout report,
+     * fills in all the labels, populates the workout table, and updates the bar chart
+     * if the username is missing or no data is found, the method ends early
+     *
+     */
     private void loadReport(){
 
         if (username == null || username.isEmpty()) {
@@ -97,6 +103,12 @@ public class ReportController {
 
     }
     private String username;
+
+    /**
+     * sets the current username for the report and triggers the report loading process
+     *
+     * @param username the usernsme of the user whose report should be displayed
+     */
     public void setUsername(String username) {
         this.username = username;
         loadReport();
@@ -105,16 +117,33 @@ public class ReportController {
 
     @FXML
     public void initialize() {
-        setupTablecolumns();
+        setupTableColumns();
 
     }
 
-    private void setupTablecolumns() {
+    /**
+     * initializes the cell value factories for the TreeTableView columns.
+     * Each colum is linked to a specific property of the {@link WorkoutLog} object:
+     * skill, percentage, and date. this setup allows the table to properly display
+     * each value in its respective column
+     *
+     * basically tells the table what to show and where to show it
+     */
+    private void setupTableColumns() {
         skillcolumn.setCellValueFactory(param -> new ReadOnlyStringWrapper(param.getValue().getValue().getSkill()));
         percentagecolumn.setCellValueFactory(param -> new ReadOnlyStringWrapper(param.getValue().getValue().getPercentage()));
         datecolumn.setCellValueFactory(param -> new ReadOnlyStringWrapper(param.getValue().getValue().getDate()));
 
     }
+
+    /**
+     * Constructs the root node of a TreeTableView from a list of {@link WorkoutLog} entries.
+     * Each workout log is added as a child node under a dummy root, which is returned.
+     * This setup ensures that the tree displays only the relevant data without showing a root row.
+     *
+     * @param logs logs the list of workout log entries to populate the tree
+     * @return a root {@link TreeItem} containing all provided logs as children
+     */
     private TreeItem<WorkoutLog> buildTreeTable(ObservableList<WorkoutLog> logs) {
         TreeItem<WorkoutLog> root = new TreeItem<>(new WorkoutLog("","",""));
         for (WorkoutLog log : logs){
@@ -123,9 +152,13 @@ public class ReportController {
         return root;
     }
 
-
-
-
+    /**
+     * Sets all the visible report labels using data from the provided {@link GenerateReport} instance.
+     * This includes username, starting level, workout plan, workout frequency, and session duration.
+     * Frequency is pulled directly from the data source so the label shows the full formatted string
+     *
+     * @param generateReport the object containing all user-specific report data
+     */
     public void setReportData(GenerateReport generateReport) {
         String file = "src/main/java/data/users.csv";
         usernameLabel.setText(generateReport.getUsername());
@@ -189,9 +222,9 @@ public class ReportController {
     }
 
     /**
-     * This method handles saving user triggers saveUserReport method on the click of the save button
+     * This triggers saveUserReport method on the click of the save button
      */
-    public void onsaveclick() {
+    public void onSaveClick() {
         try {
             if (report != null) {
                 createPDF.saveUserReport("src/main/java/user/report.pdf", report);
