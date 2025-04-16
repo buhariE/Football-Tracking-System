@@ -10,9 +10,9 @@ import javafx.scene.chart.XYChart;
 import javafx.scene.control.*;
 import workout.GenerateReport;
 import javafx.collections.ObservableList;
-
 import java.util.HashMap;
-
+import java.awt.Desktop;
+import java.io.File;
 
 public class ReportController {
 
@@ -223,27 +223,42 @@ public class ReportController {
 
     /**
      * This triggers saveUserReport method on the click of the save button
+     * this method also shows the pdf after saved is clicked
      */
     public void onSaveClick() {
-        try {
+
             if (report != null) {
                 createPDF.saveUserReport("src/main/java/user/report.pdf", report);
-                Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-                alert.setTitle("Save Report");
-                alert.setHeaderText(null);
-                alert.setContentText("Report saved for " + report.getUsername());
-                alert.showAndWait();
 
+                try {
+                    File file = new File("src/main/java/user/report.pdf");
+                    if (file.exists() && Desktop.isDesktopSupported()) {
+                        Desktop.getDesktop().open(file);
+                    } else {
+                        System.out.println("Desktop is not supported or file not found");
+                        Alert alert = new Alert(Alert.AlertType.ERROR);
+                        alert.setTitle("could not open pdf");
+                        alert.setHeaderText(null);
+                        alert.setContentText("PDF report was saved but error when opening file");
+                        alert.showAndWait();
+                    }
+
+                } catch (Exception e) {
+                    System.out.println("ERROR");
+                    Alert alert = new Alert(Alert.AlertType.ERROR);
+                    alert.setTitle("Error opening Report");
+                    alert.setHeaderText(null);
+                    alert.setContentText("PDF report was saved but error when opening file");
+                    alert.showAndWait();
+                    e.printStackTrace();
+                }
+            }else {
+                Alert alert = new Alert(Alert.AlertType.ERROR);
+                alert.setTitle("No report to save");
+                alert.setHeaderText(null);
+                alert.setContentText("You cant save a report because no report exist ");
+                alert.showAndWait();
             }
-        } catch (Exception e) {
-            System.out.println("ERROR");
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setTitle("Error Saving Report");
-            alert.setHeaderText(null);
-            alert.setContentText("Report could not be saved for " + report.getUsername());
-            alert.showAndWait();
-            e.printStackTrace();
-        }
     }
 
 
