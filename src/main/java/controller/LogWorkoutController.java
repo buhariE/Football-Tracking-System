@@ -519,8 +519,7 @@ public class LogWorkoutController {
      */
     public static void onLeavePopUp() {
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-        alert.setTitle("Unsaved Data Warning");
-        alert.setHeaderText("You have unsaved data in Logging STAMINA.");
+        alert.setHeaderText("You have unsaved data in Logging Exercise.");
         alert.setContentText("Are you sure you want to quit logging?");
 
         // Define Yes and No buttons
