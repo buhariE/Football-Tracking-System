@@ -121,7 +121,8 @@ public class LogWorkoutController {
                 if (duplicateLogAttempt(newVal)) {
                     statusLabel.setText("You already logged this skill today!\nPlease select another skill.");
                     statusLabel.setStyle("-fx-text-fill: red;");
-                    logArea.setDisable(false);
+                    isActive = false;
+                    logArea.setDisable(true);
                     clearLogTable();
                 } else {
                     statusLabel.setText("");
