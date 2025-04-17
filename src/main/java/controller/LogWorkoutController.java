@@ -554,8 +554,7 @@ public class LogWorkoutController {
      */
     private void onChoiceInterrupt(String newVal, String oldVal) {
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-        alert.setTitle("Unsaved Data Warning");
-        alert.setHeaderText("You have unsaved data in Logging STAMINA.");
+        alert.setHeaderText("You have unsaved data in Logging "+oldVal+" .");
         alert.setContentText("Are you sure you want to quit logging?");
 
         ButtonType yesButton = new ButtonType("Yes", ButtonBar.ButtonData.YES);
