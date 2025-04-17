@@ -83,7 +83,13 @@ public class DashboardController {
      */
     @FXML
     private void onWorkoutPlanClick() {
-        loadView("WorkoutPlan.fxml", username);
+        // Prompt user with a confirmation popup if there is unsaved data
+        LogWorkoutController.onLeavePopUp();
+
+        // Proceed only if logging is not active or all changes have been discarded
+        if (!LogWorkoutController.isActive || LogWorkoutController.loggedDataList.isEmpty()) {
+            loadView("WorkoutPlan.fxml", username); // Load the Workout Plan scene
+        }
     }
 
     /**
