@@ -110,6 +110,8 @@ public class LogWorkoutController {
             if (isResettingChoice) {
                 // If we’re programmatically resetting the selection, ignore this trigger
                 isResettingChoice = false;
+                isActive = false;
+                loggedDataList.clear();
                 return;
             }
 
@@ -119,6 +121,8 @@ public class LogWorkoutController {
                 if (duplicateLogAttempt(newVal)) {
                     statusLabel.setText("You already logged this skill today!\nPlease select another skill.");
                     statusLabel.setStyle("-fx-text-fill: red;");
+                    logArea.setDisable(false);
+                    clearLogTable();
                 } else {
                     statusLabel.setText("");
                     logChoice = newVal;
@@ -270,6 +274,8 @@ public class LogWorkoutController {
         // User hasn't entered anything
         if (allEmpty) {
             statusLabel.setText("Please fill out all fields.");
+            isActive = false;
+            loggedDataList.clear();
             return;
         }
 
@@ -519,7 +525,13 @@ public class LogWorkoutController {
     private boolean duplicateLogAttempt(String skill) {
         try {
             // Get the log entry string from user data (e.g., "SHOOTING: 90% 2025-04-16")
-            String skillLogOnFile = userLocal().get(skill).split(" ")[1];
+            String skillLogOnFile = "";
+            if(skill.equals("BALL CONTROL")) {
+                skillLogOnFile = userLocal().get("BALL-CONTROL").split(" ")[1];
+            } else {
+                skillLogOnFile = userLocal().get(skill).split(" ")[1];
+            }
+
 
             // Get today's date
             LocalDate today = LocalDate.now();
@@ -580,9 +592,16 @@ public class LogWorkoutController {
             String loggedDate = LocalDate.now().toString(); // today's date
 
             // Save skill log in format: "Skill: 85.0% 2025-04-16"
-            DataStorage.updateUserInfo(username,
-                    String.format("%s: %.2f%% %s", skill, cumulative, loggedDate),
-                    userFile, skill);
+            if(skill.equals("BALL CONTROL")) {
+                DataStorage.updateUserInfo(username,
+                        String.format("%s: %.2f%% %s", "BALL-CONTROL", cumulative, loggedDate),
+                        userFile, skill);
+            } else {
+                DataStorage.updateUserInfo(username,
+                        String.format("%s: %.2f%% %s", skill, cumulative, loggedDate),
+                        userFile, skill);
+            }
+
 
             // Update total hours logged
             DataStorage.updateUserInfo(username,

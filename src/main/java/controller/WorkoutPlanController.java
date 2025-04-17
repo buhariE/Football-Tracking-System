@@ -84,7 +84,7 @@ public class WorkoutPlanController {
      * @param rawName the original enum name
      * @return formatted string with underscores replaced by spaces
      */
-    private String formatEnumName(String rawName) {
+    public static String formatEnumName(String rawName) {
         return rawName.replace("_", " ");
     }
 
