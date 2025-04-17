@@ -146,8 +146,8 @@ public class DashboardController {
     }
 
     /**
-     * this method creates a pop up when the about button is clicked
-     * is responsible for displaying information about system purpose, key features and author contact information
+     * This method creates a popup when the about button is clicked
+     * This method is responsible for displaying information about the system purpose, key features and author contact information
      */
     @FXML
     private void onAbout() {
