@@ -83,7 +83,13 @@ public class DashboardController {
      */
     @FXML
     private void onWorkoutPlanClick() {
-        loadView("WorkoutPlan.fxml", username);
+        // Prompt user with a confirmation popup if there is unsaved data
+        LogWorkoutController.onLeavePopUp();
+
+        // Proceed only if logging is not active or all changes have been discarded
+        if (!LogWorkoutController.isActive || LogWorkoutController.loggedDataList.isEmpty()) {
+            loadView("WorkoutPlan.fxml", username); // Load the Workout Plan scene
+        }
     }
 
     /**
@@ -92,7 +98,10 @@ public class DashboardController {
      */
     @FXML
     private void onLogWorkoutClick() {
-        loadView("LogWorkout.fxml", username);
+        // Navigate only if there's no active logging or no unsaved data
+        if (!LogWorkoutController.isActive || LogWorkoutController.loggedDataList.isEmpty()) {
+            loadView("LogWorkout.fxml", username); // Load the Log Workout scene
+        }
     }
 
     /**
@@ -101,7 +110,13 @@ public class DashboardController {
      */
     @FXML
     private void onReportClick() {
-        loadView("Report.fxml", username);
+        // Display confirmation popup if the user is in the middle of logging
+        LogWorkoutController.onLeavePopUp();
+
+        // Navigate to Report screen only if it's safe to leave
+        if (!LogWorkoutController.isActive || LogWorkoutController.loggedDataList.isEmpty()) {
+            loadView("Report.fxml", username); // Load the Report/Progress scene
+        }
     }
 
     /**

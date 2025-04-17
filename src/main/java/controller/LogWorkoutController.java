@@ -16,98 +16,120 @@ import java.util.*;
 public class LogWorkoutController {
 
 
+    // Stores the current user's username
     private String username;
 
+    // Flag to temporarily suppress ComboBox change listener when resetting choice
+    private boolean isResettingChoice = false;
+
+    // Path to the user data CSV file
     String userFile = "src/main/java/data/users.csv";
 
+    // List of skill areas associated with the user's position
     ObservableList<String> skillAreas;
 
-    private int[] errors = {1,1,1,1,1};
+    // Array for tracking validation errors in each of the 5 exercise fields (1 = error, 0 = valid)
+    public int[] errors = {1, 1, 1, 1, 1};
 
+    // Currently selected skill choice from ComboBox
     String logChoice = "";
 
+    // Global flag indicating if a logging session is in progress
+    public static boolean isActive = false;
 
+    // List of currently logged exercises (used for validation and data handling)
+    public static List<String> loggedDataList = new ArrayList<>();
+
+    /**
+     * Sets the current user and initializes the logging UI accordingly.
+     *
+     * <p>This method performs the following:
+     * - Saves the username for local access
+     * - Loads skill areas based on the user's workout plan
+     * - Sets up the ComboBox with formatted skill choices
+     * - Applies style customization to ComboBox items
+     * - Sets up input validation for exercise durations
+     * - Adds a listener for ComboBox selection changes that handles unsaved data
+     *
+     * @param username the name of the user who has logged in
+     */
     public void setUsername(String username) {
-
         this.username = username;
 
+        // Load the list of skill areas for the current user's position
         getSkillAreas();
 
+        // Populate the ComboBox with these skill areas
         logChoiceBox.setItems(skillAreas);
 
-        // Customize the appearance of the selected item in the ComboBox
+        // Customize the appearance of the currently selected item in the ComboBox
         logChoiceBox.setButtonCell(new ListCell<>() {
             @Override
             protected void updateItem(String item, boolean empty) {
                 super.updateItem(item, empty);
 
-                // Show default prompt text if nothing is selected
+                // Display default prompt if nothing is selected
                 if (empty || item == null) {
                     setText("CHOOSE A SKILL");
                 } else {
                     setText(item);
                 }
 
-                // Apply consistent styling: white text, custom font, and dark background
+                // Apply font and color styling
                 setFont(Font.font("Avenir Next Condensed Demi Bold", FontWeight.NORMAL, 18));
                 setTextFill(javafx.scene.paint.Color.WHITE);
                 setStyle("-fx-background-color: #2C2C3E; -fx-alignment: CENTER;");
             }
         });
 
-        // Customize the appearance of each item in the dropdown list of the ComboBox
-        logChoiceBox.setCellFactory(lv -> {
-            return new ListCell<>() {
-                @Override
-                protected void updateItem(String item, boolean empty) {
-                    super.updateItem(item, empty);
+        // Customize the appearance of each dropdown item in the ComboBox
+        logChoiceBox.setCellFactory(lv -> new ListCell<>() {
+            @Override
+            protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty);
 
-                    // If item is empty or null, leave it blank; otherwise apply visual formatting
-                    if (empty || item == null) {
-                        setText(null);
-                    } else {
-                        setText(item);
-                        setTextFill(javafx.scene.paint.Color.WHITE);
-                        setFont(Font.font("Avenir Next Condensed Demi Bold", FontWeight.NORMAL, 18));
-                        setStyle("-fx-background-color: #2C2C3E; -fx-alignment: CENTER;");
-                    }
+                if (empty || item == null) {
+                    setText(null);
+                } else {
+                    setText(item);
+                    setTextFill(javafx.scene.paint.Color.WHITE);
+                    setFont(Font.font("Avenir Next Condensed Demi Bold", FontWeight.NORMAL, 18));
+                    setStyle("-fx-background-color: #2C2C3E; -fx-alignment: CENTER;");
                 }
-            };
+            }
         });
 
-
+        // Retrieve the user's allowed workout duration (e.g., "20 minutes")
         String duration = userLocal().get("Duration");
 
+        // Set up listeners to validate that user input does not exceed allowed duration
         validateTextFields(duration);
 
-        logChoiceBox.getSelectionModel().selectedItemProperty().addListener(
+        // Add listener to handle when a user selects a different skill from the ComboBox
+        logChoiceBox.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
+            if (isResettingChoice) {
+                // If we’re programmatically resetting the selection, ignore this trigger
+                isResettingChoice = false;
+                return;
+            }
 
-                (obs, oldVal, newVal) -> {
-
-                    if(!newVal.equals("CHOOSE SKILL")) {
-
-                        if(duplicateLogAttempt(newVal)) {
-
-                            statusLabel.setText("You already logged this skill today!\nPlease select another skill.");
-                            statusLabel.setStyle("-fx-text-fill: red;");
-
-                        } else {
-
-                            statusLabel.setText("");
-                            logChoice = newVal;
-
-                            logArea.setDisable(false);
-
-                            logChoiceBox.setDisable(true);
-
-                            mapToLogTable(newVal);
-                        }
-
-                    }
+            // If a valid skill is selected
+            if (!newVal.equals("CHOOSE SKILL")) {
+                // Prevent duplicate logs for the same skill on the same day
+                if (duplicateLogAttempt(newVal)) {
+                    statusLabel.setText("You already logged this skill today!\nPlease select another skill.");
+                    statusLabel.setStyle("-fx-text-fill: red;");
+                } else {
+                    statusLabel.setText("");
+                    logChoice = newVal;
+                    logArea.setDisable(false); // Enable the input pane
+                    isActive = true; // Mark that logging is in progress
+                    onChoiceInterrupt(newVal, oldVal); // Handle unsaved data, if any
+                }
+            }
         });
-
-
     }
+
 
     @FXML
     public void initialize() {}
@@ -168,28 +190,45 @@ public class LogWorkoutController {
     Label exercise5Label;
 
 
+    /**
+     * Retrieves a HashMap containing the current user's stored data from the user data file.
+     *
+     * @return a HashMap where keys are field names (e.g., "Duration", "WorkoutPlan") and values are the corresponding data for the user.
+     */
     private HashMap<String, String> userLocal() {
+        // Fetches user data from the CSV file based on the username
         return DataStorage.getUserDatahashMap("src/main/java/data/users.csv", username);
     }
 
 
+
+    /**
+     * Populates the list of skill areas based on the user's workout plan position.
+     *
+     * <p>This method does the following:
+     * - Retrieves the user's position from their workout plan data.
+     * - Gets the corresponding list of skills for that position using PlayerPositions.
+     * - Formats skill names (e.g., replaces underscores in "BALL_CONTROL" with a space for UI display).
+     * - Converts the skills array into an observable list for use in UI components.
+     */
     private void getSkillAreas() {
+        // Retrieve the user's position from stored workout plan data (e.g., "Goalkeeper", "Midfielder")
         String positionString = userLocal().get("WorkoutPlan");
 
+        // Get the array of skills associated with the position (as uppercase enum names)
         String[] skills = PlayerPositions.skillNames(positionString.toUpperCase());
 
-        for (int i=0; i<skills.length; i++) {
-
-            if(skills[i].equals("BALL_CONTROL")) {
-
+        // Format any skill names (e.g., "BALL_CONTROL") to be more user-friendly (e.g., "BALL CONTROL")
+        for (int i = 0; i < skills.length; i++) {
+            if (skills[i].equals("BALL_CONTROL")) {
                 skills[i] = skills[i].replace("_", " ");
-
             }
         }
 
+        // Convert the array of skills into an observable list for use in ComboBox or ListView
         skillAreas = FXCollections.observableArrayList(skills);
-
     }
+
 
 
     /**
@@ -256,273 +295,375 @@ public class LogWorkoutController {
 
             // Disable the log input area and re-enable skill selection
             logArea.setDisable(true);
-            logChoiceBox.setDisable(false);
             logChoiceBox.setValue("CHOOSE SKILL");
         }
     }
 
 
-    private void validateTextFields(String duration){
-
+    /**
+     * Attaches input validation listeners to each of the five exercise text fields.
+     * <p>
+     * This method ensures:
+     * <ul>
+     *   <li>Only numeric input is accepted (non-digits are rejected).</li>
+     *   <li>Input length does not exceed two characters.</li>
+     *   <li>Input values do not exceed the user's allowed session duration.</li>
+     * </ul>
+     *
+     * @param duration the maximum allowed duration (e.g., "20 minutes"), parsed for validation.
+     */
+    private void validateTextFields(String duration) {
+        // Parse the duration string to extract the number of minutes (e.g., "20 minutes" → 20)
         int mins = Integer.parseInt(duration.split(" ")[0]);
 
+        // Set up validation for exercise 1 input field
         exercise1Data.textProperty().addListener((obs, oldText, newText) -> {
-
+            // If input contains non-digit characters, revert to previous valid text
             if (newText.matches(".*\\D+$")) {
-
                 exercise1Data.setText(oldText);
-
-            } else if (newText.length() > 2) {
-
+            }
+            // Limit input to 2 characters (to prevent excessive numbers)
+            else if (newText.length() > 2) {
                 exercise1Data.setText(newText.substring(0, 2));
-
-            } else {
-
-                statusLabel.setText("");
-
-                validateLimit(newText,mins,exercise1,0);
-
             }
-
+            // Input is numeric and within length, proceed to further validation
+            else {
+                statusLabel.setText("");
+                validateLimit(newText, mins, exercise1, 0);
+            }
         });
 
+        // Validation for exercise 2
         exercise2Data.textProperty().addListener((obs, oldText, newText) -> {
-
             if (newText.length() > 2) {
-
                 exercise2Data.setText(newText.substring(0, 2));
-
             } else if (newText.matches("\\D+$")) {
-
                 exercise2Data.setText(oldText);
-
             } else {
-
                 statusLabel.setText("");
-
-                validateLimit(newText,mins,exercise2,1);
+                validateLimit(newText, mins, exercise2, 1);
             }
         });
 
+        // Validation for exercise 3
         exercise3Data.textProperty().addListener((obs, oldText, newText) -> {
-
             if (newText.length() > 2) {
-
                 exercise3Data.setText(newText.substring(0, 2));
-
             } else if (newText.matches("\\D+$")) {
-
                 exercise3Data.setText(oldText);
-
             } else {
-
                 statusLabel.setText("");
-
-                validateLimit(newText,mins,exercise3,2);
-
+                validateLimit(newText, mins, exercise3, 2);
             }
         });
 
+        // Validation for exercise 4
         exercise4Data.textProperty().addListener((obs, oldText, newText) -> {
-
             if (newText.length() > 2) {
-
                 exercise4Data.setText(newText.substring(0, 2));
-
             } else if (newText.matches("\\D+$")) {
-
                 exercise4Data.setText(oldText);
-
             } else {
-
                 statusLabel.setText("");
-
-                validateLimit(newText,mins,exercise4,3);
-
+                validateLimit(newText, mins, exercise4, 3);
             }
         });
 
+        // Validation for exercise 5
         exercise5Data.textProperty().addListener((obs, oldText, newText) -> {
-
             if (newText.length() > 2) {
-
                 exercise5Data.setText(newText.substring(0, 2));
-
             } else if (newText.matches("\\D+$")) {
-
                 exercise5Data.setText(oldText);
-
             } else {
-
                 statusLabel.setText("");
-
-                validateLimit(newText,mins,exercise5,4);
-
+                validateLimit(newText, mins, exercise5, 4);
             }
         });
     }
 
+
+    /**
+     * Validates a single exercise duration input against the allowed limit.
+     * <p>
+     * This method ensures that:
+     * <ul>
+     *   <li>The input is numeric.</li>
+     *   <li>The input does not exceed the specified duration limit.</li>
+     *   <li>The error status and logged data are updated accordingly.</li>
+     * </ul>
+     *
+     * @param input  the user-entered text for the duration field
+     * @param limit  the maximum allowed duration in minutes
+     * @param textF  the Label associated with the current exercise (used for messaging)
+     * @param i      the index of the current exercise (used for updating the error array and data list)
+     */
     private void validateLimit(String input, int limit, Label textF, int i) {
-
-        try{
-
+        try {
+            // Attempt to parse the input text to an integer
             int inputInt = Integer.parseInt(input);
 
-            if(inputInt > limit) {
-
-                errors[i]=1;
-
-                statusLabel.setText("You have entered a duration exceeding " + limit + " minutes for "+textF.getText()+"!");
-
+            // If input exceeds the allowed limit, flag an error
+            if (inputInt > limit) {
+                errors[i] = 1;
+                statusLabel.setText("You have entered a duration exceeding " + limit + " minutes for " + textF.getText() + "!");
             } else {
-
+                // Valid input — clear error message and record the label name at the corresponding index
                 statusLabel.setText("");
-
-                errors[i]=0;
+                loggedDataList.add(i, textF.getText());
+                errors[i] = 0;
             }
+
         } catch (Exception e) {
-
+            // Handle invalid input (e.g., empty or non-numeric)
             statusLabel.setText("");
-
-            errors[i]=1;
-
+            loggedDataList.remove(textF.getText()); // Remove the associated label if it was previously added
+            errors[i] = 1; // Flag the input as invalid
         }
     }
 
+
+    /**
+     * Maps the selected skill to its corresponding exercise list and displays it in the UI.
+     * <p>
+     * This method:
+     * <ul>
+     *   <li>Converts display-friendly skill names (e.g., "BALL CONTROL") to enum format (e.g., "BALL_CONTROL").</li>
+     *   <li>Retrieves the exercises and session duration associated with the skill.</li>
+     *   <li>Loads the exercise names and allowed duration values into the logging form.</li>
+     * </ul>
+     *
+     * @param exercise the skill selected by the user (e.g., "SHOOTING", "BALL CONTROL")
+     */
     private void mapToLogTable(String exercise) {
 
+        // Normalize skill name for enum matching
         if (exercise.equals("BALL CONTROL")) {
-
-            exercise = exercise.replace(" ","_");
-
+            exercise = exercise.replace(" ", "_");
         }
 
-        String duration  = userLocal().get("Duration");
+        // Get the user's allowed session duration (e.g., "20 minutes")
+        String duration = userLocal().get("Duration");
 
+        // Retrieve the exercises associated with the skill from the Skills enum
         String[] exercises = Skills.valueOf(exercise.toUpperCase()).getExercises();
 
+        // Populate UI labels and input prompts
         loadExerciseColumn(exercises);
-
         loadLoggedHoursColumn(duration);
-
     }
 
+    /**
+     * Loads exercise names into the respective label fields for display.
+     *
+     * @param exercises an array of 5 exercise names to display
+     */
     private void loadExerciseColumn(String[] exercises) {
-
         exercise1.setText(exercises[0]);
-
         exercise2.setText(exercises[1]);
-
         exercise3.setText(exercises[2]);
-
         exercise4.setText(exercises[3]);
-
         exercise5.setText(exercises[4]);
     }
 
+    /**
+     * Displays the allowed duration next to each exercise for reference.
+     *
+     * @param duration the user's allowed workout time (e.g., "20 minutes")
+     */
     private void loadLoggedHoursColumn(String duration) {
-        exercise1Label.setText("/ "+duration);
-
-        exercise2Label.setText("/ "+duration);
-
-        exercise3Label.setText("/ "+duration);
-
-        exercise4Label.setText("/ "+duration);
-
-        exercise5Label.setText("/ "+duration);
+        exercise1Label.setText("/ " + duration);
+        exercise2Label.setText("/ " + duration);
+        exercise3Label.setText("/ " + duration);
+        exercise4Label.setText("/ " + duration);
+        exercise5Label.setText("/ " + duration);
     }
 
+    /**
+     * Clears all fields and labels in the workout logging form.
+     * <p>Used when resetting the form or after successfully logging data.
+     */
     private void clearLogTable() {
-
+        // Reset exercise name labels
         exercise1.setText("...");
-
         exercise2.setText("...");
-
         exercise3.setText("...");
-
         exercise4.setText("...");
-
         exercise5.setText("...");
 
+        // Clear all input fields
         exercise1Data.clear();
-
         exercise2Data.clear();
-
         exercise3Data.clear();
-
         exercise4Data.clear();
         exercise5Data.clear();
 
+        // Reset duration labels
         exercise1Label.setText("/ ...");
         exercise2Label.setText("/ ...");
         exercise3Label.setText("/ ...");
         exercise4Label.setText("/ ...");
         exercise5Label.setText("/ ...");
-
     }
 
-    private boolean duplicateLogAttempt(String skill){
-        try{
+    /**
+     * Checks if the user has already logged the given skill today.
+     * <p>
+     * Prevents duplicate logging by comparing today's date with the last saved log date.
+     *
+     * @param skill the skill name to check (e.g., "SHOOTING")
+     * @return true if the skill was already logged today; false otherwise
+     */
+    private boolean duplicateLogAttempt(String skill) {
+        try {
+            // Get the log entry string from user data (e.g., "SHOOTING: 90% 2025-04-16")
             String skillLogOnFile = userLocal().get(skill).split(" ")[1];
 
+            // Get today's date
             LocalDate today = LocalDate.now();
 
+            // Parse the log date from stored data
             LocalDate logDate = LocalDate.parse(skillLogOnFile);
 
+            // Return true if user already logged this skill today
             return logDate.isEqual(today);
-
-        } catch(Exception e){
-
+        } catch (Exception e) {
+            // No log found or parsing failed — assume not logged yet
             return false;
-
         }
     }
 
-    private void saveLoggedInfo(int duration,String skill)  {
 
-        try{
+    /**
+     * Saves the logged workout information for a specific skill.
+     * <p>
+     * This method:
+     * <ul>
+     *   <li>Retrieves and parses user-entered durations for each of the 5 exercises.</li>
+     *   <li>Calculates the completion percentage based on total duration allowed.</li>
+     *   <li>Updates both the skill-specific log and the total logged hours in the user data file.</li>
+     * </ul>
+     *
+     * @param duration the expected total duration for the workout session (e.g., 20 minutes)
+     * @param skill    the name of the skill being logged (e.g., "SHOOTING")
+     */
+    private void saveLoggedInfo(int duration, String skill) {
+        try {
             double[] loggedMins = new double[5];
-
             double cumulative = 0;
-            String loggedHoursFromFile = DataStorage.getUserDirect(userFile,username,"LoggedHours");
+
+            // Retrieve previously logged hours from file, default to 0 if empty
+            String loggedHoursFromFile = DataStorage.getUserDirect(userFile, username, "LoggedHours");
             if (loggedHoursFromFile == null || loggedHoursFromFile.equals("N/A")) {
                 loggedHoursFromFile = "0";
             }
             double loggedHours = Double.parseDouble(loggedHoursFromFile);
 
+            // Parse durations entered by user into an array
             loggedMins[0] = Double.parseDouble(exercise1Data.getText());
-
             loggedMins[1] = Double.parseDouble(exercise2Data.getText());
-
             loggedMins[2] = Double.parseDouble(exercise3Data.getText());
-
             loggedMins[3] = Double.parseDouble(exercise4Data.getText());
-
             loggedMins[4] = Double.parseDouble(exercise5Data.getText());
 
+            // Calculate completion % and total hours logged
             for (double min : loggedMins) {
-
-                cumulative += (min/duration);
-
+                cumulative += (min / duration); // e.g., 10/20 = 0.5
                 loggedHours += min;
-
             }
 
-            cumulative /= loggedMins.length;
+            cumulative /= loggedMins.length;  // average of the 5 exercise completion ratios
+            cumulative *= 100;                // convert to percentage
 
-            cumulative *= 100;
+            String loggedDate = LocalDate.now().toString(); // today's date
 
-            String loggedDate = LocalDate.now().toString();
+            // Save skill log in format: "Skill: 85.0% 2025-04-16"
+            DataStorage.updateUserInfo(username,
+                    String.format("%s: %.2f%% %s", skill, cumulative, loggedDate),
+                    userFile, skill);
 
-            DataStorage.updateUserInfo(username,String.format("%s: %.2f%% %s",skill,cumulative,loggedDate),userFile,skill);
+            // Update total hours logged
+            DataStorage.updateUserInfo(username,
+                    String.format("LoggedHours: %.2f", loggedHours),
+                    userFile, "LoggedHours");
 
-            DataStorage.updateUserInfo(username,String.format("LoggedHours: %.2f",loggedHours),userFile,"LoggedHours");
         } catch (Exception e) {
-
+            // Silently fail; could be improved with logging or error alerts
         }
-
-
     }
+
+
+    /**
+     * Displays a confirmation popup when the user tries to leave with unsaved logging data.
+     * <p>
+     * If the user confirms, it clears the logging state and resets relevant flags.
+     * Otherwise, it keeps the logging session active.
+     */
+    public static void onLeavePopUp() {
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setHeaderText("You have unsaved data in Logging Exercise.");
+        alert.setContentText("Are you sure you want to quit logging?");
+
+        // Define Yes and No buttons
+        ButtonType yesButton = new ButtonType("Yes", ButtonBar.ButtonData.YES);
+        ButtonType noButton = new ButtonType("No", ButtonBar.ButtonData.NO);
+        alert.getButtonTypes().setAll(yesButton, noButton);
+
+        // Only show popup if a log session is active and has unsaved data
+        if (isActive && !loggedDataList.isEmpty()) {
+            Optional<ButtonType> result = alert.showAndWait();
+
+            if (result.isPresent() && result.get() == yesButton) {
+                isActive = false;
+                loggedDataList.clear(); // Abandon changes
+            } else {
+                alert.close(); // Continue editing
+            }
+        }
+    }
+
+
+    /**
+     * Handles the scenario where a user tries to switch skills while logging is in progress.
+     * <p>
+     * Shows a confirmation popup to ensure the user wants to discard unsaved data.
+     * If confirmed, the form is cleared and the new skill is loaded.
+     * If not, the selection is reverted to the previous skill.
+     *
+     * @param newVal the new skill the user tried to select
+     * @param oldVal the previously selected skill
+     */
+    private void onChoiceInterrupt(String newVal, String oldVal) {
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setHeaderText("You have unsaved data in Logging "+oldVal+" .");
+        alert.setContentText("Are you sure you want to quit logging?");
+
+        ButtonType yesButton = new ButtonType("Yes", ButtonBar.ButtonData.YES);
+        ButtonType noButton = new ButtonType("No", ButtonBar.ButtonData.NO);
+        alert.getButtonTypes().setAll(yesButton, noButton);
+
+        if (!loggedDataList.isEmpty()) {
+            Optional<ButtonType> result = alert.showAndWait();
+
+            if (result.isPresent() && result.get() == yesButton) {
+                // User agreed to discard unsaved work
+                isActive = false;
+                loggedDataList.clear();
+                clearLogTable();
+                mapToLogTable(newVal);
+            } else {
+                // Revert ComboBox selection and keep current data
+                isResettingChoice = true;
+                logChoiceBox.setValue(oldVal);
+                alert.close();
+            }
+        } else {
+            // No unsaved data, safe to proceed
+            clearLogTable();
+            mapToLogTable(newVal);
+        }
+    }
+
 
 
 

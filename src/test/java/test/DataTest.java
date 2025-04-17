@@ -242,7 +242,7 @@ public class DataTest {
 
         // Calculate the percentage of total workout time spent on this exercise
         double actual = workout.calculateExerciseDuration(exerciseName);
-        double expected = (double) duration / totalDuration;
+        double expected = ((double) duration / totalDuration)*100;
 
         assertEquals(expected, actual);
     }
@@ -270,8 +270,8 @@ public class DataTest {
         workout.updateWorkoutProgress();
 
         // Calculate expected progress:
-        double expected = ((10.0 / duration) + (15.0 / duration) + (5.0 / duration))
-                / exercises.length;
+        double expected = (((10.0 / duration) + (15.0 / duration) + (5.0 / duration))
+                / exercises.length)*100;
 
         double actual = workout.getWorkoutProgress();
 
