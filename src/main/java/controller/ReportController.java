@@ -154,7 +154,12 @@ public class ReportController {
 
             for (String skill : skillAreas) {
                 // Fetch the saved progress log for the given skill
-                String fetchedUserData = DataStorage.getUserDirect(userFile, username, skill);
+                String fetchedUserData = "";
+                if(skill.equals("BALL_CONTROL")) {
+                    fetchedUserData = DataStorage.getUserDirect(userFile, username, "BALL-CONTROL");
+                } else {
+                    fetchedUserData = DataStorage.getUserDirect(userFile, username, skill);
+                }
                 if (fetchedUserData != null && !fetchedUserData.equals("N/A")) {
                     String[] parts = fetchedUserData.split(" ");
                     if (parts.length >= 2) {
@@ -162,7 +167,7 @@ public class ReportController {
                         String date = parts[1] + " to " + java.time.LocalDate.now();
 
                         // Add the entry to the table rows
-                        rows.add(FXCollections.observableArrayList(date, skill, percentage));
+                        rows.add(FXCollections.observableArrayList(date, WorkoutPlanController.formatEnumName(skill), percentage));
                     }
                 }
             }
