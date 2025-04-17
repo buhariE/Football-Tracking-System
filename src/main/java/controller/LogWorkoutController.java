@@ -82,28 +82,20 @@ public class LogWorkoutController {
 
         logChoiceBox.getSelectionModel().selectedItemProperty().addListener(
 
-                (obs, oldVal, newVal) -> {
-
-                    if(!newVal.equals("CHOOSE SKILL")) {
-
-                        if(duplicateLogAttempt(newVal)) {
-
-                            statusLabel.setText("You already logged this skill today!\nPlease select another skill.");
-                            statusLabel.setStyle("-fx-text-fill: red;");
-
-                        } else {
-
-                            statusLabel.setText("");
-                            logChoice = newVal;
-
-                            logArea.setDisable(false);
-
-                            logChoiceBox.setDisable(true);
-
-                            mapToLogTable(newVal);
-                        }
-
-                    }
+            // If a valid skill is selected
+            if (!newVal.equals("CHOOSE SKILL")) {
+                // Prevent duplicate logs for the same skill on the same day
+                if (duplicateLogAttempt(newVal)) {
+                    statusLabel.setText("You already logged this skill today!\nPlease select another skill.");
+                    statusLabel.setStyle("-fx-text-fill: red;");
+                } else {
+                    statusLabel.setText("");
+                    logChoice = newVal;
+                    logArea.setDisable(false); // Enable the input pane
+                    isActive = true; // Mark that logging is in progress
+                    onChoiceInterrupt(newVal, oldVal); // Handle unsaved data, if any
+                }
+            }
         });
 
 
