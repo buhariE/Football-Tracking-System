@@ -550,7 +550,48 @@ public class LogWorkoutController {
     }
 
 
+    /**
+     * Handles the scenario where a user tries to switch skills while logging is in progress.
+     * <p>
+     * Shows a confirmation popup to ensure the user wants to discard unsaved data.
+     * If confirmed, the form is cleared and the new skill is loaded.
+     * If not, the selection is reverted to the previous skill.
+     *
+     * @param newVal the new skill the user tried to select
+     * @param oldVal the previously selected skill
+     */
+    private void onChoiceInterrupt(String newVal, String oldVal) {
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle("Unsaved Data Warning");
+        alert.setHeaderText("You have unsaved data in Logging STAMINA.");
+        alert.setContentText("Are you sure you want to quit logging?");
+
+        ButtonType yesButton = new ButtonType("Yes", ButtonBar.ButtonData.YES);
+        ButtonType noButton = new ButtonType("No", ButtonBar.ButtonData.NO);
+        alert.getButtonTypes().setAll(yesButton, noButton);
+
+        if (!loggedDataList.isEmpty()) {
+            Optional<ButtonType> result = alert.showAndWait();
+
+            if (result.isPresent() && result.get() == yesButton) {
+                // User agreed to discard unsaved work
+                isActive = false;
+                loggedDataList.clear();
+                clearLogTable();
+                mapToLogTable(newVal);
+            } else {
+                // Revert ComboBox selection and keep current data
+                isResettingChoice = true;
+                logChoiceBox.setValue(oldVal);
+                alert.close();
+            }
+        } else {
+            // No unsaved data, safe to proceed
+            clearLogTable();
+            mapToLogTable(newVal);
+        }
     }
+
 
 
 
