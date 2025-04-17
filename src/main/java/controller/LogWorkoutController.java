@@ -232,21 +232,13 @@ public class LogWorkoutController {
 
 
     /**
-     * Triggered when the user clicks the save button to log their workout session.
-     * <p>
-     * This method:
-     * - Checks whether all or some of the exercise input fields are filled
-     * - Displays appropriate warnings if fields are incomplete
-     * - If all fields are filled, proceeds to save the data:
-     *      - Calculates the user's session completion percentage
-     *      - Updates the user's log data via `saveLoggedInfo`
-     *      - Clears and resets the logging area for future use
+     * Triggered when the user clicks the "Save" button to log their workout session.
      *
+     * @throws Exception if file operations during logging fail
      */
     @FXML
     private void onSaveExerciseHRS() throws Exception {
-
-        // Collect all duration input values from the text fields
+        // Collect input from all exercise fields
         String[] inputs = {
                 exercise1Data.getText(),
                 exercise2Data.getText(),
@@ -255,51 +247,35 @@ public class LogWorkoutController {
                 exercise5Data.getText()
         };
 
-        boolean allEmpty = true;
-        boolean someEmpty = false;
-
-        // Determine if the user has left all or some fields blank
-        for (String input : inputs) {
-            if (!input.isBlank()) {
-                allEmpty = false;
-            } else {
-                someEmpty = true;
-            }
-        }
-
-        // User hasn't entered anything
-        if (allEmpty) {
+        // If every field is blank, prompt the user to fill something
+        if (!hasUnsavedInput(inputs)) {
             statusLabel.setText("Please fill out all fields.");
             return;
         }
 
-        // User partially filled the fields
-        if (someEmpty) {
-            statusLabel.setText("Please complete all fields before saving.");
-            return;
-        } else {
-            // All fields are filled – proceed with saving
-
-            // Extract numeric duration value from the format like "20 minutes"
-            int duration = Integer.parseInt(userLocal().get("Duration").split(" ")[0]);
-
-            // Save the entered data to the file
-            saveLoggedInfo(duration, logChoice);
-
-            // Reset the log panel for future use
-            clearLogTable();
-
-            // Confirm to the user that logging was successful
-            statusLabel.setText("LOGGED SUCCESSFULLY FOR " + logChoice + "!");
-            statusLabel.setStyle("-fx-text-fill: green;");
-
-            // Disable the log input area and re-enable skill selection
-            logArea.setDisable(true);
-            logChoiceBox.setValue("CHOOSE SKILL");
-
-            isActive = false;
+        // If any individual field is left blank, prompt the user to complete all
+        for (String input : inputs) {
+            if (input.isBlank()) {
+                statusLabel.setText("Please complete all fields before saving.");
+                return;
+            }
         }
+
+        // Extract duration from the format like "20 minutes"
+        int duration = Integer.parseInt(userLocal().get("Duration").split(" ")[0]);
+
+        // Save the logged data with the extracted duration and selected skill
+        saveLoggedInfo(duration, logChoice);
+
+        // Reset the form and confirm success to the user
+        clearLogTable();
+        statusLabel.setText("LOGGED SUCCESSFULLY FOR " + logChoice + "!");
+        statusLabel.setStyle("-fx-text-fill: green;");
+        logArea.setDisable(true);
+        logChoiceBox.setValue("CHOOSE SKILL");
+        isActive = false;
     }
+
 
 
     /**
@@ -626,47 +602,78 @@ public class LogWorkoutController {
 
 
     /**
-     * Handles the scenario where a user tries to switch skills while logging is in progress.
-     * <p>
-     * Shows a confirmation popup to ensure the user wants to discard unsaved data.
-     * If confirmed, the form is cleared and the new skill is loaded.
-     * If not, the selection is reverted to the previous skill.
+     * Handles the scenario where a user attempts to switch workout skills while a logging session is in progress.
+     * If unsaved data is detected, the user is prompted to confirm whether they want to discard it.
+     *
      *
      * @param newVal the new skill the user tried to select
-     * @param oldVal the previously selected skill
+     * @param oldVal the previously selected skill (used for confirmation and potential reversion)
      */
     private void onChoiceInterrupt(String newVal, String oldVal) {
-        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-        alert.setHeaderText("You have unsaved data in Logging "+oldVal+" .");
-        alert.setContentText("Are you sure you want to quit logging?");
+        // Collect all exercise field values
+        String[] inputs = {
+                exercise1Data.getText(),
+                exercise2Data.getText(),
+                exercise3Data.getText(),
+                exercise4Data.getText(),
+                exercise5Data.getText()
+        };
 
-        ButtonType yesButton = new ButtonType("Yes", ButtonBar.ButtonData.YES);
-        ButtonType noButton = new ButtonType("No", ButtonBar.ButtonData.NO);
-        alert.getButtonTypes().setAll(yesButton, noButton);
-
-        if (!loggedDataList.isEmpty()) {
-            Optional<ButtonType> result = alert.showAndWait();
-
-            if (result.isPresent() && result.get() == yesButton) {
-                // User agreed to discard unsaved work
-                isActive = false;
-                loggedDataList.clear();
-                clearLogTable();
-                mapToLogTable(newVal);
+        // Check if there is any unsaved data in the fields
+        if (hasUnsavedInput(inputs)) {
+            // Ask user if they want to discard their changes
+            if (confirmDiscard(oldVal)) {
+                isActive = false;               // Reset logging state
+                loggedDataList.clear();         // Clear any logged data
+                clearLogTable();                // Clear UI table
+                mapToLogTable(newVal);          // Load the new skill's data
             } else {
-                // Revert ComboBox selection and keep current data
+                // User cancelled — revert selection back to the old skill
                 isResettingChoice = true;
                 logChoiceBox.setValue(oldVal);
-                alert.close();
             }
         } else {
-            // No unsaved data, safe to proceed
+            // No unsaved data — just switch to the new skill
             clearLogTable();
             mapToLogTable(newVal);
         }
     }
 
 
+    /**
+     * Checks if any of the provided input fields contain non-blank text.
+     * Used to detect whether the user has entered any unsaved logging data.
+     *
+     * @param inputs an array of String inputs representing the exercise fields
+     * @return true if at least one input field is non-blank; false if all are empty
+     */
+    private boolean hasUnsavedInput(String[] inputs) {
+        for (String input : inputs) {
+            if (!input.isBlank()) return true; // At least one field has data
+        }
+        return false; // All fields are empty
+    }
 
+    /**
+     * Displays a confirmation dialog to the user if they attempt to leave a logging session
+     * that contains unsaved data. If the user confirms, returns true to proceed with discarding.
+     *
+     * @param skillName the name of the skill currently being logged (used in the alert message)
+     * @return true if the user agrees to discard changes; false if the user cancels
+     */
+    private boolean confirmDiscard(String skillName) {
+        // Create confirmation dialog
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setHeaderText("You have unsaved data in Logging " + skillName + ".");
+        alert.setContentText("Are you sure you want to quit logging?");
 
+        // Define Yes and No buttons
+        ButtonType yes = new ButtonType("Yes", ButtonBar.ButtonData.YES);
+        ButtonType no = new ButtonType("No", ButtonBar.ButtonData.NO);
+        alert.getButtonTypes().setAll(yes, no);
+
+        // Wait for user's decision and return accordingly
+        Optional<ButtonType> result = alert.showAndWait();
+        return result.isPresent() && result.get() == yes;
+    }
 }

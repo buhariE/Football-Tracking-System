@@ -95,14 +95,14 @@ public class ReportController {
         // Display an empty label instead of "No content in table"
         progressionTable.setPlaceholder(new Label(""));
 
-        // Map the first column (Skill) to the 0th index of each row
-        skillColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().get(0)));
+        // Map the first column (Date) to the 0th index of each row
+        dateColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().get(0)));
 
-        // Map the second column (Percentage) to the 1st index of each row
-        percentageColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().get(1)));
+        // Map the second column (Workout Skill) to the 1st index of each row
+        skillColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().get(1)));
 
-        // Map the third column (Date) to the 2nd index of each row
-        dateColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().get(2)));
+        // Map the third column (Percentage) to the 2nd index of each row
+        percentageColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().get(2)));
     }
 
     /**
