@@ -1,85 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.chart.BarChart?>
 <?import javafx.scene.chart.CategoryAxis?>
 <?import javafx.scene.chart.NumberAxis?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.TextArea?>
-<?import javafx.scene.control.TreeTableColumn?>
-<?import javafx.scene.control.TreeTableView?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
 <AnchorPane prefHeight="630.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.ReportController">
     <children>
-        <Label alignment="CENTER" layoutX="52.0" layoutY="9.0" prefHeight="67.0" prefWidth="119.0" text="Report ">
-            <font>
-                <Font name="Avenir Next Demi Bold Italic" size="24.0" />
-            </font></Label>
-        <Label layoutX="23.0" layoutY="97.0" prefHeight="28.0" prefWidth="127.0" text="USERNAME  : ">
-            <font>
-                <Font name="Avenir Next Demi Bold Italic" size="13.0" />
-            </font>
-        </Label>
-        <Label fx:id="usernameLabel" layoutX="113.0" layoutY="100.0" prefHeight="19.0" prefWidth="268.0">
-            <font>
-                <Font name="Avenir Next Demi Bold" size="13.0" />
-            </font>
-        </Label>
-        <Label layoutX="23.0" layoutY="119.0" prefHeight="19.0" prefWidth="119.0" text="STARTING LEVEL  : ">
-            <font>
-                <Font name="Avenir Next Demi Bold" size="13.0" />
-            </font>
-        </Label>
-        <Label layoutX="19.0" layoutY="138.0" prefHeight="19.0" prefWidth="127.0" text=" WORKOUT PLAN  :">
-            <font>
-                <Font name="Avenir Next Demi Bold Italic" size="13.0" />
-            </font>
-        </Label>
-        <Label layoutX="23.0" layoutY="157.0" text="FREQUENCY  : ">
-            <font>
-                <Font name="Avenir Next Demi Bold Italic" size="13.0" />
-            </font>
-        </Label>
-        <Label layoutX="21.0" layoutY="176.0" text="DURATION(minutes)  :">
-            <font>
-                <Font name="Avenir Next Demi Bold Italic" size="13.0" />
-            </font>
-        </Label>
-        <Label fx:id="startinglabel" layoutX="151.0" layoutY="119.0" prefHeight="17.0" prefWidth="353.0">
-        <font>
-            <Font name="Avenir Next Demi Bold" size="13.0" />
-        </font>
-        </Label>
-        <Label fx:id="workoutlabel" layoutX="146.0" layoutY="139.0" prefHeight="17.0" prefWidth="352.0">
-        <font>
-            <Font name="Avenir Next Demi Bold" size="13.0" />
-        </font>
-        </Label>
-        <Label fx:id="frequencyLabel" layoutX="116.0" layoutY="158.0" prefHeight="17.0" prefWidth="329.0">
-        <font>
-            <Font name="Avenir Next Demi Bold" size="13.0" />
-        </font>
-        </Label>
-        <Label fx:id="durationLabel" layoutX="161.0" layoutY="177.0" prefHeight="17.0" prefWidth="256.0">
-        <font>
-            <Font name="Avenir Next Demi Bold" size="13.0" />
-        </font>
-        </Label>
-        <TreeTableView fx:id="tabel" layoutX="498.0" layoutY="22.0" prefHeight="226.0" prefWidth="504.0">
-            <columns>
-                <TreeTableColumn fx:id="skillcolumn" prefWidth="200" text=" skill" />
-                <TreeTableColumn fx:id="percentagecolumn" prefWidth="200" text=" percent" />
-                <TreeTableColumn fx:id="datecolumn" prefWidth="300" text=" DATE" />
-            </columns>
-        </TreeTableView>
-        <Label layoutX="700.0" layoutY="5.0" prefHeight="17.0" prefWidth="119.0" text="REPORT TABLE ">
-            <font>
-                <Font name="Avenir Next Demi Bold Italic" size="13.0" />
-            </font>
-        </Label>
-        <BarChart fx:id="barchart" layoutX="14.0" layoutY="263.0" prefHeight="349.0" prefWidth="988.0" title="CURRENT PROGRESSION">
+        <BarChart fx:id="barchart" layoutX="60.0" layoutY="288.0" prefHeight="313.0" prefWidth="870.0" style="-fx-border-color: #000000;" title="PROGRESSION CHART">
             <xAxis>
                 <CategoryAxis side="BOTTOM" />
             </xAxis>
@@ -87,8 +25,111 @@
                 <NumberAxis side="LEFT" />
             </yAxis>
         </BarChart>
-        <TextArea fx:id="chartDetails" layoutX="56.0" layoutY="244.0" prefHeight="35.0" prefWidth="195.0" />
-      <Button fx:id="save" layoutX="136.0" layoutY="213.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="115.0" text="SAVE TO PDF" onAction="#onSaveClick"/>
+      <VBox alignment="CENTER" layoutX="60.0" layoutY="30.0" prefHeight="230.0" prefWidth="315.0" style="-fx-border-color: #000000;">
+         <children>
+            <GridPane alignment="CENTER" prefHeight="192.0" prefWidth="360.0">
+              <columnConstraints>
+                <ColumnConstraints hgrow="SOMETIMES" maxWidth="156.92953491210938" minWidth="10.0" prefWidth="147.41676330566406" />
+                <ColumnConstraints hgrow="SOMETIMES" maxWidth="182.28189086914062" minWidth="10.0" prefWidth="150.58323669433594" />
+              </columnConstraints>
+              <rowConstraints>
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+              </rowConstraints>
+               <children>
+                    <Label prefHeight="30.0" prefWidth="120.0" text="USERNAME">
+                        <font>
+                            <Font name="Avenir Next Demi Bold" size="13.0" />
+                        </font>
+                    </Label>
+                    <Label prefHeight="30.0" prefWidth="120.0" text="CURRENT LEVEL" GridPane.rowIndex="1">
+                        <font>
+                            <Font name="Avenir Next Demi Bold" size="13.0" />
+                        </font>
+                    </Label>
+                  <Label prefHeight="30.0" prefWidth="120.0" text="GOAL LEVEL" GridPane.rowIndex="2">
+                     <font>
+                        <Font name="Avenir Next Demi Bold" size="13.0" />
+                     </font>
+                  </Label>
+                  <Label prefHeight="30.0" prefWidth="120.0" text="WORKOUT PLAN" GridPane.rowIndex="3">
+                     <font>
+                        <Font name="Avenir Next Demi Bold" size="13.0" />
+                     </font>
+                  </Label>
+                  <Label prefHeight="30.0" prefWidth="120.0" text="FREQUENCY" GridPane.rowIndex="4">
+                     <font>
+                        <Font name="Avenir Next Demi Bold" size="13.0" />
+                     </font>
+                  </Label>
+                  <Label prefHeight="30.0" prefWidth="145.0" text="DURATION (in minutes)" GridPane.rowIndex="5">
+                     <font>
+                        <Font name="Avenir Next Demi Bold" size="13.0" />
+                     </font>
+                  </Label>
+                    <Label fx:id="usernameLabel" prefHeight="30.0" prefWidth="150.0" textFill="#002b5b" GridPane.columnIndex="1">
+                        <font>
+                            <Font name="Avenir Next Demi Bold Italic" size="13.0" />
+                        </font>
+                    </Label>
+                    <Label fx:id="currentLabel" prefHeight="30.0" prefWidth="150.0" textFill="#002b5b" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                    <font>
+                        <Font name="Avenir Next Demi Bold" size="13.0" />
+                    </font>
+                    </Label>
+                    <Label fx:id="workoutLabel" prefHeight="30.0" prefWidth="150.0" textFill="#002b5b" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                    <font>
+                        <Font name="Avenir Next Demi Bold" size="13.0" />
+                    </font>
+                    </Label>
+                    <Label fx:id="frequencyLabel" prefHeight="30.0" prefWidth="150.0" textFill="#002b5b" GridPane.columnIndex="1" GridPane.rowIndex="4">
+                    <font>
+                        <Font name="Avenir Next Demi Bold" size="13.0" />
+                    </font>
+                    </Label>
+                    <Label fx:id="durationLabel" prefHeight="30.0" prefWidth="150.0" textFill="#002b5b" GridPane.columnIndex="1" GridPane.rowIndex="5">
+                    <font>
+                        <Font name="Avenir Next Demi Bold" size="13.0" />
+                    </font>
+                    </Label>
+                  <Label fx:id="goalLabel" prefHeight="30.0" prefWidth="150.0" textFill="#002b5b" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                     <font>
+                        <Font name="Avenir Next Demi Bold" size="13.0" />
+                     </font>
+                  </Label>
+               </children>
+               <VBox.margin>
+                  <Insets left="10.0" />
+               </VBox.margin>
+            </GridPane>
+            <Button fx:id="saveButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#onSaveClick" prefHeight="28.0" prefWidth="102.0" style="-fx-background-color: #002B5B; -fx-text-fill: white; -fx-background-radius: 6;" text="SAVE AS PDF" textAlignment="CENTER" textFill="WHITE">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Button>
+         </children>
+      </VBox>
+      <TableView fx:id="progressionTable" layoutX="450.0" layoutY="30.0" prefHeight="230.0" prefWidth="480.0" style="-fx-border-color: #000000;">
+        <columns>
+            <TableColumn fx:id="dateColumn" prefWidth="185.0" text="DATE RANGE" />
+          <TableColumn fx:id="skillColumn" prefWidth="185.0" text="WORKOUT SKILL" />
+          <TableColumn fx:id="percentageColumn" prefWidth="110.0" text="PERCENTAGE" />
+        </columns>
+      </TableView>
+      <Label layoutX="167.0" layoutY="4.0" text="USER DETAILS">
+         <font>
+            <Font name="Avenir Next Condensed Demi Bold" size="20.0" />
+         </font>
+      </Label>
+      <Label layoutX="626.0" layoutY="3.0" text="PROGRESS TABLE">
+         <font>
+            <Font name="Avenir Next Condensed Demi Bold" size="20.0" />
+         </font>
+      </Label>
 
 
     </children>
