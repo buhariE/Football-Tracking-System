@@ -519,7 +519,35 @@ public class LogWorkoutController {
             DataStorage.updateUserInfo(username,String.format("LoggedHours: %.2f",loggedHours),userFile,"LoggedHours");
         } catch (Exception e) {
 
+    /**
+     * Displays a confirmation popup when the user tries to leave with unsaved logging data.
+     * <p>
+     * If the user confirms, it clears the logging state and resets relevant flags.
+     * Otherwise, it keeps the logging session active.
+     */
+    public static void onLeavePopUp() {
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle("Unsaved Data Warning");
+        alert.setHeaderText("You have unsaved data in Logging STAMINA.");
+        alert.setContentText("Are you sure you want to quit logging?");
+
+        // Define Yes and No buttons
+        ButtonType yesButton = new ButtonType("Yes", ButtonBar.ButtonData.YES);
+        ButtonType noButton = new ButtonType("No", ButtonBar.ButtonData.NO);
+        alert.getButtonTypes().setAll(yesButton, noButton);
+
+        // Only show popup if a log session is active and has unsaved data
+        if (isActive && !loggedDataList.isEmpty()) {
+            Optional<ButtonType> result = alert.showAndWait();
+
+            if (result.isPresent() && result.get() == yesButton) {
+                isActive = false;
+                loggedDataList.clear(); // Abandon changes
+            } else {
+                alert.close(); // Continue editing
+            }
         }
+    }
 
 
     }
