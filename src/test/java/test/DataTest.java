@@ -242,7 +242,7 @@ public class DataTest {
 
         // Calculate the percentage of total workout time spent on this exercise
         double actual = workout.calculateExerciseDuration(exerciseName);
-        double expected = (double) duration / totalDuration;
+        double expected = ((double) duration / totalDuration)*100;
 
         assertEquals(expected, actual);
     }
