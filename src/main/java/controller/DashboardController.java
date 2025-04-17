@@ -141,4 +141,10 @@ public class DashboardController {
     private void onLogout(ActionEvent event) throws IOException {
         SignupController.goBack(event, "Login.fxml", "Login");
     }
+
+
+    @FXML
+    private void onAbout(ActionEvent event) {
+
+    }
 }

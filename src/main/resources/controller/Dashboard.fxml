@@ -44,6 +44,7 @@
             <Button fx:id="workoutPlanButton" onAction="#onWorkoutPlanClick" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 20px; -fx-font-family: 'Avenir Next Condensed Demi Bold'; -fx-alignment: CENTER_LEFT;" text="WORKOUT PLAN" />
             <Button fx:id="logWorkoutButton" onAction="#onLogWorkoutClick" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 20px; -fx-font-family: 'Avenir Next Condensed Demi Bold'; -fx-alignment: CENTER_LEFT;" text="LOG WORKOUT" />
             <Button fx:id="reportButton" onAction="#onReportClick" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 20px; -fx-font-family: 'Avenir Next Condensed Demi Bold'; -fx-alignment: CENTER_LEFT;" text="REPORT" />
+         <Button onAction="#onAbout" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 20px; -fx-font-family: 'Avenir Next Condensed Demi Bold'; -fx-alignment: CENTER_LEFT;" text="ABOUT" />
         </VBox>
     </left>
    <center>
