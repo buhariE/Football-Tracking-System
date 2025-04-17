@@ -296,6 +296,8 @@ public class LogWorkoutController {
             // Disable the log input area and re-enable skill selection
             logArea.setDisable(true);
             logChoiceBox.setValue("CHOOSE SKILL");
+
+            isActive = false;
         }
     }
 
