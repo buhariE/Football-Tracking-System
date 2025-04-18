@@ -696,4 +696,67 @@ public class LogWorkoutController {
         Optional<ButtonType> result = alert.showAndWait();
         return result.isPresent() && result.get() == yes;
     }
+
+    /**
+     * Stores the date when the user first logged any workout activity.
+     * <p>
+     * This field is only set once per user. If the date is already stored,
+     * it does nothing. Otherwise, it creates a new key `FirstLoggedDate` in the user file.
+     *
+     * @param loggedDate the date to record as the user's first logging activity (in yyyy-MM-dd format)
+     * @throws Exception if file access or update fails
+     */
+    private void firstLoggedDate(String loggedDate) throws Exception {
+        // Check if the user's data file already has a FirstLoggedDate field
+        if (!DataStorage.userDataExists(userFile, username, "FirstLoggedDate")) {
+            String newInfo = "FirstLoggedDate: " + loggedDate;
+
+            // Update user data file with the first logging date
+            DataStorage.updateUserInfo(username, newInfo, userFile, "FirstLoggedDate");
+        }
+    }
+
+
+    /**
+     * Logs the cumulative progress percentage for a specific skill.
+     * <p>
+     * If the skill has already been logged before, the new value is averaged with the existing one.
+     * Otherwise, it sets the value as the first entry and records the first logged date.
+     *
+     * @param skill      the skill name being logged (e.g., "SHOOTING")
+     * @param loggedDate the current date in yyyy-MM-dd format
+     * @param cumulative the completion percentage for the current session
+     * @throws Exception if file operations fail
+     */
+    private void logCumulative(String skill, String loggedDate, double cumulative) throws Exception {
+        // If the user has logged this skill before, calculate the new average
+        if (DataStorage.userDataExists(userFile, username, skill)) {
+            // Extract the previously stored percentage (e.g., "45.2% 2025-04-12")
+            double oldCumulative = Double.parseDouble(
+                    userLocal().get(skill).split(" ")[0].replace("%", "")
+            );
+
+            // Average the new and old cumulative values
+            double averaged = (cumulative + oldCumulative) / 2;
+
+            // Update the stored entry with the new average and date
+            DataStorage.updateUserInfo(
+                    username,
+                    String.format("%s: %.2f%% %s", skill, averaged, loggedDate),
+                    userFile,
+                    skill
+            );
+        } else {
+            // First time logging this skill — store the date and the current value
+            firstLoggedDate(loggedDate);
+
+            DataStorage.updateUserInfo(
+                    username,
+                    String.format("%s: %.2f%% %s", skill, cumulative, loggedDate),
+                    userFile,
+                    skill
+            );
+        }
+    }
+
 }
