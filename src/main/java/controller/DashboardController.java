@@ -154,16 +154,24 @@ public class DashboardController {
         Alert aboutAlert = new Alert(Alert.AlertType.INFORMATION);
         aboutAlert.setTitle("ABOUT");
         aboutAlert.setHeaderText("FOOTBALL TRAINING SYSTEM v1.0");
-        TextArea content = new TextArea("==PURPOSE== \n"+"\n "+"This system allows users to generate, track, and export workout progress for future use \n "+" \n" +
-                "==KEY FEATURES== \n" + "\n " +
-                "- Full user customization including custom username and password creation.\n "+
-                "- Custom selection of SkillLevel, GoalLevel, Duration and frequency.  \n" +
-                "- Wide variety of workouts available for users to log \n"+
-                "- Workout history displayed in a table, including dates and completion percentage \n"+
-                "- Visual progress tracking through bar charts.  \n"+
-                "- Ability to export reports as PDF files to a user-specified directory.\n " + "\n "
-                +"==AUTHORS & CONTACT INFO==\n" + "\n "+
-                " Geffery Addai : geffery.addai1@ucalgary.ca \n " + " Emmanuel Buhar : emmanuel.buhari@ucalgary.ca  \n "+" Aaditya Dhungana : aaditya.dhungana@ucalgary.ca \n " );
+        TextArea content = new TextArea("""
+                This Application allows users to create workouts plans and track their progress for future use\s
+                 \s
+                KEY FEATURES\s
+                
+                - Full user customization including custom username and password creation.
+                - Custom selection of SkillLevel, GoalLevel, Duration and frequency. \s
+                - Wide variety of workouts available for users to log\s
+                - Workout history displayed in a table, including dates and completion percentage\s
+                - Visual progress tracking through bar charts. \s
+                - Ability to export reports as PDF files to a user-specified directory.
+                
+                AUTHORS & CONTACT INFO
+                
+                 Aaditya Dhungana : aaditya.dhungana@ucalgary.ca\s
+                 Emmanuel Buhari : emmanuel.buhari@ucalgary.ca \s
+                 Geffery Addai : geffery.addai1@ucalgary.ca\s
+                \s""");
         content.setEditable(false);
         content.setWrapText(true);
         content.setMaxWidth(600);
