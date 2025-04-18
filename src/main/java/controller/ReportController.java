@@ -166,7 +166,7 @@ public class ReportController {
                     String[] parts = fetchedUserData.split(" ");
                     if (parts.length >= 2) {
                         String percentage = parts[0];
-                        String date = parts[1] + " to " + java.time.LocalDate.now();
+                        String date = firstLoggedDate + " to " + java.time.LocalDate.now();
 
                         // Add the entry to the table rows
                         rows.add(FXCollections.observableArrayList(date, WorkoutPlanController.formatEnumName(skill), percentage));
