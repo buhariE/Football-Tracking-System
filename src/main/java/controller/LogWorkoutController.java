@@ -202,7 +202,7 @@ public class LogWorkoutController {
      */
     private HashMap<String, String> userLocal() {
         // Fetches user data from the CSV file based on the username
-        return DataStorage.getUserDatahashMap("src/main/java/data/users.csv", username);
+        return DataStorage.getUserDatahashMap(userFile, username);
     }
 
 
@@ -242,7 +242,7 @@ public class LogWorkoutController {
      * @throws Exception if file operations during logging fail
      */
     @FXML
-    private void onSaveExerciseHRS() throws Exception {
+    private void onSaveExerciseHours() throws Exception {
         // Collect input from all exercise fields
         String[] inputs = {
                 exercise1Data.getText(),
@@ -577,16 +577,9 @@ public class LogWorkoutController {
             if(skill.equals("BALL CONTROL")) {
                 logCumulative("BALL-CONTROL",loggedDate,cumulative);
             } else {
-                DataStorage.updateUserInfo(username,
-                        String.format("%s: %.2f%% %s", skill, cumulative, loggedDate),
-                        userFile, skill);
+                logCumulative(skill,loggedDate,cumulative);
             }
 
-
-            // Update total hours logged
-            DataStorage.updateUserInfo(username,
-                    String.format("LoggedHours: %.2f", loggedHours),
-                    userFile, "LoggedHours");
 
         } catch (Exception e) {
             // Silently fail; could be improved with logging or error alerts

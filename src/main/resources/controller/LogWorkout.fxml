@@ -18,7 +18,7 @@
          <padding>
             <Insets bottom="5.0" left="10.0" right="10.0" top="5.0" />
          </padding></ComboBox>
-      <Button layoutX="368.0" layoutY="550.0" mnemonicParsing="false" onMouseClicked="#onSaveExerciseHRS" prefHeight="41.0" prefWidth="275.0" style="-fx-background-color: #2C2C3E; -fx-border-color: #3C3C4F; -fx-text-fill: #FFFFFF;" text="SAVE LOGGED EXERCISES">
+      <Button layoutX="368.0" layoutY="550.0" mnemonicParsing="false" onMouseClicked="#onSaveExerciseHours" prefHeight="41.0" prefWidth="275.0" style="-fx-background-color: #2C2C3E; -fx-border-color: #3C3C4F; -fx-text-fill: #FFFFFF;" text="SAVE LOGGED EXERCISES">
          <font>
             <Font name="Avenir Next Condensed Demi Bold" size="18.0" />
          </font>
