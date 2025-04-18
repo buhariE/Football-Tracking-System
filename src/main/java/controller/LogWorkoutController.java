@@ -570,9 +570,7 @@ public class LogWorkoutController {
 
             // Save skill log in format: "Skill: 85.0% 2025-04-16"
             if(skill.equals("BALL CONTROL")) {
-                DataStorage.updateUserInfo(username,
-                        String.format("%s: %.2f%% %s", "BALL-CONTROL", cumulative, loggedDate),
-                        userFile, skill);
+                logCumulative("BALL-CONTROL",loggedDate,cumulative);
             } else {
                 DataStorage.updateUserInfo(username,
                         String.format("%s: %.2f%% %s", skill, cumulative, loggedDate),
