@@ -161,6 +161,8 @@ public class ReportController {
                     fetchedUserData = DataStorage.getUserDirect(userFile, username, skill);
                 }
                 if (fetchedUserData != null && !fetchedUserData.equals("N/A")) {
+                    // get the first date user logged an exercise
+                    String firstLoggedDate = DataStorage.getUserDirect(userFile, username, "FirstLoggedDate");
                     String[] parts = fetchedUserData.split(" ");
                     if (parts.length >= 2) {
                         String percentage = parts[0];
