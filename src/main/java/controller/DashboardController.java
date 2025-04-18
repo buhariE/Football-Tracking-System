@@ -4,8 +4,11 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextArea;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import java.io.IOException;
 
@@ -140,5 +143,35 @@ public class DashboardController {
     @FXML
     private void onLogout(ActionEvent event) throws IOException {
         SignupController.goBack(event, "Login.fxml", "Login");
+    }
+
+    /**
+     * This method creates a popup when the about button is clicked
+     * This method is responsible for displaying information about the system purpose, key features and author contact information
+     */
+    @FXML
+    private void onAbout() {
+        Alert aboutAlert = new Alert(Alert.AlertType.INFORMATION);
+        aboutAlert.setTitle("ABOUT");
+        aboutAlert.setHeaderText("FOOTBALL TRAINING SYSTEM v1.0");
+        TextArea content = new TextArea("==PURPOSE== \n"+"\n "+"This system allows users to generate, track, and export workout progress for future use \n "+" \n" +
+                "==KEY FEATURES== \n" + "\n " +
+                "- Full user customization including custom username and password creation.\n "+
+                "- Custom selection of SkillLevel, GoalLevel, Duration and frequency.  \n" +
+                "- Wide variety of workouts available for users to log \n"+
+                "- Workout history displayed in a table, including dates and completion percentage \n"+
+                "- Visual progress tracking through bar charts.  \n"+
+                "- Ability to export reports as PDF files to a user-specified directory.\n " + "\n "
+                +"==AUTHORS & CONTACT INFO==\n" + "\n "+
+                " Geffery Addai : geffery.addai1@ucalgary.ca \n " + " Emmanuel Buhar : emmanuel.buhari@ucalgary.ca  \n "+" Aaditya Dhungana : aaditya.dhungana@ucalgary.ca \n " );
+        content.setEditable(false);
+        content.setWrapText(true);
+        content.setMaxWidth(600);
+        content.setMaxHeight(300);
+        aboutAlert.getDialogPane().setContent(content);
+        aboutAlert.getDialogPane().setMinHeight(Region.USE_PREF_SIZE);
+        aboutAlert.getDialogPane().setMaxWidth(Region.USE_PREF_SIZE);
+        aboutAlert.getDialogPane().setPrefSize(650, 400);
+        aboutAlert.showAndWait();
     }
 }
