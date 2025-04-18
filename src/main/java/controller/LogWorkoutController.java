@@ -568,6 +568,11 @@ public class LogWorkoutController {
 
             String loggedDate = LocalDate.now().toString(); // today's date
 
+            // Update total hours logged
+            DataStorage.updateUserInfo(username,
+                    String.format("LoggedHours: %.2f", loggedHours),
+                    userFile, "LoggedHours");
+
             // Save skill log in format: "Skill: 85.0% 2025-04-16"
             if(skill.equals("BALL CONTROL")) {
                 logCumulative("BALL-CONTROL",loggedDate,cumulative);
