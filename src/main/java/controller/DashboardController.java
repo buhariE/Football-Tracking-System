@@ -4,12 +4,16 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
+
 import java.io.IOException;
 
 /**
@@ -146,40 +150,40 @@ public class DashboardController {
     }
 
     /**
-     * This method creates a popup when the about button is clicked
-     * This method is responsible for displaying information about the system purpose, key features and author contact information
+     * Opens a modal About window using the AboutContent.fxml layout.
+     * <p>
+     * This method:
+     * <ul>
+     *     <li>Loads a custom FXML layout for the About dialog</li>
+     *     <li>Displays it in a new modal (blocking) stage</li>
+     *     <li>Ensures the user interacts with the About window before returning to the main UI</li>
+     * </ul>
      */
     @FXML
     private void onAbout() {
-        Alert aboutAlert = new Alert(Alert.AlertType.INFORMATION);
-        aboutAlert.setTitle("ABOUT");
-        aboutAlert.setHeaderText("FOOTBALL TRAINING SYSTEM v1.0");
-        TextArea content = new TextArea("""
-                This Application allows users to create workouts plans and track their progress for future use\s
-                 \s
-                KEY FEATURES\s
-                
-                - Full user customization including custom username and password creation.
-                - Custom selection of SkillLevel, GoalLevel, Duration and frequency. \s
-                - Wide variety of workouts available for users to log\s
-                - Workout history displayed in a table, including dates and completion percentage\s
-                - Visual progress tracking through bar charts. \s
-                - Ability to export reports as PDF files to a user-specified directory.
-                
-                AUTHORS & CONTACT INFO
-                
-                 Aaditya Dhungana : aaditya.dhungana@ucalgary.ca\s
-                 Emmanuel Buhari : emmanuel.buhari@ucalgary.ca \s
-                 Geffery Addai : geffery.addai1@ucalgary.ca\s
-                \s""");
-        content.setEditable(false);
-        content.setWrapText(true);
-        content.setMaxWidth(600);
-        content.setMaxHeight(300);
-        aboutAlert.getDialogPane().setContent(content);
-        aboutAlert.getDialogPane().setMinHeight(Region.USE_PREF_SIZE);
-        aboutAlert.getDialogPane().setMaxWidth(Region.USE_PREF_SIZE);
-        aboutAlert.getDialogPane().setPrefSize(650, 400);
-        aboutAlert.showAndWait();
+        try {
+            // Load the AboutContent.fxml layout file
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("AboutContent.fxml"));
+            Parent root = loader.load();
+
+            // Create a new stage (window) for the About dialog
+            Stage aboutStage = new Stage();
+            aboutStage.setTitle("About");
+
+            // Set the loaded UI as the scene of the new window
+            aboutStage.setScene(new Scene(root));
+
+            // Make the dialog modal so it blocks interaction with the main window
+            aboutStage.initModality(Modality.APPLICATION_MODAL);
+
+            // Disable window resizing for consistent layout
+            aboutStage.setResizable(false);
+
+            // Show the dialog and wait until it's closed
+            aboutStage.showAndWait();
+        } catch (IOException e) {
+            // Print any loading errors (e.g., missing or malformed FXML)
+            e.printStackTrace();
+        }
     }
 }
