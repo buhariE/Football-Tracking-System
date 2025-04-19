@@ -9,6 +9,7 @@ import javafx.scene.control.*;
 import javafx.scene.layout.*;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
+import user.Level;
 
 import java.time.LocalDate;
 import java.util.*;
@@ -573,6 +574,8 @@ public class LogWorkoutController {
                     String.format("LoggedHours: %.2f", loggedHours),
                     userFile, "LoggedHours");
 
+            levelTrackerDynamic();
+
             // Save skill log in format: "Skill: 85.0% 2025-04-16"
             if(skill.equals("BALL CONTROL")) {
                 logCumulative("BALL-CONTROL",loggedDate,cumulative);
@@ -753,6 +756,47 @@ public class LogWorkoutController {
                     skill
             );
         }
+    }
+
+    /**
+     * Tracks and dynamically updates a user's level based on their logged hours.
+     *
+     * This method checks if the specified user has an existing starting level and determines if their logged hours
+     * surpass the milestone required for a level upgrade. If the milestone is exceeded, the user's level is upgraded
+     * and their starting level information in the user data file is updated.
+     *
+     * @throws Exception If an error occurs while reading or writing to the user file.
+     */
+    public void levelTrackerDynamic() throws Exception {
+        // Check if the user has a "StartingLevel" information in the data file
+        boolean levelFound = DataStorage.userDataExists(userFile, username, "StartingLevel");
+        // Retrieve the user's logged hours from the data file
+        String loggedHrsString = DataStorage.getUserDirect(userFile, username, "LoggedHours");
+
+        // Proceed only if a level is found and logged hours are not null
+        if (levelFound && loggedHrsString != null) {
+            // Retrieve the user's current level as a string
+            String levelString = DataStorage.getUserDirect(userFile, username, "StartingLevel").trim();
+            // Convert logged hours to a numeric value
+            double loggedHours = Double.parseDouble(loggedHrsString);
+            // Get the current level as a `Level` object
+            Level level = Level.valueOf(levelString);
+
+            // Check if logged hours surpass the current level's milestone for an upgrade
+            if (loggedHours > level.getMilestone()) {
+                // Calculate the next level
+                Level newLevel = Level.nextLevel(level.getID());
+                assert newLevel != null; // Ensure the next level is valid (not null)
+
+                // Prepare the string to update the "StartingLevel" in the user data file
+                String newLevelString = String.format("StartingLevel: %s", newLevel.name());
+                // Update the user data with the new StartingLevel
+                DataStorage.updateUserInfo(username, newLevelString, userFile, "StartingLevel");
+            }
+
+
+        }
+
     }
 
 }
