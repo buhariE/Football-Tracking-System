@@ -46,10 +46,16 @@ public enum Frequency {
      * @return an array of enum names
      */
     public static String[] getFrequencyNames(){
+        // Create an array to hold the names of all Frequency enum values
         String[] frequencyNames = new String[Frequency.values().length];
+
+        // Loop through each enum value and store its name in the array
         for(int i = 0; i < Frequency.values().length; i++){
-            frequencyNames[i] = Frequency.values()[i].name();
+            frequencyNames[i] = Frequency.values()[i].name(); // Get enum name as a String
         }
+
+        // Return the array of frequency names
         return frequencyNames;
     }
+
 }

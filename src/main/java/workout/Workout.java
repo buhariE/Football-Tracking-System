@@ -127,22 +127,6 @@ public class Workout {
         return workoutProgress;
     }
 
-    /**
-     * Prints a formatted block showing the selected skill's training recommendation.
-     *
-     * @param n the recommended number of exercise sets
-     */
-    public void printWorkoutExercises(int n) {
-        String exerciseFormat = String.format("""
-                %s TRAINING [%s Development] Recommended: %d/5
-                --------------------------------------------------------------
-                """,skill.name(),skill.getEffects(),n);
-        for(String ex : exercises.keySet()) {
-            String exercise = String.format("[-] %s\n",ex);
-            exerciseFormat = exerciseFormat.concat(exercise);
-        }
-        System.out.println(exerciseFormat);
-    }
 
     /**
      * Returns a string representation of the workout with skill name and current progress.

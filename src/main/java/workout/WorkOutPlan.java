@@ -40,20 +40,6 @@ public abstract class WorkOutPlan {
         }
     }
 
-    /**
-     * Returns the core effect associated with the player’s position.
-     *
-     * @return the core skill effect as a String
-     */
-    public String getCoreEffect(){
-        if(userPositionData.name().equals("ATTACKING")){
-            return "Finesse";
-        } else if (userPositionData.name().equals("DEFENDING")){
-            return "Strength";
-        } else {
-            return "Dexterity";
-        }
-    }
 
     /**
      * Retrieves the player's position as a PlayerPositions enum object.

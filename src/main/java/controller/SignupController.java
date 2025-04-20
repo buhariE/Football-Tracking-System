@@ -246,7 +246,7 @@ public class SignupController {
 
             ValidateUser.storeCredentials(username, password, "src/main/java/data/credentials.csv");
 
-            // After the user is added, go back to login to prompt the user for username and password
+            // After the user is added, go back to log in to prompt the user for username and password
             if (success) {
                 SignupData.clear();
                 backToLogin(event);
@@ -255,7 +255,7 @@ public class SignupController {
             }
 
         } catch (Exception e) {
-            e.printStackTrace();
+            e.printStackTrace(); // Log any errors during Sign Up
             statusSignup3.setText("Something went wrong.");
         }
     }

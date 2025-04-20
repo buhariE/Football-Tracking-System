@@ -45,31 +45,6 @@ public enum Level {
     }
 
     /**
-     * Returns the user's cumulative progress toward the milestone.
-     *
-     * @return current cumulative progress
-     */
-    public int getHoursLogged() {
-        return this.hoursLogged;
-    }
-
-    /**
-     * Sets the user's cumulative progress.
-     *
-     * @param hoursLogged the new cumulative progress value
-     */
-    public void setHoursLogged(int hoursLogged) {
-        this.hoursLogged = hoursLogged;
-    }
-
-    /**
-     * Resets the cumulative progress to 0.
-     */
-    public void resetHoursLogged() {
-        this.hoursLogged = 0;
-    }
-
-    /**
      * Returns an array of all available level names as Strings.
      *
      * @return array of level names

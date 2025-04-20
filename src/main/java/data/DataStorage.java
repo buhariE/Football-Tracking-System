@@ -81,7 +81,7 @@ public class DataStorage {
         for (int i = 0; i < lines.size(); i++) {
 
             if (lines.get(i).startsWith("UserName: " + username + ",")) {  // Locate the user entry in the file
-//                String[] userDetails = lines.get(i).split(", "); // Split user data into separate fields
+
 
                 // Ensure `newInfo` does not contain `UserName` to prevent redundancy
                 if (newInfo.startsWith("UserName")) {
@@ -131,6 +131,7 @@ public class DataStorage {
         for (String line : lines) {
             // Check if the line contains the specified username and the key to be updated
             if (line.contains(username) && line.contains(key)) {
+
                 // Locate the range (start and end) where the key's value exists in the line
                 int tarI = line.indexOf(key); // Start index of the key
                 int tarI2 = line.indexOf(",", tarI) != -1 ? line.indexOf(",", tarI) : line.length(); // End of key's value
@@ -195,9 +196,9 @@ public class DataStorage {
                     details[1].split(": ")[1],  // Skill Level
                     details[2].split(": ")[1]   // Goal Skill
             );
-            user.setPosition(details[3].split(": ")[1]);
-            user.setWorkoutFrequency(details[4].split(": ")[1]);
-            user.setDuration(details[5].split(": ")[1]);
+            user.setPosition(details[3].split(": ")[1]); // setting Position from user file
+            user.setWorkoutFrequency(details[4].split(": ")[1]); // setting frequency from user file
+            user.setDuration(details[5].split(": ")[1]); // setting Duration from user File
             return user;
         } else {
             // Extract individual attributes and construct a new workout.GenerateReport.user.User object
@@ -209,6 +210,8 @@ public class DataStorage {
 
         }
     }
+
+
     /**
      * Retrieves all user data fields for a specific user from the given file and stores them in a key-value map.
      *
@@ -242,6 +245,7 @@ public class DataStorage {
         return userDataMap;
     }
 
+
     /**
      * Retrieves a specific value from a user's data by key.
      *
@@ -251,43 +255,31 @@ public class DataStorage {
      * @return the value associated with the provided key, or "N/A" if the key is missing
      */
     public static String getUserDirect(String userFile, String username, String userKey) {
+        // Load the user's data into a HashMap
         HashMap<String, String> userData = getUserDatahashMap(userFile, username);
+
+        // If the user was found, return the requested key value or "N/A" if key is missing
         if (userData != null) {
             return userData.getOrDefault(userKey, "N/A");
         }
+
+        // Return null if no data found for the user
         return null;
     }
 
+    /**
+     * Checks if a specific data field exists for a given user in the CSV file.
+     *
+     * @param userFile  the path to the user CSV file
+     * @param username  the username of the target user
+     * @param userKey   the key to check existence for (e.g., "StartingLevel")
+     * @return true if the key exists in the user's data; false otherwise
+     */
     public static boolean userDataExists(String userFile, String username, String userKey) {
+        // Returns true if the key is present in the user’s data map
         return getUserDatahashMap(userFile, username).containsKey(userKey);
     }
 
-    /**
-     * Formats and stores a user's workout training data in memory.
-     *
-     * @param username         the user's name
-     * @param startLevel       the user's current skill level
-     * @param goalLevel        the user's target skill level
-     * @param workoutPlan      the selected player position
-     * @param workoutFrequency the chosen frequency
-     * @param duration         the duration of each workout in minutes
-     * @return a formatted string ready to be written to file, representing the user's workout configuration
-     */
-    public static String formatTrainingData(String username, String startLevel, String goalLevel, String workoutPlan, String workoutFrequency, int duration) {
-        String[] skills = PlayerPositions.skillNames(workoutPlan.replace(" ", "").toUpperCase());
-
-        formatedUserData.put("StartingLevel", startLevel);
-        formatedUserData.put("GoalLevel", goalLevel);
-        formatedUserData.put("WorkoutPlan[ " + workoutPlan + " ]", "(" + " " + Arrays.toString(skills) + ", " + workoutFrequency + ", " + duration + ")");
-        userInformation.put(username, formatedUserData);
-
-        return "UserName: " + username +
-                ", StartingLevel: " + startLevel +
-                ", GoalLevel: " + goalLevel +
-                ", WorkoutPlan: " + workoutPlan +
-                ", WorkoutFrequency: " + workoutFrequency +
-                ", Duration: " + duration + " minutes";
-    }
 
     /**
      * Reads user data from a file, sorts the data based on usernames, and writes the sorted data back to the file.
@@ -322,6 +314,7 @@ public class DataStorage {
             System.out.println("Error: " + e.getMessage());
         }
     }
+
 
     /**
      * Extracts the username from a given input line.

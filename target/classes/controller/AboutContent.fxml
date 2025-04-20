@@ -6,9 +6,9 @@
 <?import javafx.scene.text.Font?>
 
 
-<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="300.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="300.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" >
    <children>
-      <Label layoutX="14.0" layoutY="14.0" text="Authors">
+      <Label layoutX="14.0" layoutY="14.0" text="AUTHORS">
          <font>
             <Font name="System Bold" size="12.0" />
          </font>
@@ -33,7 +33,7 @@
          </children>
       </GridPane>
       <Separator layoutX="8.0" layoutY="122.0" prefHeight="2.0" prefWidth="584.0" />
-      <Label layoutX="9.0" layoutY="136.0" text="KEY FEATURES">
+      <Label layoutX="9.0" layoutY="136.0" text="FTS KEY FEATURES">
          <font>
             <Font name="System Bold" size="12.0" />
          </font>
