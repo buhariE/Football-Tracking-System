@@ -41,10 +41,17 @@ Before running the program, ensure you meet the following requirements:
 ## How to Run the Program
 
 ### 1. Run the `.jar` File (Recommended)
-After building the project, run the JAR file using:
 
+After building the project, run the JAR file using the following script:
+
+#### Windows
 ```bash
 java --module-path "C:\Program Files\Java\javafx-sdk-24\lib" --add-modules javafx.controls,javafx.fxml -jar CPSC233W25PROJECT.jar
+```
+
+#### macOS/Linux
+```bash
+java --module-path /path/to/javafx-sdk/lib --add-modules javafx.controls,javafx.fxml -jar CPSC233W25PROJECT.jar
 ```
 
 **Explanation of Command Flags:**
@@ -54,23 +61,25 @@ java --module-path "C:\Program Files\Java\javafx-sdk-24\lib" --add-modules javaf
    - `javafx.fxml`: Adds FXML support.
 - `-jar`: Runs the compiled project JAR file.
 
-**Example for macOS/Linux**:
-```bash
-java --module-path /Users/aaditya/Downloads/openjfx-24_osx-x64_bin-sdk/lib --add-modules javafx.controls,javafx.fxml -jar CPSC233W25PROJECT.jar
-```
-
 ---
-
 ### 2. (Optional) Run from `.class` Files
-If you prefer running from compiled `.class` files instead of a JAR:
 
+If you prefer running from compiled `.class` files instead of a JAR:
+#### Windows
 ```bash
-cd path/to/your/project/target/classes
+cd path\to\your\project\target\classes
+
 java --module-path "C:\Program Files\Java\javafx-sdk-24\lib" --add-modules javafx.controls,javafx.fxml controller.Application
 ```
 
-> Ensure your `Application` class with `main()` is located in the `controller` package.
+#### macOS/Linux
+```bash
+cd /path/to/your/project/target/classes
 
+java --module-path /path/to/javafx-sdk/lib --add-modules javafx.controls,javafx.fxml controller.Application
+```
+
+> Ensure your `Application` class with the `main()` method is located in the `controller` package.
 
 ---
 
