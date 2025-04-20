@@ -18,41 +18,18 @@ import java.util.List;
 
 public class SignupController {
 
-    @FXML
-    private PasswordField passwordField;
+    // Signup input fields
+    @FXML private TextField usernameField;
+    @FXML private PasswordField passwordField, rePasswordField;
 
-    @FXML
-    private PasswordField rePasswordField;
+    // Status labels for signup steps
+    @FXML private Label statusSignup1, statusSignup2, statusSignup3;
 
-    @FXML
-    private Label statusSignup1;
-
-    @FXML
-    private Label statusSignup2;
-
-    @FXML
-    private Label statusSignup3;
-
-    @FXML
-    private TextField usernameField;
-
-    @FXML
-    private ChoiceBox<Level> currentLevelChoiceBox;
-
-    @FXML
-    private ChoiceBox<Level> goalLevelChoiceBox;
-
-    @FXML
-    private ChoiceBox<PlayerPositions> positionChoiceBox;
-
-    @FXML
-    private ChoiceBox<Frequency> frequencyChoiceBox;
-
-    @FXML
-    private ChoiceBox<Integer> daysChoiceBox;
-
-    @FXML
-    private ChoiceBox<Integer> durationChoiceBox;
+    // Choice boxes for user preferences
+    @FXML private ChoiceBox<Level> currentLevelChoiceBox, goalLevelChoiceBox;
+    @FXML private ChoiceBox<PlayerPositions> positionChoiceBox;
+    @FXML private ChoiceBox<Frequency> frequencyChoiceBox;
+    @FXML private ChoiceBox<Integer> daysChoiceBox, durationChoiceBox;
 
 
     /**
@@ -337,6 +314,10 @@ public class SignupController {
             - Must be at least 4 characters long
             """);
 
+        // Apply custom font to the content text
+        DialogPane dialogPane = alert.getDialogPane();
+        dialogPane.setStyle("-fx-font-family: 'Avenir Next Condensed Demi Bold'; -fx-font-size: 14px;");
+
         // Display the alert and wait for user to close it
         alert.showAndWait();
     }
@@ -353,9 +334,13 @@ public class SignupController {
         alert.setContentText("""
             - Must not be empty
             - Must be 8–20 characters long
-            - Must include at least one uppercase letter, one lowercase letter, and one number
+            - Must include at least one uppercase letter, \n  one lowercase letter, and one number
             - Must include at least one special character
             """);
+
+        // Apply custom font to the content text
+        DialogPane dialogPane = alert.getDialogPane();
+        dialogPane.setStyle("-fx-font-family: 'Avenir Next Condensed Demi Bold'; -fx-font-size: 14px;");
 
         // Display the alert and wait for user to close it
         alert.showAndWait();

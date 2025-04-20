@@ -10,12 +10,26 @@ import javafx.scene.layout.*;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import user.Level;
-
 import java.time.LocalDate;
 import java.util.*;
 
+/**
+ * Controller class for the Log Workout screen.
+ * <p>
+ * Handles all interactions and logic related to logging a user's workout session,
+ * including retrieving input data, validating fields, saving session data, and updating the UI accordingly.
+ */
 public class LogWorkoutController {
 
+    // Logging input section
+    @FXML private Pane logArea;
+    @FXML private Label statusLabel;
+    @FXML private ComboBox<String> logChoiceBox;
+
+    // Exercise input fields and labels
+    @FXML private Label exercise1, exercise1Label, exercise2, exercise2Label, exercise3, exercise3Label;
+    @FXML private Label exercise4, exercise4Label, exercise5, exercise5Label;
+    @FXML private TextField exercise1Data, exercise2Data, exercise3Data, exercise4Data, exercise5Data;
 
     // Stores the current user's username
     private String username;
@@ -136,65 +150,8 @@ public class LogWorkoutController {
         });
     }
 
-
     @FXML
     public void initialize() {}
-
-    @FXML
-    Pane logArea;
-
-    @FXML
-    Label statusLabel;
-
-    @FXML
-    ComboBox<String> logChoiceBox;
-
-
-    @FXML
-    Label exercise1;
-
-    @FXML
-    TextField exercise1Data;
-
-    @FXML
-    Label exercise1Label;
-
-    @FXML
-    Label exercise2;
-
-    @FXML
-    TextField exercise2Data;
-
-    @FXML
-    Label exercise2Label;
-
-    @FXML
-    Label exercise3;
-
-    @FXML
-    TextField exercise3Data;
-
-    @FXML
-    Label exercise3Label;
-
-    @FXML
-    Label exercise4;
-
-    @FXML
-    TextField exercise4Data;
-
-    @FXML
-    Label exercise4Label;
-
-    @FXML
-    Label exercise5;
-
-    @FXML
-    TextField exercise5Data;
-
-    @FXML
-    Label exercise5Label;
-
 
     /**
      * Retrieves a HashMap containing the current user's stored data from the user data file.
@@ -393,6 +350,7 @@ public class LogWorkoutController {
             if (inputInt > limit) {
                 errors[i] = 1;
                 statusLabel.setText("You have entered a duration exceeding " + limit + " minutes for " + textF.getText() + "!");
+                statusLabel.setStyle("-fx-text-fill: red;");
             } else {
                 // Valid input — clear error message and record the label name at the corresponding index
                 statusLabel.setText("");
@@ -760,7 +718,7 @@ public class LogWorkoutController {
 
     /**
      * Tracks and dynamically updates a user's level based on their logged hours.
-     *
+     * <p>
      * This method checks if the specified user has an existing starting level and determines if their logged hours
      * surpass the milestone required for a level upgrade. If the milestone is exceeded, the user's level is upgraded
      * and their starting level information in the user data file is updated.

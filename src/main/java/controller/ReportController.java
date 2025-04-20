@@ -29,6 +29,7 @@ import java.awt.*;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.time.LocalDate;
+import java.util.Arrays;
 import java.util.HashMap;
 
 /**
@@ -44,45 +45,15 @@ import java.util.HashMap;
  * and uses JavaFX components to visualize and export the information.
  */
 public class ReportController {
+    // FXML UI components
+    @FXML private Label usernameLabel, workoutLabel, currentLabel, durationLabel, frequencyLabel, goalLabel;
+    @FXML private TableColumn<ObservableList<String>, String> skillColumn, percentageColumn, dateColumn;
+    @FXML private TableView<ObservableList<String>> progressionTable;
+    @FXML private BarChart<String, Number> barchart;
+    @FXML private Button saveButton;
 
-    @FXML
-    private Label usernameLabel;
-
-    @FXML
-    private Label workoutLabel;
-
-    @FXML
-    private Label currentLabel;
-
-    @FXML
-    private Label durationLabel;
-
-    @FXML
-    private Label frequencyLabel;
-
-    @FXML
-    private Label goalLabel;
-
-    @FXML
-    private TableColumn<ObservableList<String>, String> skillColumn;
-
-    @FXML
-    private TableColumn<ObservableList<String>, String> percentageColumn;
-
-    @FXML
-    private TableColumn<ObservableList<String>, String> dateColumn;
-
-    @FXML
-    private TableView<ObservableList<String>> progressionTable;
-
-    @FXML
-    private BarChart<String, Number> barchart;
-
-    @FXML
-    private Button saveButton;
-
+    // Internal data
     private GenerateReport report;
-
     private String username;
 
 
@@ -379,7 +350,7 @@ public class ReportController {
             addInfoRow(infoTable, "Starting Level:", report.getSkillLevel(), labelFont, valueFont);
             addInfoRow(infoTable, "Goal Level:", report.getGoalLevel(), labelFont, valueFont);
             addInfoRow(infoTable, "Workout Plan:", report.getPosition().getPositionName(), labelFont, valueFont);
-            addInfoRow(infoTable, "Frequency:", report.getrawFrequency(), labelFont, valueFont);
+            addInfoRow(infoTable, "Frequency:", report.getRawFrequency(), labelFont, valueFont);
             addInfoRow(infoTable, "Duration (minutes):", String.valueOf(report.getDuration()), labelFont, valueFont);
 
             document.add(infoTable); // Add user info table to the document
@@ -407,8 +378,14 @@ public class ReportController {
             String userFile = "src/main/java/data/users.csv";
 
             for (String skill : skillAreas) {
-                // Get stored data for each skill
+
                 String entry = DataStorage.getUserDirect(userFile, report.getUsername(), skill);
+
+                // Get stored data for each skill
+                if (skill.equals("BALL_CONTROL")){
+                    entry = DataStorage.getUserDirect(userFile, report.getUsername(), "BALL-CONTROL");
+                }
+
                 if (entry != null && !entry.equals("N/A")) {
                     String[] parts = entry.split(" ");
                     if (parts.length >= 2) {
@@ -418,7 +395,13 @@ public class ReportController {
 
                         // Add a new row to the training history table
                         historyTable.addCell(new PdfPCell(new Phrase(dateRange, valueFont)));
-                        historyTable.addCell(new PdfPCell(new Phrase(skill, valueFont)));
+
+                        if (skill.equals("BALL_CONTROL")){
+                            historyTable.addCell(new PdfPCell(new Phrase("BALL CONTROL", valueFont)));
+                        }
+                        else{
+                            historyTable.addCell(new PdfPCell(new Phrase(skill, valueFont)));
+                        }
                         historyTable.addCell(new PdfPCell(new Phrase(percentage, valueFont)));
                     }
                 }

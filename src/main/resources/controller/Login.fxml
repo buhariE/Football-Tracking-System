@@ -36,7 +36,7 @@
             </Button>
             <Label fx:id="statusLogin" alignment="CENTER" contentDisplay="CENTER" layoutX="91.0" layoutY="194.0" prefHeight="34.0" prefWidth="296.0" textFill="RED">
                <font>
-                  <Font size="14.0" />
+                  <Font name="Avenir Next Condensed Demi Bold" size="14.0" />
                </font>
             </Label>
             <Label layoutX="131.0" layoutY="422.0" text="Don't have an account?" />

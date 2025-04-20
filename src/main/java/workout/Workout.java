@@ -76,26 +76,6 @@ public class Workout {
 
 
     /**
-     * Calculates the total duration of all exercises in hours.
-     *
-     * The durations of individual exercises are stored in minutes, so the method
-     * sums up all durations and converts them to hours.
-     *
-     * @return The total duration of all exercises in hours.
-     */
-    public double getTotalDurationHrs() {
-        double totalDuration = 0;
-
-        // Iterate through all exercises and sum up their durations (in minutes)
-        for (String exercise : exercises.keySet()) {
-            totalDuration += exercises.get(exercise);
-        }
-
-        // Convert the total duration from minutes to hours
-        return totalDuration / 60.0;
-    }
-
-    /**
      * Calculates the average completion percentage across all exercises for the current skill.
      *
      * @return average percentage

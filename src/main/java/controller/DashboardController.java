@@ -144,7 +144,7 @@ public class DashboardController {
     }
 
     /**
-     * Opens a modal About window using the AboutContent.fxml layout.
+     * Opens a modal About window using the About.fxml layout.
      * <p>
      * This method:
      * <ul>
@@ -156,13 +156,13 @@ public class DashboardController {
     @FXML
     private void onAbout() {
         try {
-            // Load the AboutContent.fxml layout file
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("AboutContent.fxml"));
+            // Load the About.fxml layout file
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("About.fxml"));
             Parent root = loader.load();
 
             // Create a new stage (window) for the About dialog
             Stage aboutStage = new Stage();
-            aboutStage.setTitle("About");
+            aboutStage.setTitle("FOOTBALL TRAINING SYSTEM v1.1");
 
             // Set the loaded UI as the scene of the new window
             aboutStage.setScene(new Scene(root));

@@ -31,7 +31,7 @@ public class DataTest {
         }
 
         @Override
-        public void logWorkout(String userFile) throws Exception {
+        public void logWorkout(String userFile) {
 
         }
 
@@ -161,7 +161,7 @@ public class DataTest {
      */
     @BeforeEach
     void setUp() throws IOException {
-        testFile = new File("src/test/java/test/test_users.txt");
+        testFile = new File("src/test/java/test/testFile.txt");
 
         // Always reset the file to a clean state
         if (testFile.exists()) {
